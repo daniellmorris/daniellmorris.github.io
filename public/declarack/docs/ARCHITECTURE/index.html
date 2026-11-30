@@ -2118,6 +2118,9 @@ contains adoption goals; the guide distinguishes those from current behavior.</p
 </tbody>
 </table>
 <p>An adapter implements a reusable mechanism. Adding a new list or inspect operation that uses an existing mechanism usually means adding configuration. Adding a new connection type or a workflow that needs coordination means adding adapter code.</p>
+<p>Adapter-owned role templates provide explicit operation lists for administrators to
+instantiate as reviewed, target-scoped configuration. They do not automatically
+assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adapter-role-templates">authorization</a>.</p>
 <h2 id="adapter-discovery">Adapter discovery<a class="headerlink" href="#adapter-discovery" title="Permanent link">&para;</a></h2>
 <p>Each adapter occupies one directory with a manifest and a Python entry point. The image includes the built-in packages under <code>/app/backend/adapters</code>. Operators can mount an optional read-only directory at <code>/etc/declarack/adapters</code> for additional packages.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>adapters/
