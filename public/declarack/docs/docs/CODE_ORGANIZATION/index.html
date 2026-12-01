@@ -2152,7 +2152,7 @@ file publication. Storage write transactions reserve the SQLite writer before
 reading state; PostgreSQL uses normal transactional locking.</p>
 <h2 id="account-and-transport-boundaries">Account and transport boundaries<a class="headerlink" href="#account-and-transport-boundaries" title="Permanent link">&para;</a></h2>
 <p><code>configuration/role_templates.py</code> converts adapter role templates into ordinary
-reviewed configuration drafts; <code>features/settings/role-templates.jsx</code> owns its picker.
+reviewed configuration drafts; <code>features/settings/roles-page.jsx</code> owns its picker.
 <code>auth/policy.py</code> validates configured roles and filters presentation metadata.
 <code>auth/authorization.py</code> enforces operation grants and terminal ownership;
 <code>storage/locks.py</code> coordinates policy activation and account writes across processes.
