@@ -1480,6 +1480,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Charts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inventory-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inventory example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trend-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trend example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2035,6 +2074,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Charts
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Charts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inventory-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inventory example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trend-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trend example
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2202,7 +2280,8 @@ to resource details. The destination is static per panel: a table that merges ro
 from different targets should omit that link or use separate linked panels.
 <code>row_id</code> is a direct row key. Cards and panels do not directly execute write actions.</p>
 <p>Limits are 16 pages per config, 24 sources per page, and 24 cards/24 panels per page.
-There is no arbitrary grid designer, chart library, or persisted dashboard history.</p>
+Charts use the SVG renderer described below. There is no arbitrary grid designer
+or persisted dashboard history.</p>
 <h2 id="refreshing-editing-and-storage">Refreshing, editing, and storage<a class="headerlink" href="#refreshing-editing-and-storage" title="Permanent link">&para;</a></h2>
 <p>Automatic sources load on page entry and global Refresh; individual source controls
 refresh only that source. Requests have bounded concurrency (four per page) and a
@@ -2301,6 +2380,122 @@ save/reload. Review warnings and publication links remain visible. Local history
 and restoration are available through <strong>YAML settings &amp; history</strong>.</p>
 <p><img alt="Home and environment form editor" src="../../assets/screenshots/environment-editor.png" /></p>
 <p><img alt="Generated YAML and source review for a new SSH environment" src="../../assets/screenshots/environment-editor-review.png" /></p>
+<h2 id="charts">Charts<a class="headerlink" href="#charts" title="Permanent link">&para;</a></h2>
+<p>Pages accept a <code>charts</code> list alongside cards and table panels. Charts reuse named
+read sources, dependency status, manual collection, refresh and authorization.
+No chart queries bypass adapters, and no historical samples are stored by this
+renderer. Use a history-capable upstream API for trends.</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Presentation</th>
+<th>Series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>Lines with points and gaps for unknown values</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>Lines with translucent fills to zero; series overlap</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><code>bar</code></td>
+<td>Grouped bars, including negative values</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><code>stacked_bar</code></td>
+<td>Positive and negative values stacked separately</td>
+<td>1–8</td>
+</tr>
+<tr>
+<td><code>donut</code></td>
+<td>Non-negative distribution, one slice per row</td>
+<td>Exactly 1</td>
+</tr>
+<tr>
+<td><code>gauge</code></td>
+<td>Semicircular range indicator using the latest row</td>
+<td>Exactly 1</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>Horizontal range indicator using the latest row</td>
+<td>Exactly 1</td>
+</tr>
+<tr>
+<td><code>sparkline</code></td>
+<td>Compact line without axes or legend</td>
+<td>Exactly 1</td>
+</tr>
+</tbody>
+</table>
+<p>Every chart needs <code>title</code>, <code>type</code>, JSONata <code>rows</code>, JSONata <code>x</code>, and <code>series</code> entries
+with <code>label</code> and JSONata <code>value</code>. <code>rows</code> evaluates against page context (<code>data</code> and
+<code>status</code>); <code>x</code> and series values evaluate against each resulting row. <code>sources</code>
+selects dependencies, defaulting to all page sources. Optional <code>wide: true</code> spans
+two desktop columns. Optional <code>unit</code> (up to 32 characters) labels data values and
+tooltips; expressions remain responsible for conversion (for example bytes to MB).</p>
+<p>The limit is 24 charts per page, eight series per chart, and 200 rows per chart.
+<code>limit</code> defaults to 100 and keeps the <strong>last</strong> rows. The renderer preserves row
+order and uses equally spaced categories, including when their labels are times.
+Sort and normalize rows in JSONata; irregular timestamp intervals are not drawn
+on a proportional time axis. There is no zoom, brush selection or drilldown.
+Hover points/bars/slices for values; <strong>View chart data</strong> exposes labels and values
+in a table for keyboard, mobile and precise inspection.</p>
+<p>Gauge/progress accept numeric <code>min</code>/<code>max</code>, defaulting to 0/100; max must exceed min.
+Their latest row is authoritative: a missing latest value does not reuse an older
+reading. Out-of-range values remain visible as numbers with an explicit notice;
+only the visual is clamped. Other chart types reject these bounds.</p>
+<p>Only finite numeric results are plotted. Strings are not automatically coerced;
+use <code>$number(...)</code> when mapping numeric strings from an API. Missing values stay
+unknown, not zero. Lines and areas break at gaps. Partial stacks/distributions
+show an unavailable-values notice; their totals use available samples only.
+Donuts reject negative values; a zero total displays an explicit empty state.
+Unhealthy/unavailable sources suppress the chart instead of implying zero usage.
+Area charts are overlapping, not stacked. Pie and stacked-area types are not
+implemented.</p>
+<h3 id="inventory-example">Inventory example<a class="headerlink" href="#inventory-example" title="Permanent link">&para;</a></h3>
+<p>The shared <strong>Inventory charts</strong> example in Settings → Example snippets supplies
+a donut and percentage gauge from Docker container inventory. Load its documented
+<code>10-local-docker</code> prerequisite first. It adds <code>example_charts</code> to Home; preserve
+other IDs when replacing <code>environments.root.pages</code>.</p>
+<h3 id="trend-example">Trend example<a class="headerlink" href="#trend-example" title="Permanent link">&para;</a></h3>
+<p>This page fragment assumes an existing source named <code>history</code> returns
+<code>{"samples":[{"time":"12:00","cpu":42},{"time":"12:01","cpu":null}]}</code>.
+Configure that source using a verified upstream read operation before adding it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">charts</span><span class="p">:</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CPU trend</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">area</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">sources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">history</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.history.samples</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">time</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">'%'</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">series</span><span class="p">:</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">CPU</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">cpu</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">limit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">120</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">wide</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CPU now</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gauge</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">sources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">history</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.history.samples</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">time</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="nt">series</span><span class="p">:</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">CPU</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">cpu</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="nt">max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">'%'</span>
+</code></pre></div>
+<p>Use <code>line</code> or <code>sparkline</code> with the same mapping for alternate trend presentations,
+or <code>progress</code> for a horizontal latest-value indicator. For a stacked comparison,
+use <code>stacked_bar</code> and add explicit series such as running/stopped counts to each
+row. Chart types are generic across Docker, SSH, HTTP and custom adapter sources.</p>
 
 
 
