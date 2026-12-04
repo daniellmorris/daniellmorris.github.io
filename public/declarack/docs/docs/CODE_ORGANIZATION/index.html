@@ -2186,7 +2186,17 @@ result beneath its stable row; adapters do not own output JSX.</p>
 <code>frontend/src/lib/chart-data.mjs</code> from SVG geometry in
 <code>features/dashboards/chart-plot.jsx</code>. <code>dashboard-chart.jsx</code> owns source/mapping
 status, legends and the accessible data table. Chart schema belongs to
-<code>backend/custom_pages.py</code>; no adapter-specific behavior belongs in the renderer.</p>
+<code>backend/custom_pages.py</code> and typed layout/block validation in
+<code>backend/dashboard_blocks.py</code>; no adapter-specific behavior belongs in the renderer.</p>
+<p><code>presentation_schema.py</code> validates value formats. <code>value-format.mjs</code> and
+<code>presentation-tones.mjs</code> own generic formatting and tone resolution;
+<code>FormattedValue</code>/<code>DisplayCell</code> render them across views. Raw row cells remain
+unchanged for sorting, search and exports. Metric/row/badge styling shares the
+semantic palette in <code>style.css</code>.</p>
+<p>Dashboard cached child tables reuse <code>ExpandableResourceRow</code> and <code>RelatedTable</code>
+from <code>features/resources/related-resources.jsx</code>. The page renderer supplies the
+existing page context plus <code>parent</code>; it does not invoke an adapter on expansion.
+<code>dashboard_blocks.py</code> validates this presentation-only child-table contract.</p>
 
 
 

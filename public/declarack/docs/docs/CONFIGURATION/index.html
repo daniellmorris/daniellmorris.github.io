@@ -3254,6 +3254,10 @@ environment summary. A custom inexpensive SSH operation can supply a summary.</p
 <a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="nt">token</span><span class="p">:</span>
 <a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">      </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/inventory_token</span>
 </code></pre></div>
+<p><code>max_response_mib</code> sets the HTTP response limit per target (integer 1–64, default 2).
+For larger inventory responses, set <code>max_response_mib: 16</code> on that HTTP target.
+The adapter reads at most the limit plus one byte and rejects oversized responses
+before parsing. Higher limits allow larger memory use, including parsed JSON.</p>
 <p><code>base_url</code> may have a path prefix. A binding path <code>/assets</code> is appended to it, giving
 <code>https://inventory.example.com/api/assets</code>. Userinfo, query strings, fragments, and
 whitespace are not accepted in <code>base_url</code>. Bearer credentials require HTTPS.

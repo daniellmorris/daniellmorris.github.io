@@ -802,6 +802,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#dashboard-layout-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dashboard layout and groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expanding-dashboard-table-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Expanding dashboard table rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numeric-formats-and-tones" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Numeric formats and tones
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#minimal-http-integration-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2032,6 +2065,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#dashboard-layout-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dashboard layout and groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expanding-dashboard-table-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Expanding dashboard table rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numeric-formats-and-tones" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Numeric formats and tones
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#minimal-http-integration-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2225,14 +2291,72 @@ example catalog: it contains alternative configurations and incomplete fragments
 <li>Environments group target IDs; they do not own the targets' feature definitions.
    Explicit grouping can leave check-only targets outside environment navigation.
    Settings and auth remain top-level. Navigation visibility is not authorization.</li>
-<li>A custom page defines named sources referring to enabled read operations on
-   specific targets. Page expressions receive <code>data.&lt;source-name&gt;</code> results;
+<li>A custom page defines an ordered <code>blocks</code> list (metric/table/chart/group), unique block
+   IDs and shared <code>layout</code> settings. Groups nest blocks, default to one inner column,
+   and accept inner <code>columns</code>/<code>gap</code> alongside outer <code>span</code>/<code>min_height</code>. Named sources
+   refer to enabled read operations on specific targets. Page expressions receive <code>data.&lt;source-name&gt;</code> results;
    feature expressions receive that feature's result/rows. Inspect actual response
    envelopes before mapping. Action-only operations cannot become page read sources.</li>
 <li>Place pages through <code>environments.&lt;id&gt;.pages</code>; set <code>environments.root.pages</code>
    explicitly to control home placement. <code>top_level</code> is no longer supported. On-demand/manual sources remain explicit
    collection actions; opening a dashboard should not silently launch node metrics.</li>
 </ol>
+<h3 id="dashboard-layout-and-groups">Dashboard layout and groups<a class="headerlink" href="#dashboard-layout-and-groups" title="Permanent link">&para;</a></h3>
+<p>Use one ordered <code>blocks</code> list. Do not emit the removed custom-page <code>cards</code>,
+<code>panels</code>, <code>charts</code> or <code>wide</code> fields. Metrics use <code>type: metric</code>, <code>title</code> and <code>value</code>;
+charts use <code>type: chart</code> plus <code>chart: line|area|bar|stacked_bar|donut|gauge|progress|sparkline</code>.
+Feature-level environment summary cards and resource panels are separate schemas.</p>
+<p>Page layout defaults to 12 desktop columns and normal spacing. Blocks default to
+full parent width. <code>layout.span</code> selects columns and <code>layout.min_height</code> sets a
+minimum, not a clipping height. Blocks in one desktop row stretch together.</p>
+<p>When someone wants two small metrics stacked beside one taller chart, use a
+<code>type: group</code> with child <code>blocks</code>, rather than invented row spans or coordinates.
+Its title is optional. Outer <code>layout.span</code> refers to parent columns; group
+<code>layout.columns</code> controls the inner grid (default 1), and <code>layout.gap</code> controls
+child spacing (default normal, not inherited). Children default to full inner
+width. For example, a group spanning 3 of 12 page columns can stack two metrics
+beside a chart spanning 9 columns with <code>min_height: 360</code>. Inner rows share the
+available height and grow with content. Below 1024px all grids stack in order.</p>
+<p>Block IDs must be unique across the whole page. The total limit is 64 blocks,
+including groups; nesting is limited to four block levels including top-level
+blocks. A group's source list defaults to its enclosing scope; children inherit
+it or select a subset. Groups add no query, new JSONata context, authorization
+grant or storage. Specify leaf dependencies to avoid waiting on unrelated sources.</p>
+<p>Use <code>46-grouped-dashboard</code> from the shared snippet catalog with its
+<code>10-local-docker</code> prerequisite as a runnable starting point. Preserve other page
+IDs when replacing <code>environments.root.pages</code>. Read the
+<a href="https://github.com/daniellmorris/declarack/blob/main/docs/CUSTOM_PAGES.md#groups-smaller-blocks-beside-a-taller-block">group guide</a>
+for the exact schema and responsive behavior. Validate the fully merged config;
+verify desktop grouping and phone stacking when changing layouts.</p>
+<h3 id="expanding-dashboard-table-rows">Expanding dashboard table rows<a class="headerlink" href="#expanding-dashboard-table-rows" title="Permanent link">&para;</a></h3>
+<p>For a parent table whose child data is already present in a page source, use
+<code>children</code> with a required stable parent <code>row_id</code>. Missing/duplicate parent IDs
+disable expansion. Child <code>rows</code> sees page <code>data</code>/<code>sources</code> plus <code>parent</code>; for
+example <code>($id := parent.id; data.inventory.items[owner_id=$id])</code>. Child columns see
+each selected child row. Use <code>identity</code> and <code>expand_label</code> for clear expander labels.
+Include all child data sources in the parent table's <code>sources</code> dependencies.</p>
+<p>Cached children need <code>title</code>, <code>rows</code>, <code>columns</code>; optional fields are <code>row_tone</code>,
+<code>row_id</code>, <code>limit</code> (1–100, default 10), <code>identity</code>, <code>expand_label</code>. They share related-table search, sorting, paging, formats and tones. They perform no new query.
+Do not emit <code>operation</code>, <code>inputs</code>, actions, resource links or nested <code>children</code> in
+this contract. API-backed feature related resources remain a different workflow.
+See the <a href="https://github.com/daniellmorris/declarack/blob/main/docs/CUSTOM_PAGES.md#expandable-dashboard-table-rows">expansion guide</a>.</p>
+<h3 id="numeric-formats-and-tones">Numeric formats and tones<a class="headerlink" href="#numeric-formats-and-tones" title="Permanent link">&para;</a></h3>
+<p>Keep metric and column values numeric; use <code>format</code> for display instead of
+stringifying/rounding JSONata values. Formats are <code>number</code>, <code>compact</code>, <code>bytes</code>
+(raw bytes, binary units), <code>duration</code> (seconds), <code>latency</code> (milliseconds), and
+<code>percent</code> (0–100 input, not a fraction). The object form accepts only <code>type</code> and
+<code>precision</code> (integer 0–6). Sorting and exports retain the raw mapped numeric value;
+full values remain in tooltips and accessible labels. Convert units explicitly in
+JSONata where necessary, and preserve unknown values rather than substituting zero.</p>
+<p>Metric <code>tone</code> and table <code>row_tone</code> accept static <code>success</code>, <code>warning</code>, <code>destructive</code>,
+<code>info</code>, <code>muted</code>, <code>default</code>, or JSONata returning one of these (<code>active</code> also means
+success). Row tones are evaluated per mapped row, metric tones against page context.
+Cell tones and badge mappings share the palette. Keep healthy rows neutral unless
+color adds meaning; use warning/critical row tints with explicit status text. Never
+classify an empty observation window as healthy solely because its latency is zero.
+See the <a href="https://github.com/daniellmorris/declarack/blob/main/docs/CUSTOM_PAGES.md#value-formats-and-semantic-colors">format and color contract</a>
+for exact units and examples. These are generic presentation options: domain
+thresholds and labels belong in configuration, not React or core policy code.</p>
 <h3 id="minimal-http-integration-example">Minimal HTTP integration example<a class="headerlink" href="#minimal-http-integration-example" title="Permanent link">&para;</a></h3>
 <p>This is a complete system-config example assuming <code>GET /items</code> returns
 <code>{"items":[{"id":"one","name":"Example","status":"running"}]}</code>. Replace the
@@ -2243,38 +2367,47 @@ example, and it adds no writes or scheduled work.</p>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example API</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">base_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://api.example.invalid</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example.items</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">operations</span><span class="p">:</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">example.items.list</span><span class="p">:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">bindings</span><span class="p">:</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">http</span><span class="p">:</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="nt">executor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http.request</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/items</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">features</span><span class="p">:</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="nt">example.items</span><span class="p">:</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Items</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Applications</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.items.list</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">items</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nt">columns</span><span class="p">:</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">Name</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">name</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="nt">badges</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">running</span><span class="p">:</span><span class="w"> </span><span class="nv">active</span><span class="p p-Indicator">,</span><span class="nt"> stopped</span><span class="p">:</span><span class="w"> </span><span class="nv">muted</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="nt">environments</span><span class="p">:</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">  </span><span class="nt">example</span><span class="p">:</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example environment</span>
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">example_api</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="nt">pages</span><span class="p">:</span>
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">  </span><span class="nt">example-summary</span><span class="p">:</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example summary</span>
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span><span class="nt">sources</span><span class="p">:</span>
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">      </span><span class="nt">inventory</span><span class="p">:</span>
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example_api</span>
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">        </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.items.list</span>
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="nt">cards</span><span class="p">:</span>
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Items</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$count(data.inventory.items)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.items</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">operations</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="nt">example.items.list</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">    </span><span class="nt">bindings</span><span class="p">:</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">http</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="nt">executor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http.request</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/items</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="nt">example.items</span><span class="p">:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Items</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">group</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Applications</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.items.list</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">items</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="nt">columns</span><span class="p">:</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Status</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">      </span><span class="nt">badges</span><span class="p">:</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">        </span><span class="nt">running</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">active</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">        </span><span class="nt">stopped</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">muted</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="nt">environments</span><span class="p">:</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">  </span><span class="nt">example</span><span class="p">:</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example environment</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">    </span><span class="nt">targets</span><span class="p">:</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example_api</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="nt">pages</span><span class="p">:</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">  </span><span class="nt">example-summary</span><span class="p">:</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Example summary</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">    </span><span class="nt">sources</span><span class="p">:</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">      </span><span class="nt">inventory</span><span class="p">:</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example_api</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">        </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">example.items.list</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">    </span><span class="nt">blocks</span><span class="p">:</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metric-1</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metric</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$count(data.inventory.items)</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Items</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">      </span><span class="nt">layout</span><span class="p">:</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">        </span><span class="nt">span</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 </code></pre></div>
 <p>Read the linked workflow and page guides before extending this with forms,
 mutations, related resources, bulk actions or dynamic lookup operations. Add
@@ -2345,6 +2478,13 @@ installed provider's documented flow.</p>
 references, validated assumptions and steps to apply. State what was actually
 validated, which connections were tested, and whether changes were only drafted,
 saved or applied. Preserve existing unrelated definitions and runtime workloads.</p>
+<p>HTTP targets optionally accept <code>max_response_mib</code> (integer 1–64, default 2).
+Set it on the target when a legitimate inventory exceeds the default response limit;
+for example, <code>max_response_mib: 16</code>. This bounds bytes read before JSON parsing.</p>
+<p>Set <code>exports: false</code> on a dashboard table block or resource feature to hide both
+CSV and JSON export buttons for that table. Omit it or set <code>exports: true</code> to
+show them (the default). This is a presentation setting, not an access-control
+restriction; users can still access data they are permitted to view.</p>
 
 
 

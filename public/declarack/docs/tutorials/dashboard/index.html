@@ -2020,8 +2020,8 @@ The <a href="../../examples/tutorial-api/dashboard.yaml">complete fragment</a> i
 environment. It should show six applications in total and, for each target, two
 running applications out of three.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/dashboard-healthy.png"><img alt="Application overview with both targets loaded, a count of six, grouped running versus total chart and separate application tables." loading="lazy" src="../../assets/screenshots/dashboard-healthy.png" /></a></p>
-<figcaption>Expected result: both sources Loaded, six applications overall, and Running = 2 / Total = 3 for each target. Restart counters may differ if you ran earlier actions. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/dashboard-healthy.jpg"><img alt="Application overview with both targets loaded, a count of six, grouped running versus total chart and separate application tables." loading="lazy" src="../../assets/screenshots/dashboard-healthy.jpg" /></a></p>
+<figcaption>Expected result: the top refresh status has no load errors, six applications overall, and Running = 2 / Total = 3 for each target. Restart counters may differ if you ran earlier actions. Select the image to open it at full size.</figcaption>
 </figure>
 <p>Its source definitions name the target and read operation explicitly:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">sources</span><span class="p">:</span>
@@ -2033,15 +2033,19 @@ availability and collection state under <code>sources</code>.</p>
 <h2 id="4-read-the-chart-mapping">4. Read the chart mapping<a class="headerlink" href="#4-read-the-chart-mapping" title="Permanent link">&para;</a></h2>
 <p>The chart first creates category rows from both API responses, then maps values
 from each category into series:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">sources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">training</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">staging</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="no">[{"target":"Training","running":$count(data.training.items[status="running"]),"total":$count(data.training.items)},</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">   </span><span class="no">{"target":"Staging","running":$count(data.staging.items[status="running"]),"total":$count(data.staging.items)}]</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nt">series</span><span class="p">:</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">Running</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">running</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">Total</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">total</span><span class="p p-Indicator">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chart-1</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">chart</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">chart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Running applications</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nt">layout</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">span</span><span class="p">:</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">sources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">training</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">staging</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">  </span><span class="no">[{"target":"Training","running":$count(data.training.items[status="running"]),"total":$count(data.training.items)},</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">   </span><span class="no">{"target":"Staging","running":$count(data.staging.items[status="running"]),"total":$count(data.staging.items)}]</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nt">x</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nt">series</span><span class="p">:</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">Running</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">running</span><span class="p p-Indicator">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="nv">Total</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">total</span><span class="p p-Indicator">}</span>
 </code></pre></div>
 <p>Use this pattern for Docker, SSH or another HTTP source; the renderer does not know
 what an application or target count means. Line charts require ordered numeric
@@ -2054,8 +2058,8 @@ be unavailable. The combined card/chart cannot claim a complete result; the
 Training panel can still show its own successfully collected source. Missing data
 is not a healthy empty list or a zero count.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/dashboard-partial-failure.png"><img alt="Application overview with Staging unavailable, combined count and chart unavailable, while Training applications remain visible." loading="lazy" src="../../assets/screenshots/dashboard-partial-failure.png" /></a></p>
-<figcaption>The failed source is explicitly Unavailable. The combined card/chart cannot report a total, while the independent Training table still works. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/dashboard-partial-failure.jpg"><img alt="Application overview with Staging unavailable, combined count and chart unavailable, while Training applications remain visible." loading="lazy" src="../../assets/screenshots/dashboard-partial-failure.jpg" /></a></p>
+<figcaption>The top refresh status reports a load error; open its info button to identify Staging. The combined card/chart cannot report a total, while the independent Training table still works. Select the image to open it at full size.</figcaption>
 </figure>
 <p>Restart Staging with the same command and refresh again. Turn on browser auto-refresh
 if useful, then turn it off when finished. It does not run while the page is closed,

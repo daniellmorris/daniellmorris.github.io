@@ -994,6 +994,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#updating-from-earlier-demo-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Updating from earlier demo versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1947,6 +1958,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#updating-from-earlier-demo-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Updating from earlier demo versions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1989,6 +2011,12 @@ only; entered values are browser-local data, not a secure credential vault.</p>
 <li>Open standalone Docker to start/stop/pause containers, inspect health-check JSON,
    remove resources, pull a simulated image, or collect volume sizes.</li>
 <li>Open <strong>Fleet dashboard</strong> to query both Swarms and standalone Docker together.
+   Its nested <strong>Fleet summary</strong> stacks formatted, colored metric cards beside a
+   grouped replica chart. Services below their desired replicas are highlighted.
+   Expand a service in <strong>Swarm A services</strong> to search and page through its cached
+   tasks, including node and container identity, without another source request.
+   This dashboard table sets <code>exports: false</code>; other inventory tables retain CSV
+   and JSON exports. Inspect <code>pages.fleet.blocks</code> in Settings to copy the pattern.
    Monitoring includes simulated Grafana dashboards and Prometheus scrape targets;
    the SSH host supports sample metrics and simulated command output.</li>
 <li>Open <strong>Settings</strong>, select <code>dashboard.yaml</code>, change a page title or columns,
@@ -2074,6 +2102,16 @@ is checked in so static hosts need only Node to build the playground.</p>
 <p>A normal <code>npm run build --prefix frontend</code> excludes the demo modules, worker and
 YAML parser from its emitted JavaScript. The Docker image continues to serve that
 normal production build. Simulation code stays outside the framework and adapters.</p>
+<h2 id="updating-from-earlier-demo-versions">Updating from earlier demo versions<a class="headerlink" href="#updating-from-earlier-demo-versions" title="Permanent link">&para;</a></h2>
+<p>The service worker updates application code, but existing browser-local saved and
+active configuration is intentionally retained. Use <strong>Reset demo</strong> to load the
+latest fixtures, including nested groups, the replica chart and task expansion.
+Reset discards only this playground's local changes. Save any synthetic configuration
+you want to retain first. The normal production build does not include demo fixtures.</p>
+<p>HTTP targets accept <code>max_response_mib</code> (integer 1–64, default 2), and table/feature
+<code>exports</code> accepts a boolean, matching production validation for those settings.
+The playground never makes upstream HTTP calls, so the byte limit is only validated
+here; real response collection and enforcement require the Python backend.</p>
 
 
 
