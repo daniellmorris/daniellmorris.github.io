@@ -1955,7 +1955,7 @@ Compose files used to deploy your applications.</p>
 </tr>
 <tr>
 <td>Adapter definitions</td>
-<td>Connection types, executors and bundled views/operations</td>
+<td>Connection types, executors and bundled pages/views/operations</td>
 <td>Trusted adapter folders loaded at startup</td>
 </tr>
 <tr>
@@ -1976,7 +1976,7 @@ Browser preferences and transient sessions are separate again. An external datab
 does not enable multiple active controllers; one controller remains supported.
 See <a href="../../guides/deployment/">deployment</a> and <a href="../../docs/STORAGE/">storage</a>.</p>
 <h2 id="definitions-reference-each-other">Definitions reference each other<a class="headerlink" href="#definitions-reference-each-other" title="Permanent link">&para;</a></h2>
-<p><a href="../../assets/diagrams/configuration-references.svg"><img alt="Root and other environments place pages and fleet tools; targets enable pages, and operations use adapter executors. These are references, not inherited settings." src="../../assets/diagrams/configuration-references.svg" /></a></p>
+<p><a href="../../assets/diagrams/configuration-references.svg"><img alt="Environments group targets and expose pages. Targets enable page templates; pages bind reusable views, forms and sources to targets. Operations use adapters; roles, credentials, checks and batches reference the same definitions." src="../../assets/diagrams/configuration-references.svg" /></a></p>
 <ul>
 <li><strong>Target:</strong> where you connect, and which page templates are enabled for that connection.</li>
 <li><strong>Environment:</strong> a group of existing targets with page, fleet-tool and navigation
@@ -1984,9 +1984,10 @@ See <a href="../../guides/deployment/">deployment</a> and <a href="../../docs/ST
 <li><strong>Root:</strong> the reserved environment named <code>root</code>, normally labelled Home. It owns
   links to installation-wide tools. It is not an inheritance parent for other
   environments, and it does not automatically contain every target.</li>
-<li><strong>Page:</strong> a reusable dashboard whose sources explicitly name targets and read
-  operations. Placing a page in an environment does not filter its sources to
-  that environment; it may intentionally query several environments.</li>
+<li><strong>Page:</strong> a layout of reusable view instances, standalone forms, or data blocks.
+  Target-bound templates use <code>$target</code>; global pages bind explicit target IDs.
+  Read sources name targets and operations. Placing a page in an environment does
+  not filter its bindings to that environment; it may query several environments.</li>
 <li><strong>Batch / fleet tool:</strong> a reusable operation run across selected targets. If its
   <code>targets</code> list is omitted, eligible targets are inferred from environments that
   assign it. The UI limits selection to the current environment's targets and

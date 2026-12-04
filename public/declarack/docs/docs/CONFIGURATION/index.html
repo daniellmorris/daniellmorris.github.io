@@ -1248,6 +1248,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#how-a-configured-call-executes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a configured call executes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#dispatch-api" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2370,6 +2381,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#how-a-configured-call-executes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a configured call executes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#dispatch-api" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2765,6 +2787,14 @@ uses “system configuration” to describe their scope; it does not rename thos
 <li><a href="#troubleshooting-and-current-limits">Troubleshooting and current limits</a></li>
 </ul>
 <h2 id="the-configuration-layers">The configuration layers<a class="headerlink" href="#the-configuration-layers" title="Permanent link">&para;</a></h2>
+<p>The main relationships are references between named definitions, rather than a
+hierarchy of inherited settings. Open any diagram for a full-size view.</p>
+<p><a href="../../assets/diagrams/configuration-references.svg"><img alt="System configuration relationships: environments expose pages and group targets; pages bind views, forms and sources to targets; operations execute through adapters. Credentials, roles, checks and batches reference those definitions." src="../../assets/diagrams/configuration-references.svg" /></a></p>
+<p><strong>Read this from the page outward:</strong> targets enable page templates, while a page
+binds each view instance, form or read source to a target. Reusable views describe
+UI; operations describe calls and reusable data normalization. Credentials provide
+connection authentication, and roles grant operation permissions. Environments
+organize navigation without owning those definitions or granting access.</p>
 <table>
 <thead>
 <tr>
@@ -2880,6 +2910,10 @@ restart, the active revision is loaded, not pending saved changes or edited file
 default to off. GUI editing defaults to enabled; disable it with
 <code>DECLARACK_CONFIG_EDIT=0</code>. See <a href="../STORAGE/#active-system-configuration">configuration authority and recovery</a>
 for exact flag combinations, publication providers and write-back recovery.</p>
+<p><a href="../../assets/diagrams/configuration-editing.svg"><img alt="Edit a draft, validate and review it, save an immutable database revision, then explicitly activate it. Saving alone does not change the running configuration." src="../../assets/diagrams/configuration-editing.svg" /></a></p>
+<p>The diagram follows GUI editing. Importing changed source files is an explicit
+workflow; it does not make files a second active configuration store. Restoring
+history loads a draft that must be reviewed and saved before activation.</p>
 <h2 id="loading-and-validating-configuration">Loading and validating configuration<a class="headerlink" href="#loading-and-validating-configuration" title="Permanent link">&para;</a></h2>
 <p>Without <code>DECLARACK_CONFIG</code>, Declarack generates a single local Docker target. It
 checks the Docker socket to choose Swarm or standalone views. If that check
@@ -2903,8 +2937,7 @@ a small override can be:</p>
 <p>The base Compose deployment supplies its existing socket and data mounts. Change
 the example API addresses before using those environments. Settings load at startup. Local files and folders can also be explicitly reloaded
 from top-level Settings after external edits. Reload validates before swapping the
-running model; invalid changes retain the previous model. Authentication and
-legacy-workspace changes still need restart. There is no automatic file/Git watcher.
+running model; invalid changes retain the previous model. Authentication changes still need restart. There is no automatic file/Git watcher.
 See the <a href="../CONFIG_FOLDERS/">folder merge/reload guide</a> for exact rules and limits.</p>
 <p>For a local schema check from the repository, with backend dependencies installed:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
@@ -3214,6 +3247,14 @@ before returning it to any caller. Use it for reusable data normalization. View
 and page expressions then handle presentation. <code>read_only: true</code> is a trusted
 configuration declaration permitting use as a page read source; it is not inferred
 from the HTTP method. Put writes in actions, not automatic sources.</p>
+<h3 id="how-a-configured-call-executes">How a configured call executes<a class="headerlink" href="#how-a-configured-call-executes" title="Permanent link">&para;</a></h3>
+<p><a href="../../assets/diagrams/operation-execution.svg"><img alt="An explicit operation and target pass backend permission and input checks, select an adapter binding, reach the upstream system with credential references, and return results to the page." src="../../assets/diagrams/operation-execution.svg" /></a></p>
+<p>The page/view/form chooses the operation, target and input values; the backend
+resolves and authorizes the call. An operation's optional <code>map</code> normalizes the
+response before the UI applies its display expressions. A successful write can
+refresh configured page sources and view instances; a data read does not imply a
+write or continuous reconciliation. Checks and batches use the same operation
+mechanisms without needing a visible resource page.</p>
 <h3 id="dispatch-api">Dispatch API<a class="headerlink" href="#dispatch-api" title="Permanent link">&para;</a></h3>
 <p>The UI calls <code>POST /api/v1/targets/TARGET/operations/OPERATION/run</code> with the input
 mapping as its JSON body. The response wraps executor output as <code>{"result": ...}</code>;
@@ -3544,6 +3585,7 @@ inventory has no automatic environment summary because Swarm collection requires
 a node selection and may launch jobs. The same custom view can summarize
 multiple HTTP or SSH environments without JSX changes.</p>
 <h2 id="pages-templates-and-composition">Pages, templates, and composition<a class="headerlink" href="#pages-templates-and-composition" title="Permanent link">&para;</a></h2>
+<p><a href="../../assets/diagrams/page-composition.svg"><img alt="A page composes reusable views, independent forms and data blocks, binds them to explicit targets, and calls operations through adapters." src="../../assets/diagrams/page-composition.svg" /></a></p>
 <p>Top-level <code>pages</code> is the common presentation system, not a separate read-only
 dashboard feature. Pages arrange ordered <code>blocks</code>:</p>
 <table>
