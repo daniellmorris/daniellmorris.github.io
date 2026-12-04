@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1315,6 +1155,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1706,11 +1573,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1966,7 +1828,7 @@
 
 <h1 id="code-organization-and-development-checks">Code organization and development checks<a class="headerlink" href="#code-organization-and-development-checks" title="Permanent link">&para;</a></h1>
 <p>Declarack separates framework mechanisms from adapter semantics and groups UI
-code by the feature a contributor is changing. Prefer cohesive modules with
+code by the view a contributor is changing. Prefer cohesive modules with
 explicit dependencies over file-size targets, forwarding wrappers, or a generic
 service locator.</p>
 <h2 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
@@ -2007,8 +1869,12 @@ service locator.</p>
 <td>Operation input declarations and execution-time validation</td>
 </tr>
 <tr>
+<td><code>page_composition.py</code></td>
+<td>Bind reusable page templates to targets and derive enabled view/operation capabilities</td>
+</tr>
+<tr>
 <td><code>dashboard_core.py</code></td>
-<td>Assemble enabled features, target capabilities, public metadata and operation dispatch</td>
+<td>Assemble enabled pages, target capabilities, public metadata and operation dispatch</td>
 </tr>
 <tr>
 <td><code>view_schema.py</code>, <code>workflow_schema.py</code>, <code>form_options.py</code></td>
@@ -2016,7 +1882,7 @@ service locator.</p>
 </tr>
 <tr>
 <td><code>checks.py</code>, <code>operation_runs.py</code>, <code>batches.py</code>, <code>bulk_actions.py</code></td>
-<td>Distinct framework execution features</td>
+<td>Distinct framework execution views</td>
 </tr>
 <tr>
 <td><code>terminal_sessions.py</code>, <code>file_tree.py</code></td>
@@ -2072,7 +1938,7 @@ adapters still use the same manifest and registration interface.</p>
 <h2 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>frontend/src/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  app/                    # Shell, navigation, header and workspace view selection
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  features/
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  views/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    resources/            # Generic inventory, details, actions, related rows,
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                          # terminal/file views and action state
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    dashboards/           # Configured multi-target pages and charts
@@ -2085,7 +1951,7 @@ adapters still use the same manifest and registration interface.</p>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>  components/ui/          # Shared presentation primitives and controls
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>  lib/                    # Pure mapping, sorting, routing and execution helpers
 </code></pre></div>
-<p>Within the resource feature, <code>resource-page.jsx</code> coordinates collection and view
+<p>Within the resource view, <code>resource-page.jsx</code> coordinates collection and view
 state. <code>resource-table.jsx</code>, <code>resource-toolbar.jsx</code>, <code>resource-action-dialog.jsx</code>,
 <code>resource-summary.jsx</code>, <code>resource-workflow.jsx</code> and <code>resource-session.jsx</code> render
 specific parts. <code>use-resource-actions.js</code> owns action review, execution and output
@@ -2098,7 +1964,7 @@ branches rather than a nested chain of JSX ternaries.</p>
 column definitions, operation bindings and resource-specific wording in YAML.</p>
 <p>An extraction should have a recognizable responsibility. Do not split a function
 into several files just to reduce line counts or pass the whole application as a
-mutable dependency object. Prefer passing the collaborators or props a feature
+mutable dependency object. Prefer passing the collaborators or props a view
 uses, and keep state close to its owner.</p>
 <h2 id="local-verification">Local verification<a class="headerlink" href="#local-verification" title="Permanent link">&para;</a></h2>
 <p>From the repository root, using your existing Python virtual environment:</p>
@@ -2122,7 +1988,7 @@ tools; none are added to the final runtime image's Python environment.</p>
 image build. The Documentation workflow separately verifies the runnable tutorial
 and documentation links. Tests cover target context isolation, service dependency
 boundaries, cleanup failures, default Docker mode detection, shared table mapping,
-and server-rendered feature compositions. Browser globals that can hide missing
+and server-rendered view compositions. Browser globals that can hide missing
 props (such as bare <code>navigation</code>) are rejected by the frontend lint configuration.</p>
 <p>After changing integration execution, also run the relevant live workflow: a unit
 test cannot prove that a Swarm node can start its helper image or that a terminal
@@ -2130,7 +1996,7 @@ relay can reach a running worker task. The helper image must match the controlle
 <p>Configuration editing is grouped in <code>backend/configuration/</code>: <code>editor.py</code>
 validates reviews and revision-checked saves, <code>history.py</code> stores bounded local
 snapshots, and <code>routes.py</code> exposes their HTTP boundary without owning active
-configuration state. The frontend settings feature composes separate review
+configuration state. The frontend settings view composes separate review
 and revision-history components.</p>
 <p><code>backend/sources/git.py</code> isolates Git fetch/ref resolution and bounded source
 extraction from the Swarm adapter. Docker deployment credential profiles live in
@@ -2145,14 +2011,14 @@ See <a href="../STORAGE/">storage setup and boundaries</a> for SQLite/PostgreSQL
 checks retain monitoring definitions and execution, and batches retain bounded fan-out.</p>
 <p><code>backend/configuration/environments.py</code> projects structured environment forms into
 source-file drafts for the shared configuration editor. The dedicated frontend
-settings page is <code>features/settings/environment-editor.jsx</code>.</p>
+settings page is <code>views/settings/environment-editor.jsx</code>.</p>
 <p><code>configuration/managed.py</code> owns immutable YAML document revisions and saved/active
 database pointers. <code>configuration/writeback.py</code> handles journal recovery and local
 file publication. Storage write transactions reserve the SQLite writer before
 reading state; PostgreSQL uses normal transactional locking.</p>
 <h2 id="account-and-transport-boundaries">Account and transport boundaries<a class="headerlink" href="#account-and-transport-boundaries" title="Permanent link">&para;</a></h2>
 <p><code>configuration/role_templates.py</code> converts adapter role templates into ordinary
-reviewed configuration drafts; <code>features/settings/roles-page.jsx</code> owns its picker.
+reviewed configuration drafts; <code>views/settings/roles-page.jsx</code> owns its picker.
 <code>auth/policy.py</code> validates configured roles and filters presentation metadata.
 <code>auth/authorization.py</code> enforces operation grants and terminal ownership;
 <code>storage/locks.py</code> coordinates policy activation and account writes across processes.
@@ -2170,7 +2036,7 @@ Bounded account activity plus plan metadata is not a complete generic resource
 audit log; direct calls do not all produce recorded plans.</p>
 <p><code>serving.py</code> loads TLS certificates at startup, persists self-signed files under
 <code>&lt;DECLARACK_DATA&gt;/tls</code>, and accepts forwarded proto/client information only from
-explicit immediate-proxy IPs/CIDRs. The frontend <code>features/auth/session-gate.jsx</code>
+explicit immediate-proxy IPs/CIDRs. The frontend <code>views/auth/session-gate.jsx</code>
 unmounts protected children after logout, the session expiry timer or an API 401;
 the header owns the signed-in username and sign-out control. <code>users-page.jsx</code> owns the dedicated
 <code>#/settings/~users</code> list, <code>~new</code> creation and user-ID detail routes,
@@ -2179,12 +2045,12 @@ the shared refresh button; users/activity data subscribe to its revision. See
 <a href="../USERS_AND_TLS/">users and TLS</a> for maintained operator behavior.</p>
 <p>Action output presentation uses <code>backend/view_schema.py</code> for configuration
 validation, <code>frontend/src/lib/action-output.mjs</code> for identity/extraction and result
-state transitions, <code>features/resources/use-resource-actions.js</code> for execution, and
+state transitions, <code>views/resources/use-resource-actions.js</code> for execution, and
 <code>components/ui/action-output.jsx</code> for shared viewers. <code>ResourceTable</code> anchors each
 result beneath its stable row; adapters do not own output JSX.</p>
 <p>Custom dashboard charts separate mapping and scale calculations in
 <code>frontend/src/lib/chart-data.mjs</code> from SVG geometry in
-<code>features/dashboards/chart-plot.jsx</code>. <code>dashboard-chart.jsx</code> owns source/mapping
+<code>views/dashboards/chart-plot.jsx</code>. <code>dashboard-chart.jsx</code> owns source/mapping
 status, legends and the accessible data table. Chart schema belongs to
 <code>backend/custom_pages.py</code> and typed layout/block validation in
 <code>backend/dashboard_blocks.py</code>; no adapter-specific behavior belongs in the renderer.</p>
@@ -2194,7 +2060,7 @@ status, legends and the accessible data table. Chart schema belongs to
 unchanged for sorting, search and exports. Metric/row/badge styling shares the
 semantic palette in <code>style.css</code>.</p>
 <p>Dashboard cached child tables reuse <code>ExpandableResourceRow</code> and <code>RelatedTable</code>
-from <code>features/resources/related-resources.jsx</code>. The page renderer supplies the
+from <code>views/resources/related-resources.jsx</code>. The page renderer supplies the
 existing page context plus <code>parent</code>; it does not invoke an adapter on expansion.
 <code>dashboard_blocks.py</code> validates this presentation-only child-table contract.</p>
 
@@ -2219,55 +2085,9 @@ existing page context plus <code>parent</code>; it does not invoke an adapter on
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../../ARCHITECTURE/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Architecture
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../../project/documentation/" class="md-footer__link md-footer__link--next" aria-label="Next: Documentation development and hosting">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Documentation development and hosting
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2298,7 +2118,7 @@ existing page context plus <code>parent</code>; it does not invoke an adapter on
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../docs/CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -404,23 +267,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
   
   
@@ -714,11 +569,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1125,11 +975,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1292,11 +1137,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1456,6 +1296,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1755,11 +1622,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -2088,12 +1950,12 @@ Compose files used to deploy your applications.</p>
 </tr>
 <tr>
 <td>System configuration</td>
-<td>Targets, environments, navigation, pages, features, operations, batches, checks and auth references</td>
+<td>Targets, environments, navigation, pages, views, operations, batches, checks and auth references</td>
 <td>Active database revision containing logical YAML documents</td>
 </tr>
 <tr>
 <td>Adapter definitions</td>
-<td>Connection types, executors and bundled features/operations</td>
+<td>Connection types, executors and bundled views/operations</td>
 <td>Trusted adapter folders loaded at startup</td>
 </tr>
 <tr>
@@ -2114,9 +1976,9 @@ Browser preferences and transient sessions are separate again. An external datab
 does not enable multiple active controllers; one controller remains supported.
 See <a href="../../guides/deployment/">deployment</a> and <a href="../../docs/STORAGE/">storage</a>.</p>
 <h2 id="definitions-reference-each-other">Definitions reference each other<a class="headerlink" href="#definitions-reference-each-other" title="Permanent link">&para;</a></h2>
-<p><a href="../../assets/diagrams/configuration-references.svg"><img alt="Root and other environments place pages and fleet tools; targets enable features, and operations use adapter executors. These are references, not inherited settings." src="../../assets/diagrams/configuration-references.svg" /></a></p>
+<p><a href="../../assets/diagrams/configuration-references.svg"><img alt="Root and other environments place pages and fleet tools; targets enable pages, and operations use adapter executors. These are references, not inherited settings." src="../../assets/diagrams/configuration-references.svg" /></a></p>
 <ul>
-<li><strong>Target:</strong> where you connect, and which features that connection exposes.</li>
+<li><strong>Target:</strong> where you connect, and which page templates are enabled for that connection.</li>
 <li><strong>Environment:</strong> a group of existing targets with page, fleet-tool and navigation
   placement. A target can belong to several environments or none.</li>
 <li><strong>Root:</strong> the reserved environment named <code>root</code>, normally labelled Home. It owns
@@ -2129,7 +1991,7 @@ See <a href="../../guides/deployment/">deployment</a> and <a href="../../docs/ST
   <code>targets</code> list is omitted, eligible targets are inferred from environments that
   assign it. The UI limits selection to the current environment's targets and
   the batch's eligible list. Every inferred target must support the operation.</li>
-<li><strong>Feature and operation:</strong> a feature describes a resource view and its actions;
+<li><strong>View and operation:</strong> a view describes a resource view and its actions;
   named operations describe requests or commands, with provider bindings that
   select adapter execution. JSONata maps returned data into the view.</li>
 <li><strong>Check:</strong> a scheduled connection test or safe read operation naming a target.
@@ -2175,12 +2037,12 @@ Configure installation authentication through your deployment, such as
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Engine A</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="nt">engine_b</span><span class="p">:</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Engine B</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/engine-b/docker.sock</span>
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span><span class="nt">workloads</span><span class="p">:</span>
@@ -2296,7 +2158,7 @@ for those transport prerequisites and execution limits.</p>
 </ol>
 <p><img alt="The environment form assigns targets, dashboards and fleet tools." src="../../assets/screenshots/environment-editor.jpg" /></p>
 <p><img alt="Review exposes generated YAML and the precise source-file change." src="../../assets/screenshots/environment-editor-review.jpg" /></p>
-<p>The form does not create new dashboard layouts, feature schemas or operation
+<p>The form does not create new dashboard layouts, view schemas or operation
 bindings. Define those through the appropriate YAML/deployment workflow, then
 select them in the environment editor. Existing environment IDs cannot be renamed
 there, and deleting definitions remains a YAML operation. Split-file environment
@@ -2317,25 +2179,25 @@ explain defaults, flags, exports and write-back recovery.</p>
 </ul>
 <h2 id="browsing-an-environment">Browsing an environment<a class="headerlink" href="#browsing-an-environment" title="Permanent link">&para;</a></h2>
 <p>Select an environment to keep its targets and shared workflows together. Each
-member target has a collapsible sidebar group populated from its enabled feature
+member target has a collapsible sidebar group populated from its enabled view
 definitions. Opening a resource, detail, terminal or deployment workflow keeps the
-same environment selected. Breadcrumbs show environment, target and feature.
+same environment selected. Breadcrumbs show environment, target and view.
 Changing environments is explicit through the selector or Home.</p>
 <p>The environment overview collects each target’s configured summary cards and
 existing summary panels together. Panels show up to five rows, with <strong>View all</strong>
 opening the target’s full resource page inside the same environment. Requests are
-bounded and failures remain isolated by target/feature. Manual operations such as
+bounded and failures remain isolated by target/view. Manual operations such as
 host metrics are not automatically triggered. No cross-target mutation is implied
 by displaying resources together.</p>
 <p>Environment <code>batches</code> expose shared operations such as SSH fleet metrics or fleet
 commands. Their eligible targets are intersected with the environment membership;
 the execution page lets the operator choose a subset and reports each target’s
-result separately. These workflows remain alongside individual target features.
+result separately. These workflows remain alongside individual target views.
 <code>navigation</code> continues to control labels, grouping and ordering; target membership
 determines the collapsible resource groups. Installation settings remain at Home.</p>
 <p>Scoped resource URLs use
-<code>#/environments/&lt;environment&gt;/targets/&lt;target&gt;/&lt;feature&gt;</code> and retain this prefix for
-details and workflows. Direct <code>#/&lt;target&gt;/&lt;feature&gt;</code> bookmarks still work without
+<code>#/environments/&lt;environment&gt;/targets/&lt;target&gt;/&lt;view&gt;</code> and retain this prefix for
+details and workflows. Direct <code>#/&lt;target&gt;/&lt;page&gt;</code> links work without
 implicitly selecting an environment. An explicit scoped URL cannot open a target
 outside that environment. Environment membership controls presentation, not user
 permissions. Accounts can have multiple configured roles; operation permissions
@@ -2376,55 +2238,9 @@ interactive terminals do not show a refresh button.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../quickstart/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Quickstart
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../concepts/" class="md-footer__link md-footer__link--next" aria-label="Next: Concepts and terminology">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Concepts and terminology
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2455,7 +2271,7 @@ interactive terminals do not show a refresh button.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

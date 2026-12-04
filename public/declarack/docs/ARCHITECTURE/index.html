@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="./.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="./.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../docs/CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="./.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1315,6 +1155,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1761,11 +1628,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -2108,12 +1970,16 @@ contains adoption goals; the guide distinguishes those from current behavior.</p
 <td>Named calls, typed arguments, request or command configuration, result format, and supported execution scopes</td>
 </tr>
 <tr>
-<td>Feature definitions</td>
-<td>Navigation, routes, tables, forms, metrics cards, actions, and JSONata display mappings</td>
+<td>View definitions</td>
+<td>Reusable inventory, details, selectors, forms, actions and JSONata display mappings</td>
+</tr>
+<tr>
+<td>Page definitions</td>
+<td>Navigation presentation, target bindings, layout, view instances, sources and standalone forms</td>
 </tr>
 <tr>
 <td>Deployment configuration</td>
-<td>Config storage selection, target addresses, enabled features, adapter directory, and references to mounted credentials</td>
+<td>Config storage selection, target addresses, enabled pages, adapter directory, and references to mounted credentials</td>
 </tr>
 </tbody>
 </table>
@@ -2143,39 +2009,39 @@ assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adap
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adapter.py:register</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">docker</span><span class="p p-Indicator">]</span>
 </code></pre></div>
-<p>At startup, the core reads the manifests, checks their IDs and interface versions, then loads adapters in dependency order. Each entry point registers the connection types and execution methods it supplies, along with schemas for their configuration. The core validates the target, operation, and feature definitions against that registry before serving the application. Duplicate IDs, missing dependencies, unsupported versions, and unknown references are startup errors that name the affected package or config entry.</p>
-<p>An adapter can also bundle operation and feature definitions. Its manifest lists those files by path relative to the package directory. Discovery makes the definitions available, and the installation config chooses which features to enable on each target. A package that registers only a connection or executor can be used by definitions supplied elsewhere in the deployment.</p>
-<p>To add an adapter, put its directory under one of the discovery roots, make its dependencies available in the image if it has any, reference its registered connection or execution method in config, and restart the dashboard. The core and generic UI renderer require no changes. Feature definitions can use the shared UI components. A bespoke React page still needs a frontend build.</p>
-<p>Adapter Python runs inside the dashboard process with its credentials and connection permissions. Treat an adapter directory like application code and restrict who can modify it. The Settings UI edits supported target settings. Top-level operation, feature, authentication, and legacy-workspace changes happen through deployment; see the configuration guide for the exact restriction. Adapter installation also happens through deployment.</p>
-<p>The initial implementation includes Docker socket, Swarm node jobs, SSH, and HTTP adapters. Stack, config, and secret views use the same renderer as other features. Use <code>legacy_workspace</code> to associate an existing database and bookmarks with one configured Swarm target. See <a href="../project-readme/">README.md</a> for deployment switches.</p>
+<p>At startup, the core reads the manifests, checks their IDs and interface versions, then loads adapters in dependency order. Each entry point registers the connection types and execution methods it supplies, along with schemas for their configuration. The core validates the target, operation, and view definitions against that registry before serving the application. Duplicate IDs, missing dependencies, unsupported versions, and unknown references are startup errors that name the affected package or config entry.</p>
+<p>An adapter can also bundle operation, view and page definitions. Its manifest lists those files by path relative to the package directory. Discovery makes the definitions available, and the installation config chooses which pages to enable on each target. A package that registers only a connection or executor can be used by definitions supplied elsewhere in the deployment.</p>
+<p>To add an adapter, put its directory under one of the discovery roots, make its dependencies available in the image if it has any, reference its registered connection or execution method in config, and restart the dashboard. The core and generic UI renderer require no changes. View definitions can use the shared UI components. A bespoke React page still needs a frontend build.</p>
+<p>Adapter Python runs inside the dashboard process with its credentials and connection permissions. Treat an adapter directory like application code and restrict who can modify it. The Settings UI edits supported target settings. Top-level operation, view, authentication, and legacy-workspace changes happen through deployment; see the configuration guide for the exact restriction. Adapter installation also happens through deployment.</p>
+<p>The initial implementation includes Docker socket, Swarm node jobs, SSH, and HTTP adapters. Stack, config, and secret views use the same renderer as other views. Target IDs scope saved resource metadata; no target aliases or default-scope compatibility mapping are supported. See <a href="../project-readme/">README.md</a> for deployment switches.</p>
 <h2 id="connections-and-operations">Connections and operations<a class="headerlink" href="#connections-and-operations" title="Permanent link">&para;</a></h2>
-<p>A target defines where a request goes. An operation defines what happens there. The names a feature invokes exist only when the loaded operation definitions register them.</p>
+<p>A target defines where a request goes. An operation defines what happens there. The names a view invokes exist only when the loaded operation definitions register them.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">targets</span><span class="p">:</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">production</span><span class="p">:</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">swarm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">agent_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">registry.example.com/declarack:0.3</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volumes</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">host_metrics</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="nt">lab</span><span class="p">:</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/docker-lab.sock</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volumes</span>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networks</span>
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">  </span><span class="nt">backup</span><span class="p">:</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backup.example.com</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">host_metrics</span>
 <a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="nt">credential</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ssh_backup</span>
 <a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">  </span><span class="nt">inventory</span><span class="p">:</span>
 <a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http</span>
 <a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nt">base_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://inventory.example.com</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">asset_inventory</span>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="nt">credential</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">token_inventory</span>
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nt">auth</span><span class="p">:</span>
@@ -2222,10 +2088,10 @@ assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adap
 <p>Multiple bindings for an operation should expose a documented shared result shape. The volume collectors return name, driver, and local container attachments on both targets. Swarm adds node identity. All-node results wrap the individual responses so the view can report partial failures.</p>
 <h2 id="swarm-behavior">Swarm behavior<a class="headerlink" href="#swarm-behavior" title="Permanent link">&para;</a></h2>
 <p>Swarm uses the <strong>manager's Docker socket</strong> for all cluster access. An inspect operation is a direct request. An <code>exec</code> operation scoped to a Swarm node uses the same connection to start a short-lived job pinned to that node. The job runs from the dashboard image, emits structured output to stdout, and exits. The manager reads the task logs and removes the job. Worker operations have no SSH fallback or network callback.</p>
-<p>An explicit <strong>All nodes</strong> request takes a snapshot of the selected nodes and fans out with bounded concurrency. The runner returns one result or error per node, including unavailable nodes. The feature can flatten successful results into a table or calculate a summary while showing how many nodes reported. Volume writes stay scoped to one node. If a write times out and its outcome is uncertain, refresh the affected node's state before retrying.</p>
+<p>An explicit <strong>All nodes</strong> request takes a snapshot of the selected nodes and fans out with bounded concurrency. The runner returns one result or error per node, including unavailable nodes. The view can flatten successful results into a table or calculate a summary while showing how many nodes reported. Volume writes stay scoped to one node. If a write times out and its outcome is uncertain, refresh the affected node's state before retrying.</p>
 <p>Keep coordination in reusable code. Swarm owns job placement and cleanup, version-aware service and node updates, and stack deployment through the manager. Simple inventory requests belong in operation config. Stack workflows can call code for Git checkout, preview validation, and deployment.</p>
 <h2 id="views-state-and-settings">Views, state, and settings<a class="headerlink" href="#views-state-and-settings" title="Permanent link">&para;</a></h2>
-<p>Feature definitions tie operations to routes and shared UI components. For example, Volumes declares an inventory table, a node selector on Swarm, and create and remove actions. JSONata can transform rows or compute totals. Resource IDs, action inputs, and authorization remain independently validated by the backend. Details and creation forms retain their own URLs.</p>
+<p>Views bind operations to reusable management UI; pages own routes, layout and target-bound view instances. For example, Volumes declares an inventory table, a node selector on Swarm, and create and remove actions. JSONata can transform rows or compute totals. Resource IDs, action inputs, and authorization remain independently validated by the backend. Details and creation forms retain their own URLs.</p>
 <p>Metrics are <strong>on demand</strong> for every target. Opening a view launches no collector. An explicit request can sample counters briefly and return one snapshot. Keep snapshots in memory with their timestamps. Swarm and SSH can expose the same host metrics page by returning the same fields.</p>
 <p>The database owns the saved and active system configuration revisions. Files, folders, Git and Swarm configs supply import/publication sources. Sources seed an empty database; subsequent startup loads its active revision unless <code>DECLARACK_CONFIG_FORCE_LOAD=1</code>. Local <code>DECLARACK_CONFIG_WRITE_BACK=1</code> publishes documents with recovery journaling before activation. See <a href="../docs/STORAGE/#active-system-configuration">configuration storage</a>. Source providers retain these publication mechanisms:</p>
 <table>
@@ -2253,9 +2119,9 @@ assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adap
 <p>Validate the expected revision before saving. Prefer mounted secrets for credential values; inline profile values also persist in configuration history and exports. A Swarm config can reference an already mounted secret for first-administrator bootstrap. Swarm config storage manages the system configuration, not all application state. GUI-managed sources, legacy encrypted PATs/keys, checks and history use the shared SQLAlchemy persistence service: SQLite by default or PostgreSQL. Adapters use namespaced documents; Compose inline files are reconstructed locally. Persist the selected database. See <a href="../docs/STORAGE/">storage</a> for explicit upgrade/import and execution boundaries. A fully stateless source-management mode remains an architectural goal.</p>
 <h2 id="adoption">Adoption<a class="headerlink" href="#adoption" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Introduce the adapter registry and extract Networks as the first configured feature. Prove the same network view works on a Swarm manager and a standalone Docker engine.</li>
+<li>Introduce the adapter registry and extract Networks as the first configured view. Prove the same network view works on a Swarm manager and a standalone Docker engine.</li>
 <li>Extract Volumes and Host Metrics. Verify direct engine calls, node-pinned jobs, explicit fan-out, and SSH collection with a shared metrics response. Confirm that opening a metrics page launches no work.</li>
-<li>Migrate the remaining Swarm features and prove a generic upstream HTTP integration by adding its adapter and config without changing core code. Preserve the existing single-manager setup and bookmarks during the migration.</li>
+<li>Migrate the remaining Swarm views and prove a generic upstream HTTP integration by adding its adapter and config without changing core code. Preserve the existing single-manager setup and bookmarks during the migration.</li>
 <li>Add the Settings storage adapters and test config conflicts, reload, rollback, and mounted-secret authentication. Run live smoke tests with a Swarm manager and worker, a standalone engine, and a Linux SSH host. Measure the production image against the 50 MB compressed target.</li>
 </ol>
 <h2 id="current-implementation-boundaries">Current implementation boundaries<a class="headerlink" href="#current-implementation-boundaries" title="Permanent link">&para;</a></h2>
@@ -2285,9 +2151,10 @@ YAML configuration revisions. <code>auth.provider</code> is <code>local</code>; 
 <code>bootstrap_credential</code> basic profile seeds only the first account when no users
 exist. Otherwise bootstrap uses <code>DECLARACK_ADMIN_USERNAME</code> and a password file or
 environment value. Existing accounts ignore subsequent bootstrap secret changes.
-<code>session_hours</code> defaults to 8 (1–168). All administrators have full installation,
-credential and workload access; environment grouping is not a permission boundary.
-There are no granular roles, teams or SSO, and HTTP Basic Auth is unsupported.</p>
+<code>session_hours</code> defaults to 8 (1–168). Administrators have full installation, credential and workload access. Other users
+can combine configured roles granting operations on targets. Environment grouping
+is not a permission boundary. Teams and SSO are not implemented, and HTTP Basic
+Auth is unsupported.</p>
 <p>Passwords use scrypt hashes; opaque session tokens are stored as hashes in the
 database. The HTTP layer requires cookies and action/CSRF headers for authenticated
 writes. Cookies are HttpOnly/SameSite=Lax and Secure when HTTPS is observed.
@@ -2304,6 +2171,7 @@ generic resource audit log; direct calls do not all produce recorded plans. Demo
 startup-only certificate loading, and no ACME, automatic renewal or redirect
 listener. Explicit trusted proxy IPs/CIDRs permit one forwarded proto/client hop,
 never forwarded host/prefix. See <a href="../docs/USERS_AND_TLS/">administrators, recovery and TLS</a>.</p>
+<p>See <a href="../docs/PAGES_AND_VIEWS/">pages and reusable views</a> for composition, target-bound templates, standalone forms and refresh behavior.</p>
 
 
 
@@ -2326,55 +2194,9 @@ never forwarded host/prefix. See <a href="../docs/USERS_AND_TLS/">administrators
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../docs/HEALTH_CHECKS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Health information">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Health information
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../docs/CODE_ORGANIZATION/" class="md-footer__link md-footer__link--next" aria-label="Next: Code organization and development">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Code organization and development
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2405,7 +2227,7 @@ never forwarded host/prefix. See <a href="../docs/USERS_AND_TLS/">administrators
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../assets/javascripts/bundle.9e76c64c.min.js"></script>

@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1315,6 +1155,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1794,11 +1661,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -2211,7 +2073,7 @@ The table distinguishes implemented actions from candidates for broader Docker C
 </table>
 <h2 id="configured-actions">Configured actions<a class="headerlink" href="#configured-actions" title="Permanent link">&para;</a></h2>
 <p>An operation defines execution and validated inputs in <code>backend/adapters/docker/operations.yaml</code>.
-A feature defines its UI in <code>features.yaml</code>. For example:</p>
+A view defines its UI in <code>views.yaml</code>. For example:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pause container</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers.pause</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pause</span>
@@ -2229,10 +2091,10 @@ use <code>variant: destructive</code> and a modal confirmation showing the targe
 Dialogs focus Cancel initially, contain keyboard focus, and support Escape before
 execution. Creation uses dedicated pages.
 <code>workflow.create_only</code> keeps create forms separate from inspect pages.</p>
-<p>Enabled features determine the backend operation allowlist. An action can be
-removed by overriding its feature definition in deployment configuration; hiding
+<p>Enabled views determine the backend operation allowlist. An action can be
+removed by overriding its view definition in deployment configuration; hiding
 a button alone is not authorization. Internal terminal transport operations are
-explicitly listed as hidden feature actions so they remain part of that allowlist.</p>
+explicitly listed as hidden view actions so they remain part of that allowlist.</p>
 <h2 id="interactive-container-terminals">Interactive container terminals<a class="headerlink" href="#interactive-container-terminals" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Containers → Open terminal</strong>. Select <code>/bin/sh</code>, <code>/bin/bash</code>, or
 <code>/bin/ash</code> (it must exist in the image) and optionally an exec user. Connect runs
@@ -2281,7 +2143,7 @@ node errors remain visible alongside successful results. Publish and configure
 the updated image for both the dashboard and <code>DECLARACK_AGENT_IMAGE</code> before using
 this new node-agent operation. No worker SSH is used.</p>
 <p>The generic action renderer supports <code>immediate: true</code> for input-free read actions
-and <code>result: replace</code> to render their response using the feature's existing YAML
+and <code>result: replace</code> to render their response using the view's existing YAML
 mapping. Failed size collection preserves the previous snapshot.</p>
 <h2 id="compact-inventories-paging-and-full-inspection">Compact inventories, paging, and full inspection<a class="headerlink" href="#compact-inventories-paging-and-full-inspection" title="Permanent link">&para;</a></h2>
 <p>Inventory tables default to compact spacing. Use <strong>Compact / Comfortable</strong> to
@@ -2299,7 +2161,7 @@ response for containers, images, networks, volumes, services, nodes, tasks, conf
 and secrets. JSON is unmasked, including environment variables, labels, and driver
 options. Docker itself does not return secret payloads. The summary APIs retain
 their projections. JSON inspection is a configured, on-demand action, subject to
-the enabled feature allowlist. Volume inspect in Swarm uses a single-node job.</p>
+the enabled view allowlist. Volume inspect in Swarm uses a single-node job.</p>
 <p>The explorer supports expandable nested trees, key/value search, expand/collapse,
 plain JSON text, clipboard copy, and local JSON download. Copy/download always
 include the entire response, even when the tree is filtered. No external JSON
@@ -2327,13 +2189,13 @@ sections. Children are loaded only when expanded. They use Swarm task records to
 show container IDs, node placement, slot, current and desired state, and errors,
 including historical and pending tasks. IDs link to task details; the manager API
 does not proxy inspect/exec for worker containers. No worker SSH is used.</p>
-<p>Features declare <code>children</code> and <code>related</code> definitions containing an operation,
+<p>Views declare <code>children</code> and <code>related</code> definitions containing an operation,
 JSONata input mapping, rows and columns. Related sections can declare their own
-children. These operations are included in the feature allowlist and checked for
+children. These operations are included in the view allowlist and checked for
 provider compatibility. The renderer is generic; stack association logic stays in
 the Swarm backend. Related tables support search, sorting, and paging.</p>
 <h2 id="standalone-compose-projects">Standalone Compose projects<a class="headerlink" href="#standalone-compose-projects" title="Permanent link">&para;</a></h2>
-<p>Standalone targets can enable <code>features: [compose, containers, images, networks,
+<p>Standalone targets can enable <code>pages: [compose, containers, images, networks,
 volumes, disk_usage]</code>. The default target and example config include Compose.
 Discovery uses <code>docker compose ls --all --format json</code>, with a Docker project-label
 fallback if the CLI is unavailable. Stopped projects are included. Project detail
@@ -2353,7 +2215,7 @@ saved accessible source. Relative bind mounts resolve from the dashboard's sourc
 path; use matching absolute paths on the Docker host (or absolute bind paths in the
 Compose file). External resources without project labels are not enumerated by the
 project resource view. The runtime image includes the Compose CLI plugin.
-BuildKit-only Compose build features require a separately mounted Buildx CLI
+BuildKit-only Compose build views require a separately mounted Buildx CLI
 plugin; it is not bundled in the small default runtime. Standard deployments
 using published images do not need that plugin.</p>
 <h2 id="swarm-worker-terminal-adapter">Swarm worker terminal adapter<a class="headerlink" href="#swarm-worker-terminal-adapter" title="Permanent link">&para;</a></h2>
@@ -2445,55 +2307,9 @@ continues to return the original manager task response.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../RESOURCE_CLONING_AND_PLANS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Resource cloning and operation plans">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Resource cloning and operation plans
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../HEALTH_CHECKS/" class="md-footer__link md-footer__link--next" aria-label="Next: Health information">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Health information
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2524,7 +2340,7 @@ continues to return the original manager task response.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

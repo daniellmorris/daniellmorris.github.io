@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -571,23 +429,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -1086,11 +936,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1253,11 +1098,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1417,6 +1257,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1717,11 +1584,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -2019,6 +1881,9 @@ only; entered values are browser-local data, not a secure credential vault.</p>
    and JSON exports. Inspect <code>pages.fleet.blocks</code> in Settings to copy the pattern.
    Monitoring includes simulated Grafana dashboards and Prometheus scrape targets;
    the SSH host supports sample metrics and simulated command output.</li>
+<li>Open <strong>Management composition</strong> to try a reusable Containers view next to a
+   standalone Start form. Starting or stopping a synthetic container refreshes
+   the running-count source; the form also refreshes the Containers view.</li>
 <li>Open <strong>Settings</strong>, select <code>dashboard.yaml</code>, change a page title or columns,
    then <strong>Review &amp; save file → Save configuration → Activate configuration</strong>.
    Saving and activation remain separate, just as in the real application.</li>
@@ -2030,7 +1895,7 @@ an explicit demo error. Terminals, real connection tests, stack deployments,
 arbitrary command/HTTP execution, scheduled check execution and source-provider
 import/publication require the real backend. Configuration validation checks the
 demo’s supported structure; it does not execute Python adapter validators. New
-custom pages/features can reuse simulated operations, but new operation definitions
+custom pages/views can reuse simulated operations, but new operation definitions
 do not automatically gain an executable simulation. Configuration containing
 scheduled checks does not start a scheduler in the browser.</p>
 <h2 id="publish-on-static-hosting">Publish on static hosting<a class="headerlink" href="#publish-on-static-hosting" title="Permanent link">&para;</a></h2>
@@ -2079,7 +1944,7 @@ root hosting; no Python server, Functions or database binding is required.</p>
 <h2 id="maintain-the-simulation">Maintain the simulation<a class="headerlink" href="#maintain-the-simulation" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>frontend/src/demo/config.yaml</code>: editable default configuration; uses production
-  schemas, features, operations and JSONata mappings.</li>
+  schemas, views, operations and JSONata mappings.</li>
 <li><code>frontend/src/demo/seed.json</code>: generated, checked-in adapter contracts and
   synthetic Docker fixtures. No real environment snapshots or credentials.</li>
 <li><code>state.mjs</code>, <code>api.mjs</code>, <code>operations.mjs</code>: demo-only state, API contracts and
@@ -2090,7 +1955,7 @@ root hosting; no Python server, Functions or database binding is required.</p>
 <li><code>bootstrap.js</code>: registers the worker before the renderer mounts and adds the
   demo banner/reset control.</li>
 </ul>
-<p>After changing built-in feature/operation YAML, fixtures or default demo config:</p>
+<p>After changing built-in view/operation YAML, fixtures or default demo config:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>tools.demo_seed
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>npm<span class="w"> </span>run<span class="w"> </span>test:demo<span class="w"> </span>--prefix<span class="w"> </span>frontend
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>npm<span class="w"> </span>run<span class="w"> </span>build:demo<span class="w"> </span>--prefix<span class="w"> </span>frontend
@@ -2108,7 +1973,7 @@ active configuration is intentionally retained. Use <strong>Reset demo</strong> 
 latest fixtures, including nested groups, the replica chart and task expansion.
 Reset discards only this playground's local changes. Save any synthetic configuration
 you want to retain first. The normal production build does not include demo fixtures.</p>
-<p>HTTP targets accept <code>max_response_mib</code> (integer 1–64, default 2), and table/feature
+<p>HTTP targets accept <code>max_response_mib</code> (integer 1–64, default 2), and table/view
 <code>exports</code> accepts a boolean, matching production validation for those settings.
 The playground never makes upstream HTTP calls, so the byte limit is only validated
 here; real response collection and enforcement require the Python backend.</p>
@@ -2134,55 +1999,9 @@ here; real response collection and enforcement require the Python backend.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../CREDENTIALS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Credential management">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Credential management
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../TEMPLATES_AND_DYNAMIC_FORMS/" class="md-footer__link md-footer__link--next" aria-label="Next: Integration setup">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Integration setup
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2213,7 +2032,7 @@ here; real response collection and enforcement require the Python backend.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

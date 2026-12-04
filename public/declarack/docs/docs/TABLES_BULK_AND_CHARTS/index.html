@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1315,6 +1155,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1717,11 +1584,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1987,12 +1849,12 @@
 
 
 <h1 id="reusable-tables-bulk-actions-refresh-and-charts">Reusable tables, bulk actions, refresh and charts<a class="headerlink" href="#reusable-tables-bulk-actions-refresh-and-charts" title="Permanent link">&para;</a></h1>
-<p>These capabilities belong to the framework. Features and adapters supply data,
+<p>These capabilities belong to the framework. Views and adapters supply data,
 expressions, input schemas and operations; the renderer contains no resource-type
 switches. Built-in Docker/Swarm configurations demonstrate them, and custom HTTP
-or SSH features use the same definitions.</p>
+or SSH views use the same definitions.</p>
 <h2 id="inventory-filters-exports-and-refresh">Inventory filters, exports and refresh<a class="headerlink" href="#inventory-filters-exports-and-refresh" title="Permanent link">&para;</a></h2>
-<p>A feature or custom-page panel can define up to 12 filters. Each filter maps a row
+<p>A view or custom-page panel can define up to 12 filters. Each filter maps a row
 with JSONata, then compares its string value to the selected choice. Filters combine
 with text search and sorting. Empty selection means all values.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">filters</span><span class="p">:</span>
@@ -2006,7 +1868,7 @@ including rows beyond the current page. CSV includes the visible columns (panel
 columns for custom pages). Values are quoted and spreadsheet formula prefixes are
 neutralized. JSON contains full mapped row objects with original value types; it
 is unmasked. Hidden columns affect CSV only. Exports are browser downloads and do
-not write application storage. Set <code>exports: false</code> on a feature or dashboard table block to hide both buttons;
+not write application storage. Set <code>exports: false</code> on a view or dashboard table block to hide both buttons;
 exports default to enabled. This controls presentation rather than authorization.
 Related-resource tables retain their existing UI.</p>
 <p>Custom-page panels now have search, filters, sorting and page-size controls rather
@@ -2014,11 +1876,11 @@ than truncating results permanently. Their <code>limit</code> remains the initia
 (1–100). Inventory selection supports up to 100 resources across pages. Select-all
 selects only the current page, within that cap. Refresh clears selection; auto
 refresh pauses while resources are selected.</p>
-<p>Feature and page <code>refresh_interval</code> defaults to <code>0</code> (off), or can be 5–3600 seconds.
+<p>View and page <code>refresh_interval</code> defaults to <code>0</code> (off), or can be 5–3600 seconds.
 The UI offers an independent, session-only interval selector. Hidden browser tabs
 start no new refreshes, missed ticks do not queue, and refreshes do not overlap.
 Inventory refresh pauses during actions, confirmation, bulk selection and loading.
-Detail editors and on-demand/manual features do not refresh automatically.
+Detail editors and on-demand/manual views do not refresh automatically.
 Custom-page refresh collects only non-manual sources; manual metrics remain explicit.
 This is browser-driven polling, not a background scheduler. Checks remain separate.</p>
 <h2 id="reviewed-bulk-actions">Reviewed bulk actions<a class="headerlink" href="#reviewed-bulk-actions" title="Permanent link">&para;</a></h2>
@@ -2036,14 +1898,14 @@ This is browser-driven polling, not a background scheduler. Checks remain separa
 </code></pre></div>
 <p><code>selection_key</code> is a stable unique row field path, defaulting to <code>details.row_id</code>.
 Values must be strings or safe integers; map other identities to strings.
-Composite identities can be created by the feature's <code>rows</code> mapping: the built-in
+Composite identities can be created by the view's <code>rows</code> mapping: the built-in
 volume table uses node ID plus volume name. Bulk actions require a confirmation,
 row-bound inputs and a stable key. They reuse ordinary operation schemas/defaults;
 shared inventory inputs such as selected node scope supply matching action inputs.
 Actions needing additional user-entered values are skipped if their required
 inputs cannot be supplied. Terminals and file browsers cannot be bulk actions.</p>
 <p>The browser submits selected keys and the action's operation name, not arbitrary
-execution definitions. The server verifies that the feature/action is enabled on
+execution definitions. The server verifies that the view/action is enabled on
 the target, re-reads inventory, maps rows and checks <code>enabled_when</code>, <code>disabled</code> and
 operation arguments. Missing/ineligible resources are listed as skipped. Ambiguous
 inventory keys are rejected. The confirmation shows eligible count, keys and skips.
@@ -2055,7 +1917,7 @@ fails, and the Operations page preserves each result. Nested asynchronous runs a
 watched by their run ID (up to one hour); timeout does not cancel the child. There
 are no automatic mutation retries or bulk rollback. Inventory/action state can
 still change after preview: adapters/remote APIs must enforce their own constraints.
-A per-target/feature bulk lock prevents overlapping bulk runs of that feature; it
+A per-target/view bulk lock prevents overlapping bulk runs of that view; it
 does not lock external clients or every individual action.</p>
 <p>Bulk execution uses the same durable run store and interruption rules described in
 <a href="../RESOURCE_CLONING_AND_PLANS/">operation plans</a>. Closing the browser does not stop
@@ -2063,8 +1925,8 @@ server execution. Normal mutations stop if their journal cannot be written;
 explicit recovery safety steps remain best effort when storage fails.</p>
 <p>API routes (under existing authentication and action-request protection):</p>
 <ul>
-<li><code>POST /api/v1/targets/&lt;target&gt;/features/&lt;feature&gt;/bulk/preview</code></li>
-<li><code>POST /api/v1/targets/&lt;target&gt;/features/&lt;feature&gt;/bulk/run</code></li>
+<li><code>POST /api/v1/targets/&lt;target&gt;/views/&lt;view&gt;/bulk/preview</code></li>
+<li><code>POST /api/v1/targets/&lt;target&gt;/views/&lt;view&gt;/bulk/run</code></li>
 </ul>
 <p>Both receive <code>{operation, keys, inputs}</code>; run additionally requires <code>digest</code> and
 <code>confirmed: true</code>. Selection is limited to 100 keys and inventory to 10,000 rows.</p>
@@ -2166,55 +2028,9 @@ for schema, input units, precision and examples.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../CUSTOM_PAGES/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Custom pages">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Custom pages
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../ROW_ACTION_OUTPUTS/" class="md-footer__link md-footer__link--next" aria-label="Next: Action output placement and viewers">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Action output placement and viewers
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2245,7 +2061,7 @@ for schema, input units, precision and examples.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

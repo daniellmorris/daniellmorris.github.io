@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -571,23 +429,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -1075,11 +925,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1242,11 +1087,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1406,6 +1246,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1706,11 +1573,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1992,9 +1854,9 @@ also has an SSH-tunneled variant. These connect to existing systems; they do not
 provision Docker engines, Swarm clusters or monitoring servers. SSH keys,
 known_hosts and optional bearer-token files must already be mounted in Declarack.
 HTTP bearer/basic credentials require HTTPS, as they do for manually configured targets.</p>
-<p>Generated operation and feature IDs use the new target ID as a namespace, allowing
+<p>Generated operation and view IDs use the new target ID as a namespace, allowing
 multiple copies of an integration. Existing targets, files, operation definitions
-and feature definitions are never overwritten. Sequential default filenames such
+and view definitions are never overwritten. Sequential default filenames such
 as <code>zz-integrations/000001-staging.yaml</code> preserve the order of successive additions.
 If another later source overrides the target or environment membership, review
 fails with a filename-ordering error rather than silently losing the new target.</p>
@@ -2009,9 +1871,9 @@ file references. The generated fragment remains ordinary editable configuration.
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">integration-templates.yaml</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>Those files contain an <code>integration_templates</code> mapping, just like adapter operation
-and feature files. Trusted system configuration can also add templates under the
+and view files. Trusted system configuration can also add templates under the
 same top-level key. Duplicate IDs are rejected. Changes to deployment-managed
-single-file template definitions follow the same restrictions as operation/feature
+single-file template definitions follow the same restrictions as operation/view
 definitions; folder configuration authors can edit their source files and reload.</p>
 <p>Here is a complete additional template fragment, using the installed Docker adapter:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">integration_templates</span><span class="p">:</span>
@@ -2030,7 +1892,7 @@ definitions; folder configuration authors can edit their source files and reload
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">          </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="s">'{{label}}'</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">          </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">          </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="s">'{{socket}}'</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">          </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">disk_usage</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">          </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">disk_usage</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p><code>id</code> and <code>label</code> are common fields supplied by the framework; environment placement
 is handled separately. Template fields support text, number, checkbox and static
@@ -2042,13 +1904,13 @@ parameter's type. Embedded placeholders interpolate text, including mapping keys
 such as <code>{{id}}.resources</code>. YAML is serialized after expansion; parameter text is
 never evaluated as YAML, shell commands or JavaScript. Empty optional mapping
 values are omitted; <code>false</code> and <code>0</code> are preserved. A template must create exactly
-the requested target ID. It may additionally add namespaced operations, features,
+the requested target ID. It may additionally add namespaced operations, views,
 pages, checks or batches. It cannot modify auth or configuration-storage settings.</p>
 <p>Installed definitions are examples under
 <code>backend/adapters/{docker,swarm,ssh,http}/integration-templates.yaml</code>. Templates are
 trusted configuration, not remotely downloaded packages or an installer mechanism.
 The HTTP API preset supplies a generic one-column JSON view; customize the saved
-feature columns, actions and mappings in YAML to fit the actual API.</p>
+view columns, actions and mappings in YAML to fit the actual API.</p>
 <p>API endpoints use existing application authentication/action-request protection:</p>
 <ul>
 <li><code>GET /api/v1/settings/integrations</code>: templates, environments and source revision.</li>
@@ -2119,7 +1981,7 @@ an API is unavailable or an existing value is not returned.</p>
 <a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">      </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
 </code></pre></div>
 <p>The example operation names must be defined as compatible reads in your own
-features. Missing parent values block collection. Changing a parent clears its
+views. Missing parent values block collection. Changing a parent clears its
 transitive dependents and invalidates reviewed results. Reset maps also clear
 fields depending on the values they change. Unknown parents and dependency cycles
 are rejected at configuration load. Query input changes start a fresh read;
@@ -2152,55 +2014,9 @@ and adapter validation remain authoritative for actual changes.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../BROWSER_DEMO/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Browser playground">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Browser playground
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-footer__link md-footer__link--next" aria-label="Next: Volume browsing and SSH fleets">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Volume browsing and SSH fleets
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2231,7 +2047,7 @@ and adapter validation remain authoritative for actual changes.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

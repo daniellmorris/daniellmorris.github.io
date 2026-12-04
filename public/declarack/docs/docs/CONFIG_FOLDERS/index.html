@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1329,10 +1169,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-a-new-grafana-feature-in-the-real-lab" class="md-nav__link">
+  <a href="#try-a-new-grafana-view-in-the-real-lab" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Try a new Grafana feature in the real lab
+        Try a new Grafana view in the real lab
       </span>
     </span>
   </a>
@@ -1456,6 +1296,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1756,11 +1623,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1998,10 +1860,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-a-new-grafana-feature-in-the-real-lab" class="md-nav__link">
+  <a href="#try-a-new-grafana-view-in-the-real-lab" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Try a new Grafana feature in the real lab
+        Try a new Grafana view in the real lab
       </span>
     </span>
   </a>
@@ -2077,7 +1939,7 @@ file provider, rather than a requirement to maintain live YAML files for DB mode
 <p><code>DECLARACK_CONFIG</code> accepts either one YAML file or a directory. A directory is
 simply <strong>one large configuration merge</strong>. Its files are not independent packages
 and their directory names have no special meaning. After merging, Declarack
-validates the same targets, operations, features, pages, and authentication model
+validates the same targets, operations, views, pages, and authentication model
 used by a single-file installation.</p>
 <h2 id="start-with-the-example">Start with the example<a class="headerlink" href="#start-with-the-example" title="Permanent link">&para;</a></h2>
 <p>The image includes <code>/app/configurations/folder-example</code>; the repository copy is
@@ -2120,20 +1982,20 @@ editing or creating files additionally requires a writable mount and
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Original label</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">socket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">images</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">images</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 90-overrides.yaml</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">targets</span><span class="p">:</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">host</span><span class="p">:</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">My Docker host</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">features</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">containers</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>The result retains the connection and socket, replaces the label, and enables
 only <code>containers</code>. Lists do <strong>not</strong> concatenate. Overriding columns, actions,
-cards, or feature lists means supplying the complete desired list.</p>
+cards, or view lists means supplying the complete desired list.</p>
 <p>Each file is a normal root configuration fragment. A file under <code>targets/</code> still
 needs its <code>targets:</code> wrapper; no section is inferred from its filename. You can
-keep related target/operation/feature/page definitions together in one file or
+keep related target/operation/view/page definitions together in one file or
 split them among several. A commented-out/empty document contributes nothing.</p>
 <p>There is no include syntax, environment interpolation, deletion marker, or special
 merge directive. <code>null</code> is a value, not a delete instruction. Duplicate YAML keys
@@ -2158,7 +2020,7 @@ during validation causes a conflict instead of applying the stale candidate.</p>
 and retry. Parse errors identify the source filename; semantic validation errors
 identify affected configuration IDs/references. A read failure does not erase the
 currently running targets or pages.</p>
-<p>Reload supports changes to targets, operation definitions, feature definitions,
+<p>Reload supports changes to targets, operation definitions, view definitions,
 and custom pages using the adapters already loaded at startup. Removed or changed
 SSH targets retire their old forwards. New connections are still opened lazily;
 a successful reload validates configuration, not upstream availability.</p>
@@ -2166,7 +2028,7 @@ a successful reload validates configuration, not upstream availability.</p>
 legacy workspace identity/connection require a restart. New/changed adapter Python,
 process environment variables, ports, and mounts also require deployment/restart.
 Reload does not load new application code. Other open browser clients may need a
-page refresh to obtain changed navigation/feature definitions.</p>
+page refresh to obtain changed navigation/view definitions.</p>
 <p>There is no filesystem watcher/background auto-apply in this version. Reload is
 explicit and revision-checked. This makes a safe foundation for a future GUI
 edit/validate/preview/apply workflow without adding a second configuration store.</p>
@@ -2212,7 +2074,7 @@ continue to require a single file and retain their PR/redeployment behavior.
 A folder can still be delivered by your deployment pipeline from Git; that does
 not make it a GitHub Settings store. Packaging a folder into Swarm configs is a
 future capability, not an implicit behavior of this loader.</p>
-<h2 id="try-a-new-grafana-feature-in-the-real-lab">Try a new Grafana feature in the real lab<a class="headerlink" href="#try-a-new-grafana-feature-in-the-real-lab" title="Permanent link">&para;</a></h2>
+<h2 id="try-a-new-grafana-view-in-the-real-lab">Try a new Grafana view in the real lab<a class="headerlink" href="#try-a-new-grafana-view-in-the-real-lab" title="Permanent link">&para;</a></h2>
 <p>The <a href="../../examples/multi-environment/">multi-environment lab</a> now generates
 its five-target configuration under <code>runtime/config/</code> and loads that directory.
 After building/updating its Declarack container, copy the supplied optional fragment:</p>
@@ -2220,11 +2082,11 @@ After building/updating its Declarack container, copy the supplied optional frag
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">   </span>examples/multi-environment/runtime/config/50-grafana-health.yaml
 </code></pre></div>
 <p>Open Settings and select <strong>Reload configuration</strong>. You get a new <strong>Grafana health</strong>
-feature and a <strong>Grafana status</strong> custom page, backed by the real Grafana <code>/api/health</code>
+view and a <strong>Grafana status</strong> custom page, backed by the real Grafana <code>/api/health</code>
 response. No frontend rebuild is needed to load that definition. This is a complete
-example of one fragment adding an operation, feature, target capability, and page.</p>
+example of one fragment adding an operation, view, target capability, and page.</p>
 <p>Delete that extra file and reload to remove the additions. The example's overridden
-Grafana feature list explicitly retains its existing dashboard inventory feature.
+Grafana view list explicitly retains its existing dashboard inventory view.
 <code>lab.py configure</code> regenerates the five base fragments but preserves extra files
 such as this one; later overrides continue to take precedence.</p>
 <h2 id="reload-api">Reload API<a class="headerlink" href="#reload-api" title="Permanent link">&para;</a></h2>
@@ -2287,55 +2149,9 @@ and explicitly marked as truncated. Comparing never saves or activates changes;
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../CONFIGURATION/" class="md-footer__link md-footer__link--prev" aria-label="Previous: System configuration">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                System configuration
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../REGISTRIES_AND_GIT_SOURCES/" class="md-footer__link md-footer__link--next" aria-label="Next: Registry credentials and Git sources">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Registry credentials and Git sources
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -2366,7 +2182,7 @@ and explicitly marked as truncated. Comparing never saves or activates changes;
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>

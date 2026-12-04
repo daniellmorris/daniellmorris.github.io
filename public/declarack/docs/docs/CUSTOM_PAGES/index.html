@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../ENVIRONMENTS_AND_CHECKS/">
+        <link rel="prev" href="../PAGES_AND_VIEWS/">
       
       
         <link rel="next" href="../TABLES_BULK_AND_CHARTS/">
@@ -93,7 +93,9 @@
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Declarack Docs" class="md-header__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -189,143 +191,6 @@
       
         
           
-            
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  Home
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../start/quickstart/" class="md-tabs__link">
-          
-  
-  Get started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/configuration-workflow/" class="md-tabs__link">
-          
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../tutorials/api-interface/" class="md-tabs__link">
-          
-  
-  Tutorials
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
-          
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../project/documentation/" class="md-tabs__link">
-          
-  
-  Project
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
         
       
       <main class="md-main" data-md-component="main">
@@ -339,10 +204,8 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Declarack Docs" class="md-nav__button md-logo" aria-label="Declarack Docs" data-md-component="logo">
       
@@ -401,11 +264,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -568,11 +426,6 @@
     
     
     
-    
-      
-      
-        
-      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -979,11 +832,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -1148,23 +996,15 @@
     
     
     
-      
-        
-        
-      
-      
-        
-      
     
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1315,6 +1155,33 @@
     
   
   Targets, environments and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PAGES_AND_VIEWS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pages and reusable views
 
     
   </span>
@@ -1861,11 +1728,6 @@
     
     
     
-      
-      
-        
-      
-    
     
     <li class="md-nav__item md-nav__item--nested">
       
@@ -2277,17 +2139,17 @@
 <h1 id="custom-pages-across-targets">Custom pages across targets<a class="headerlink" href="#custom-pages-across-targets" title="Permanent link">&para;</a></h1>
 <p>A custom page can query several configured targets and combine their responses in
 one layout. It uses the same named operations, JSONata mappings, shared cards,
-tables, badges, and detail routes as normal features. No resource-specific JSX or
+tables, badges, and detail routes as normal views. No resource-specific JSX or
 new adapter is needed for sources using existing execution mechanisms.</p>
-<p>A <strong>feature</strong> describes a capability on one target. An <strong>environment summary</strong>
-shows feature cards grouped by target. A <strong>custom page</strong> composes named sources
+<p>A <strong>view</strong> describes a capability on one target. An <strong>environment summary</strong>
+shows view cards grouped by target. A <strong>custom page</strong> composes named sources
 from multiple targets and can calculate values across them.</p>
 <p>See the full <a href="../../configurations/operations-dashboard.yaml">operations dashboard preset</a>
 for a Docker + Swarm + Prometheus example. The normal
 <a href="../../dashboard.example.yaml">example config</a> also includes a local Engine dashboard.</p>
 <h2 id="page-definition">Page definition<a class="headerlink" href="#page-definition" title="Permanent link">&para;</a></h2>
 <p>Add a <code>pages</code> mapping at the top level of the main system config, alongside
-<code>targets</code>, <code>operations</code>, and <code>features</code>:</p>
+<code>targets</code>, <code>operations</code>, and <code>views</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">pages</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">workloads</span><span class="p">:</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Workload overview</span>
@@ -2317,7 +2179,7 @@ for a Docker + Swarm + Prometheus example. The normal
 <a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
 <a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$count(data.containers[State = "running"])</span>
 <a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">      </span><span class="nt">feature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">      </span><span class="nt">view</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
 <a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Running local containers</span>
 <a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">      </span><span class="nt">layout</span><span class="p">:</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">        </span><span class="nt">span</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -2328,7 +2190,7 @@ for a Docker + Swarm + Prometheus example. The normal
 <a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services</span>
 <a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">      </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.services</span>
 <a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production</span>
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">      </span><span class="nt">feature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">      </span><span class="nt">view</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">services</span>
 <a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">      </span><span class="nt">row_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ID</span>
 <a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">      </span><span class="nt">limit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">      </span><span class="nt">columns</span><span class="p">:</span>
@@ -2347,7 +2209,7 @@ for a Docker + Swarm + Prometheus example. The normal
 <a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
 <a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="w">      </span><span class="nt">rows</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data.containers</span>
 <a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w">      </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lab</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="w">      </span><span class="nt">feature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
+<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="w">      </span><span class="nt">view</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">containers</span>
 <a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w">      </span><span class="nt">row_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Id</span>
 <a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="w">      </span><span class="nt">columns</span><span class="p">:</span>
 <a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Name</span>
@@ -2358,7 +2220,7 @@ for a Docker + Swarm + Prometheus example. The normal
 <a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w">        </span><span class="nt">span</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
 </code></pre></div>
 <p>This fragment assumes existing <code>lab</code> and <code>production</code> targets enable the
-<code>containers</code> and <code>services</code> features respectively. Different target IDs and
+<code>containers</code> and <code>services</code> views respectively. Different target IDs and
 custom HTTP operations work in exactly the same way. Pages appear under the
 <strong>Custom pages</strong> sidebar group and have routes such as <code>#/~pages/workloads</code>.
 Settings is a global/system page and does not appear in environment navigation.</p>
@@ -2368,14 +2230,14 @@ Settings is a global/system page and does not appear in environment navigation.<
 exist. Source inputs are checked against that target's binding schema at config
 validation and again by the operation API when executed.</p>
 <p>A page does not grant new operation permissions. Sources must be operations used
-by enabled features' inventory, details, selectors, or related-resource views.
+by enabled pages' inventory, details, selectors, or related-resource views.
 Operations exposed <strong>only as action buttons</strong> cannot be used as page sources.
 New execution definitions still belong to the deployment-managed <code>operations</code> and
-<code>features</code> config, not to the page layout.</p>
+<code>views</code> config, not to the page layout.</p>
 <p>These are trusted read conventions, not proof that every custom inventory request
 is side-effect-free. Define custom inventory/detail operations as reads. There is
 no ad-hoc request URL or command field in a page source.</p>
-<p>Operations marked <code>on_demand</code>, and manual feature inventory operations, are always
+<p>Operations marked <code>on_demand</code>, and manual view inventory operations, are always
 manual on custom pages even if <code>manual: false</code> is supplied. For example:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Add this source only to a page whose production target enables host_metrics.</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">sources</span><span class="p">:</span>
@@ -2444,16 +2306,17 @@ fields in the <code>rows</code> expression before presenting records from dissim
 <p>Custom pages use one ordered <code>blocks</code> list. Each block requires a unique stable
 <code>id</code>, <code>type</code> (<code>metric</code>, <code>chart</code>, <code>table</code>, or <code>group</code>). Titles are required except on groups. The old page
 <code>cards</code>, <code>charts</code>, <code>panels</code> and <code>wide</code> settings are rejected, not translated.
-Feature-level environment summary cards and resource detail panels are separate
+View-level environment summary cards and resource detail panels are separate
 contracts and remain unchanged.</p>
 <p>Metric blocks accept JSONata <code>value</code>, optional <code>caption</code>/<code>tone</code>, <code>sources</code>, and
-optional static <code>target</code>/<code>feature</code> navigation. Semantic <code>tone</code> values can tint metrics; see <a href="#value-formats-and-semantic-colors">presentation</a>. Linked destinations must enable the named feature.</p>
+optional static <code>target</code>/<code>view</code> navigation. Semantic <code>tone</code> values can tint metrics; see <a href="#value-formats-and-semantic-colors">presentation</a>. Linked destinations must enable the named view.</p>
+<p>Reusable <code>type: view</code> and standalone <code>type: form</code> blocks can be mixed with the following data blocks; see <a href="../PAGES_AND_VIEWS/">composition</a>.</p>
 <p>Table blocks accept JSONata <code>rows</code>, <code>columns</code>, <code>sources</code>, <code>filters</code>, <code>limit</code>
-(1–100, default 8), and optional <code>target</code>/<code>feature</code>/<code>row_id</code> together for detail links.
+(1–100, default 8), and optional <code>target</code>/<code>view</code>/<code>row_id</code> together for detail links.
 Search, sorting, exports and paging apply to the returned dataset; this is not
 upstream pagination. Normalize dissimilar API responses in <code>rows</code> first. A mixed
 target table should omit the static destination or use separate linked blocks.
-Metrics and tables do not directly execute write actions.</p>
+Metrics and plain table blocks display data. Use a reusable view block for row/detail actions, or a standalone form block for page actions; see <a href="../PAGES_AND_VIEWS/">pages and views</a>.</p>
 <h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
 <p>The page <code>layout</code> accepts <code>columns</code> (1–12, default 12) and <code>gap</code>
 (<code>compact</code>, <code>normal</code>, <code>spacious</code>, default <code>normal</code>). Gaps are 8, 16 and 24 pixels.
@@ -2500,7 +2363,7 @@ permissions and revision/deployment behavior. Changing execution definitions,
 authentication, or legacy-workspace settings remains deployment-managed. Removing
 a target requires updating any pages referencing it in the same config change.</p>
 <p>Definitions live in system YAML; response snapshots live in browser memory. No
-new database is needed for this feature. Persistent health history or a scheduler
+new database is needed for this view. Persistent health history or a scheduler
 is a separate capability described in <a href="../HEALTH_CHECKS/">HEALTH_CHECKS.md</a>.</p>
 <h2 id="global-and-environment-placement">Global and environment placement<a class="headerlink" href="#global-and-environment-placement" title="Permanent link">&para;</a></h2>
 <p>Custom pages can be top-level only, limited to selected environments, or both.
@@ -2558,7 +2421,7 @@ write-back is enabled. See <a href="../STORAGE/#active-system-configuration">sto
 or choose <strong>Create environment</strong> and supply a unique ID and display name.</p>
 <ol>
 <li>Select existing targets, dashboards and fleet tools. Selecting a dashboard or
-   fleet tool also adds its navigation link. Targets retain their own features.</li>
+   fleet tool also adds its navigation link. Targets retain their own views.</li>
 <li>Arrange navigation with the up/down controls. Set optional labels and group
    headings, remove links, or add previously hidden links. Installation-wide tools
    are available only when editing root. Hiding a link does not restrict access.</li>
@@ -2721,7 +2584,7 @@ The maintained presets, snippets, tutorial and demo use the new format.</p>
 upgrading an existing installation; files do not overwrite database configuration
 automatically. Back up the database and source files first. Historical revisions
 retain their original schema: convert an old restored draft before reviewing and
-saving it. There is no runtime translation of the old schema. Feature-level
+saving it. There is no runtime translation of the old schema. View-level
 summary cards and resource panels are unaffected.</p>
 <h2 id="groups-smaller-blocks-beside-a-taller-block">Groups: smaller blocks beside a taller block<a class="headerlink" href="#groups-smaller-blocks-beside-a-taller-block" title="Permanent link">&para;</a></h2>
 <p>A <code>type: group</code> block contains a non-empty <code>blocks</code> list and optionally a <code>title</code>.
@@ -2919,10 +2782,10 @@ export parent rows; nested child rows are not added to those exports.</p>
 <p>This first version supports one cached child-table level, with presentation fields
 only: <code>title</code>, <code>rows</code>, <code>columns</code>, <code>row_tone</code>, <code>row_id</code>, <code>limit</code>, <code>identity</code>, and
 <code>expand_label</code>. Operations, inputs, nested children, write actions and resource
-links in child columns are rejected. API-backed resource feature expansion remains
+links in child columns are rejected. API-backed resource view expansion remains
 its separate existing workflow. Backend permissions on the original page sources
 remain authoritative; an expansion never broadens operation access.</p>
-<p>Set <code>exports: false</code> on a dashboard table block or resource feature to hide both
+<p>Set <code>exports: false</code> on a dashboard table block or resource view to hide both
 CSV and JSON export buttons for that table. Omit it or set <code>exports: true</code> to
 show them (the default). This is a presentation setting, not an access-control
 restriction; users can still access data they are permitted to view.</p>
@@ -2956,55 +2819,9 @@ This example uses built-in Swarm operations and makes no real connections.</p>
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-  
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
-</button>
-        
       </main>
       
         <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
-        
-          
-          <a href="../ENVIRONMENTS_AND_CHECKS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Targets, environments and checks">
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
-            </div>
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Targets, environments and checks
-              </div>
-            </div>
-          </a>
-        
-        
-          
-          <a href="../TABLES_BULK_AND_CHARTS/" class="md-footer__link md-footer__link--next" aria-label="Next: Tables, bulk actions and charts">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Tables, bulk actions and charts
-              </div>
-            </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </a>
-        
-      </nav>
-    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -3035,7 +2852,7 @@ This example uses built-in Swarm operations and makes no real connections.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.footer","search.suggest","search.highlight","content.code.copy","content.code.annotate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
