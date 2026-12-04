@@ -1766,10 +1766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#maintaining-the-walkthrough-screenshots" class="md-nav__link">
+  <a href="#regenerating-the-screenshots" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Maintaining the walkthrough screenshots
+        Regenerating the screenshots
       </span>
     </span>
   </a>
@@ -1970,10 +1970,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#maintaining-the-walkthrough-screenshots" class="md-nav__link">
+  <a href="#regenerating-the-screenshots" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Maintaining the walkthrough screenshots
+        Regenerating the screenshots
       </span>
     </span>
   </a>
@@ -2087,6 +2087,10 @@ its own loopback canonical URL.</p>
 <td><code>tools/check_tutorial.py</code></td>
 <td>Exercises tutorial mappings and an authenticated controller against the training API</td>
 </tr>
+<tr>
+<td><code>tools/screenshots.py</code>, <code>tools/screenshots/</code></td>
+<td>Disposable fixtures, browser capture workflow and public screenshot plan</td>
+</tr>
 </tbody>
 </table>
 <p>Do not edit <code>.docs-build/</code>; its staged sources, preview files and build output are generated. The
@@ -2111,45 +2115,57 @@ its own changes to the generated paths. Pull requests never receive a publish jo
 <a href="../../docs/BROWSER_DEMO/#publish-on-static-hosting">browser playground guide</a>
 for local bundle builds and credential rotation. Neither output needs a running
 backend or database. Normal GitHub Actions usage limits still apply.</p>
-<h2 id="maintaining-the-walkthrough-screenshots">Maintaining the walkthrough screenshots<a class="headerlink" href="#maintaining-the-walkthrough-screenshots" title="Permanent link">&para;</a></h2>
-<p>The tutorials and guides include 25 screenshots captured
-from the actual application with synthetic training data. Each has descriptive alt
-text and a caption explaining the next action or expected result. Images load
-lazily; select any image to open the original PNG at full size. They are static
-illustrations, not live dashboards, and contain no production resources.</p>
-<p>To refresh them after UI changes:</p>
-<ol>
-<li>Build the frontend and run the two APIs from the <a href="../../tutorials/api-interface/">first tutorial</a>
-   and <a href="../../tutorials/dashboard/">dashboard tutorial</a>.</li>
-<li>Run a separate folder-backed controller with the three checked-in tutorial
-   fragments, editable configuration, and its own temporary data directory.</li>
-<li>Capture the table and detail page before changing counters. Capture one row
-   confirmation/result and the two-resource bulk review. Cancel that bulk review.</li>
-<li>In Restart by team, select Platform/Catalog API, then switch to Product and
-   capture the cleared application field before selecting Customer portal.</li>
-<li>Capture the complete dashboard. Stop only Staging for the partial-failure
-   screenshot and restart it afterward.</li>
-<li>Open Checks and its readiness detail. Stop Training, run two checks and capture
-   the one-failure and threshold-reached states. Scheduled runs also count, so
-   verify the displayed state before saving each image. Restart Training, run a
-   check, capture recovery, then pause/capture/resume.</li>
-<li>In Settings, edit only a comment in <code>20-checks.yaml</code>, capture the draft, save it,
-   capture the save status, then reload and capture its status. Use New file with
-   <code>30-notes.yaml</code> and <code>{}</code> as an illustration; Cancel without creating it.</li>
-<li>Use Custom HTTP API to add <code>training-copy</code> with <code>/apps</code>, rows <code>items</code>, environment
-   <code>tutorial</code> and the host-reachable API origin. Capture the catalog, fields,
-   reviewed YAML/test result and saved fragment before reloading. Test all
-   connections in Settings afterward.</li>
-<li>For the generic selector guide, add <code>selectors.yaml</code>, open Applications by team,
-   select Product and capture the resulting Customer portal row.</li>
-<li>Replace the matching PNGs in <code>docs/site/assets/screenshots/</code>, preserve readable
-   text and surrounding navigation, then run <code>python tools/docs.py build</code>. Inspect
-   the rendered guides and open a full-size image to verify its link.</li>
-</ol>
-<p>Workspace totals, timestamps and counters change as the tutorials progress. Keep
-captions focused on the meaningful controls and states. Screenshots are excluded
-from the runtime Docker build context; they are served only by the documentation
-website. Capture genuine UI results rather than drawing replacement controls.</p>
+<h2 id="regenerating-the-screenshots">Regenerating the screenshots<a class="headerlink" href="#regenerating-the-screenshots" title="Permanent link">&para;</a></h2>
+<p>All home-page and documentation screenshots are captured from the actual current
+renderer with synthetic data. They are static illustrations, not live dashboards.
+The home page uses <code>landing/assets/workspace.jpg</code>; documentation assets live in
+<code>docs/site/assets/screenshots/</code>. Captions describe the illustrated state rather
+than promising fixed production totals or timestamps.</p>
+<p>From the repository root, with the normal backend development dependencies installed:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>npm<span class="w"> </span>run<span class="w"> </span>build:demo<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>tools/screenshots
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>node<span class="w"> </span>tools/screenshots/node_modules/playwright/cli.js<span class="w"> </span>install<span class="w"> </span>chromium
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--check
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>.venv-docs/bin/python<span class="w"> </span>tools/docs.py<span class="w"> </span>build
+</code></pre></div>
+<p>Browser tooling is development-only and excluded from the runtime image. On Linux
+CI hosts, Playwright may also need <code>install --with-deps chromium</code>. The screenshot
+command launches its own loopback training APIs, controller, static browser demo,
+and fresh Chromium context. Ports, the generated administrator password, database,
+and configuration documents are temporary. It never connects to your Docker socket,
+SSH hosts, private API, or existing Declarack deployment. Processes and fixture state
+are cleaned up when it exits, including after failure.</p>
+<p><code>tools/screenshots/scenes.json</code> records each public image's ID, output path, route,
+required visible text, optional scroll target, and full-page choice. The workflow
+in <code>tools/screenshots/capture.mjs</code> performs the prerequisite UI interactions: forms,
+confirmation dialogs, reviewed saves and activation, source failure/recovery,
+manual check runs, and synthetic resource expansion. It fails if a required control
+or state is missing; it does not substitute a screenshot of an unrelated page.
+Add a scene and its interaction sequence when introducing a new illustrated flow.</p>
+<p>Capture a subset while keeping its setup steps:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--only<span class="w"> </span>api-table,config-review,home-workspace
+</code></pre></div>
+<p><code>--check</code> validates that every screenshot referenced by the home page and docs has
+a capture-plan entry and a nonempty asset. The Documentation and demo workflow runs
+that check without installing a browser. Image generation stays an explicit local
+maintenance task, so timing and browser changes do not silently rewrite public
+assets during every publish. Review regenerated images, captions and diffs before
+committing; then run the regular documentation and demo checks.</p>
+<p>The check fixture runs on a one-hour schedule and drives explicit check requests
+so screenshots cannot race a ten-second scheduler. The published runnable tutorial
+still uses its documented ten-second schedule. API fixtures expose only synthetic
+state; source failures are controlled inside this temporary fixture. Git source
+screens show a configured form, not an assertion that a repository was fetched or
+a workload deployed. Browser-demo screenshots use fresh storage rather than deleting
+any saved visitor configuration.</p>
+<p>The runner uses a fixed 1440 × 1050 viewport, dark theme, reduced motion and JPEG
+outputs. It waits for visible state and fonts, scrolls only when a scene requests it,
+and captures genuine UI controls. A failed run writes a diagnostic screenshot to
+<code>/tmp/declarack-capture-failure.jpg</code>, outside the published assets. Existing PNG
+references should be replaced with the current JPEG paths when adding a scene.</p>
 <h2 id="configuration-diagrams">Configuration diagrams<a class="headerlink" href="#configuration-diagrams" title="Permanent link">&para;</a></h2>
 <p>The configuration overview uses committed SVGs so diagrams render without
 JavaScript or external services. Edit <code>tools/docs_diagrams.py</code> and regenerate with

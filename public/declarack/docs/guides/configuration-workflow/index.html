@@ -742,10 +742,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#edit-and-reload-deliberately" class="md-nav__link">
+  <a href="#edit-save-and-activate-deliberately" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Edit and reload deliberately
+        Edit, save and activate deliberately
       </span>
     </span>
   </a>
@@ -2037,10 +2037,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#edit-and-reload-deliberately" class="md-nav__link">
+  <a href="#edit-save-and-activate-deliberately" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Edit and reload deliberately
+        Edit, save and activate deliberately
       </span>
     </span>
   </a>
@@ -2124,8 +2124,7 @@ applies them. Use <strong>Review import from files</strong> after external edits
 <code>DECLARACK_CONFIG_WRITE_BACK=1</code> for GUI activation to update local files. Both
 flags default off. A writable source mount is only required for write-back, not
 DB-only editing. See <a href="../../docs/STORAGE/#active-system-configuration">storage and recovery</a>.
-The older screenshots show the former source-file Save/Reload labels; the same
-review workflow now saves and activates database revisions.</p>
+The screenshots below use the current database-managed configuration workflow.</p>
 <h2 id="start-from-the-supplied-example">Start from the supplied example<a class="headerlink" href="#start-from-the-supplied-example" title="Permanent link">&para;</a></h2>
 <p>From the repository root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>-R<span class="w"> </span>configurations/folder-example<span class="w"> </span>my-config
@@ -2145,8 +2144,9 @@ persistent data volume:</p>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>compose.yaml<span class="w"> </span>-f<span class="w"> </span>compose.local-config.yaml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
 </code></pre></div>
 <p>Open the GUI on port 8080. <strong>Settings</strong> should list source files and show <strong>New
-file</strong>, file editing and <strong>Reload configuration</strong>. If the directory is mounted
-read-only, external edits/reload still work but GUI saves do not.</p>
+file</strong>, document editing and <strong>Activate configuration</strong>. A read-only source mount
+can seed the database; GUI saves do not require source write access unless
+write-back is enabled.</p>
 <h2 id="add-an-integration">Add an integration<a class="headerlink" href="#add-an-integration" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Open <strong>Targets → Add integration</strong>.</li>
@@ -2155,12 +2155,12 @@ read-only, external edits/reload still work but GUI saves do not.</p>
    and credential files before referencing them.</li>
 <li>Select an existing environment ID, enter a new ID, or leave it blank.</li>
 <li>Review the generated YAML and optionally test the connection.</li>
-<li>Save, then reload. <strong>Edit saved YAML</strong> opens the new fragment directly in Settings.</li>
+<li>Save, then activate configuration. <strong>Edit saved YAML</strong> opens the new fragment directly in Settings.</li>
 </ol>
-<p>The wizard adds a new file and preserves existing source files. A failed connection
+<p>The wizard saves a new logical document in the database and preserves existing documents. A failed connection
 test does not prevent storing an intentionally offline target. Review and save
-still require a valid merged configuration. Single-file, Git and Swarm-config
-storage retain their existing editing workflows; wizard saves currently require a folder.</p>
+still require a valid merged configuration. Review the generated source path and effective merged configuration before saving.
+Optional source publication remains separate from database editing.</p>
 <h3 id="walk-through-a-custom-http-api-integration">Walk through a Custom HTTP API integration<a class="headerlink" href="#walk-through-a-custom-http-api-integration" title="Permanent link">&para;</a></h3>
 <p>These captures use the <a href="../../tutorials/api-interface/">local training API</a> on your
 host and the folder-backed tutorial instance. Choose <strong>Custom HTTP API</strong> and use
@@ -2169,20 +2169,20 @@ rows <code>items</code>, and environment <code>tutorial</code>. This adds a sepa
 same synthetic API. In a container deployment, use an address reachable from that
 container instead of this host-process loopback address.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/integration-catalog.png"><img alt="Add integration catalog with Docker, Swarm, SSH and HTTP templates." loading="lazy" src="../../assets/screenshots/integration-catalog.png" /></a></p>
+<p><a href="../../assets/screenshots/integration-catalog.jpg"><img alt="Add integration catalog with Docker, Swarm, SSH and HTTP templates." loading="lazy" src="../../assets/screenshots/integration-catalog.jpg" /></a></p>
 <figcaption>Start at Targets → Add integration. Choose the template that matches the connection you want to create. Select the image to open it at full size.</figcaption>
 </figure>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/integration-fields.png"><img alt="Custom HTTP API form filled with training-copy, local API origin, apps endpoint, items rows expression and tutorial environment." loading="lazy" src="../../assets/screenshots/integration-fields.png" /></a></p>
+<p><a href="../../assets/screenshots/integration-fields.jpg"><img alt="Custom HTTP API form filled with training-copy, local API origin, apps endpoint, items rows expression and tutorial environment." loading="lazy" src="../../assets/screenshots/integration-fields.jpg" /></a></p>
 <figcaption>Enter a unique Target ID, display name, API origin, endpoint and JSONata rows expression. The target ID also appears in the proposed new file path. Select the image to open it at full size.</figcaption>
 </figure>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/integration-review.png"><img alt="Generated HTTP integration YAML with a Connection passed status and Save integration button." loading="lazy" src="../../assets/screenshots/integration-review.png" /></a></p>
+<p><a href="../../assets/screenshots/integration-review.jpg"><img alt="Generated HTTP integration YAML with a Connection passed status and Save integration button." loading="lazy" src="../../assets/screenshots/integration-review.jpg" /></a></p>
 <figcaption>Review configuration validates the full merge. Test connection checks reachability; a passed test does not save or apply the target. Select the image to open it at full size.</figcaption>
 </figure>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/integration-saved.png"><img alt="Saved integration fragment with Reload configuration and Edit saved YAML controls." loading="lazy" src="../../assets/screenshots/integration-saved.png" /></a></p>
-<figcaption>Save integration creates the fragment. Choose Reload configuration to apply it, or Edit saved YAML to inspect it in Settings. The default custom API template starts with a generic Resource column; customize its YAML columns for your API. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/integration-saved.jpg"><img alt="Saved integration document with Activate configuration and Edit saved YAML controls." loading="lazy" src="../../assets/screenshots/integration-saved.jpg" /></a></p>
+<figcaption>Save integration stores the document in the database. Choose Activate configuration to apply it, or Edit saved YAML to inspect it in Settings. The default custom API template starts with a generic Resource column; customize its YAML columns for your API. Select the image to open it at full size.</figcaption>
 </figure>
 <h2 id="understand-the-merge">Understand the merge<a class="headerlink" href="#understand-the-merge" title="Permanent link">&para;</a></h2>
 <p>Paths sort case-sensitively. Mappings merge recursively. Lists and scalar values
@@ -2191,45 +2191,47 @@ replaces an earlier feature list; it does not append to it.</p>
 <p>A simple convention is system settings first, targets next, pages/checks afterward,
 and deliberate overrides last. Generated integration files use sequential names
 under <code>zz-integrations/</code> to preserve successive environment membership updates.</p>
-<h2 id="edit-and-reload-deliberately">Edit and reload deliberately<a class="headerlink" href="#edit-and-reload-deliberately" title="Permanent link">&para;</a></h2>
+<h2 id="edit-save-and-activate-deliberately">Edit, save and activate deliberately<a class="headerlink" href="#edit-save-and-activate-deliberately" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Edit a selected file, then choose <strong>Save file</strong>. The prior source is retained as
-  <code>.previous</code>; saving does not apply it.</li>
-<li>Choose <strong>Reload configuration</strong> to validate the entire source and apply it.</li>
-<li>If another writer changed a file, read source files again before retrying a save.</li>
-<li>Authentication and legacy-workspace changes require restart. Adapter code changes
-  also require restart; ordinary YAML definitions can be reloaded from the folder.</li>
+<li>Select a document, edit its YAML, then choose <strong>Review &amp; save file</strong>.</li>
+<li>Inspect the source diff and effective merged configuration, then <strong>Save configuration</strong>.</li>
+<li>Choose <strong>Activate configuration</strong> to apply the saved revision. Saving alone leaves
+  the previous active configuration running, including after restart.</li>
+<li>If another writer changed the saved revision, read configuration again before retrying.</li>
+<li>External file edits require <strong>Review import from files</strong>. Activation writes back
+  only when <code>DECLARACK_CONFIG_WRITE_BACK=1</code> is explicitly enabled.</li>
 </ul>
-<p>The merged preview is read-only because its values may come from several files.
-A <code>.previous</code> file is a preceding-source backup, not a full revision history/rollback UI.</p>
+<p>The merged preview is read-only because values may come from several documents.
+History retains reviewed document snapshots in the configured database; restoring
+one loads a draft and does not immediately save or activate it.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-edit.png"><img alt="Settings source editor with 20-checks.yaml selected, editable YAML, a draft notice and enabled Save file button." loading="lazy" src="../../assets/screenshots/config-edit.png" /></a></p>
-<figcaption>Select a source file rather than Merged configuration. Editing creates a draft; Review &amp; save file opens a diff before Save file writes it. This example only changes the comment above the tutorial check. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/config-edit.jpg"><img alt="Settings source editor with 20-checks.yaml selected, editable YAML, a draft notice and enabled Review &amp; save file button." loading="lazy" src="../../assets/screenshots/config-edit.jpg" /></a></p>
+<figcaption>Select a source file rather than Merged configuration. Editing creates a draft; Review &amp; save file opens a diff before Save configuration stores it in the database. This example only changes the comment above the tutorial check. Select the image to open it at full size.</figcaption>
 </figure>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-saved.png"><img alt="Settings after saving a file with File saved. Reload configuration to apply it status." loading="lazy" src="../../assets/screenshots/config-saved.png" /></a></p>
-<figcaption>The save status confirms the disk write. The running configuration is unchanged until you reload. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/config-saved.jpg"><img alt="Settings after saving a document with a saved revision waiting for activation." loading="lazy" src="../../assets/screenshots/config-saved.jpg" /></a></p>
+<figcaption>The saved revision is waiting for activation. The running configuration remains unchanged. Select the image to open it at full size.</figcaption>
 </figure>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-reloaded.png"><img alt="Settings merged configuration with Configuration reloaded status." loading="lazy" src="../../assets/screenshots/config-reloaded.png" /></a></p>
-<figcaption>Reload configuration validates and applies the full folder. Settings returns to the merged read-only preview. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/config-reloaded.jpg"><img alt="Settings merged configuration with matching saved and active revisions." loading="lazy" src="../../assets/screenshots/config-reloaded.jpg" /></a></p>
+<figcaption>Activate configuration applies the saved database revision. Settings returns to the merged read-only preview. Select the image to open it at full size.</figcaption>
 </figure>
 <h2 id="create-another-file">Create another file<a class="headerlink" href="#create-another-file" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>New file</strong>, provide a relative <code>.yaml</code> path and enter a configuration
 mapping. <strong>Review new file</strong> validates the entire proposed merge and displays source
-and effective-config diffs. <strong>Save file</strong> writes it without overwriting an
-existing path; reload afterward to apply it.
+and effective-config diffs. <strong>Save configuration</strong> creates a logical document without overwriting an
+existing path; activate afterward to apply it.
 The empty mapping shown below is a harmless starting point; replace it with your
 actual definitions before creating a useful feature, page or check.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-new-file.png"><img alt="New configuration file form with relative path 30-notes.yaml, an empty YAML mapping, Validate new file and Create file buttons." loading="lazy" src="../../assets/screenshots/config-new-file.png" /></a></p>
-<figcaption>New file operates on the configuration folder. Cancel exits without creating a file. Select the image to open it at full size.</figcaption>
+<p><a href="../../assets/screenshots/config-new-file.jpg"><img alt="New configuration file form with relative path 30-notes.yaml, an empty YAML mapping, Review new file and Cancel buttons." loading="lazy" src="../../assets/screenshots/config-new-file.jpg" /></a></p>
+<figcaption>New file adds a logical configuration document after review and save. Cancel exits without creating a file. Select the image to open it at full size.</figcaption>
 </figure>
 <h2 id="test-all-targets">Test all targets<a class="headerlink" href="#test-all-targets" title="Permanent link">&para;</a></h2>
 <p>Choose <strong>Test all connections</strong> to see a separate Passed/Failed result for every
 target in the displayed configuration. Testing does not save or apply changes.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-connections.png"><img alt="Settings connection test results with Training API, Staging API and Training copy all passing." loading="lazy" src="../../assets/screenshots/config-connections.png" /></a></p>
+<p><a href="../../assets/screenshots/config-connections.jpg"><img alt="Settings connection test results with Training API, Staging API and Training copy all passing." loading="lazy" src="../../assets/screenshots/config-connections.jpg" /></a></p>
 <figcaption>Each row includes both the target label and ID, plus the connection result. This capture follows the extra training-copy integration above. Select the image to open it at full size.</figcaption>
 </figure>
 <p><a href="../../docs/CONFIG_FOLDERS/">Exact merge and save rules</a> ·
@@ -2238,15 +2240,14 @@ target in the displayed configuration. Testing does not save or apply changes.</
 <p>Select a source file and choose <strong>Review &amp; save file</strong> after editing. Inspect
 the source diff, expand <strong>Effective merged configuration diff</strong>, or inspect
 <strong>Preview merged configuration</strong>. Choose <strong>Back to editing</strong> to adjust the draft,
-or <strong>Save file</strong> and then <strong>Reload configuration</strong> to apply it.</p>
+or <strong>Save configuration</strong> and then <strong>Activate configuration</strong> to apply it.</p>
 <p>Open <strong>Revision history</strong>, choose an earlier snapshot, and select <strong>Restore to
 draft</strong>. This loads the selected file without writing or applying it. Review
-and save it through the same flow. Local history retains 20 snapshots per source
+and save it through the same flow. History retains 20 snapshots per document
 and needs a persistent data directory. See the <a href="../../docs/CONFIG_FOLDERS/#reviewed-edits-and-recovery">recovery rules</a> for retention and provider limits.</p>
-<p>The screenshots above show the earlier editor; the current editor inserts the
-review step between editing and saving.</p>
+<p>The review screen compares the proposed document with the current saved revision.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-review.png"><img alt="Configuration review showing the file diff and effective merged target-label change." loading="lazy" src="../../assets/screenshots/config-review.png" /></a></p>
+<p><a href="../../assets/screenshots/config-review.jpg"><img alt="Configuration review showing the file diff and effective merged target-label change." loading="lazy" src="../../assets/screenshots/config-review.jpg" /></a></p>
 <figcaption>The current editor shows both the exact file change and its effect after all fragments merge.</figcaption>
 </figure>
 <h2 id="start-from-an-example">Start from an example<a class="headerlink" href="#start-from-an-example" title="Permanent link">&para;</a></h2>
@@ -2255,11 +2256,11 @@ Examples cover targets, custom API tables, confirmed actions, environment groups
 multi-target dashboards, checks, and SSH fleet operations. The right pane explains
 what to adapt and links to prerequisite examples. <strong>Copy YAML</strong> copies the selected
 fragment; it does not change the editor or the running configuration. Paste into
-<strong>New file</strong> or merge it into an existing draft, then review, save and reload.
+<strong>New file</strong> or merge it into an existing draft, then review, save and activate.
 Prerequisites belong in separate source files unless their mappings are explicitly
 merged. The <a href="../snippets/">snippet library</a> publishes the same YAML in the docs.</p>
 <figure class="docs-screenshot">
-<p><a href="../../assets/screenshots/config-snippets.png"><img alt="Configuration snippets filtered to Checks, showing a JSON health check, its prerequisite, and the Copy YAML button." loading="lazy" src="../../assets/screenshots/config-snippets.png" /></a></p>
+<p><a href="../../assets/screenshots/config-snippets.jpg"><img alt="Configuration snippets filtered to Checks, showing a JSON health check, its prerequisite, and the Copy YAML button." loading="lazy" src="../../assets/screenshots/config-snippets.jpg" /></a></p>
 <figcaption>Search examples or filter by category. Each snippet includes prerequisites, adaptation notes and copyable YAML.</figcaption>
 </figure>
 
