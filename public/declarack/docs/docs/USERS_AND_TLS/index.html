@@ -1012,6 +1012,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your first Declarack API call
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/api-interface/" class="md-nav__link">
         
   
@@ -1166,6 +1193,60 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP endpoint catalog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -2038,11 +2119,11 @@ does not set <code>Secure</code>. Use HTTPS for remote access.</p>
 </tr>
 <tr>
 <td><code>POST /api/v1/users</code></td>
-<td>Create with <code>username</code> and <code>password</code></td>
+<td>Create with <code>username</code>, <code>password</code> and optional <code>roles</code></td>
 </tr>
 <tr>
 <td><code>PATCH /api/v1/users/ID</code></td>
-<td>Change <code>password</code> or boolean <code>disabled</code></td>
+<td>Change <code>password</code>, boolean <code>disabled</code> or <code>roles</code></td>
 </tr>
 <tr>
 <td><code>POST /api/v1/users/ID/revoke-sessions</code></td>
@@ -2182,6 +2263,7 @@ once with <code>DECLARACK_CONFIG_FORCE_LOAD=1</code>, then remove that flag.</p>
 with an empty users table, the bootstrap seeds the first account; thereafter
 manage it in the database. See <a href="../CREDENTIALS/">credentials</a> for outbound HTTP
 Basic, Git and registry profiles, which remain separate supported uses of <code>basic</code>.</p>
+<p>See the <a href="../API/">HTTP API reference</a> for the complete endpoint catalog and a first-call tutorial.</p>
 
 
 

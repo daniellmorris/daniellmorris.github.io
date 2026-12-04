@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../../examples/multi-environment/">
+        <link rel="prev" href="../../api/endpoints/">
       
       
         <link rel="next" href="../CONFIG_FOLDERS/">
@@ -875,6 +875,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your first Declarack API call
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/api-interface/" class="md-nav__link">
         
   
@@ -1031,6 +1058,60 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP endpoint catalog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -3256,6 +3337,8 @@ refresh configured page sources and view instances; a data read does not imply a
 write or continuous reconciliation. Checks and batches use the same operation
 mechanisms without needing a visible resource page.</p>
 <h3 id="dispatch-api">Dispatch API<a class="headerlink" href="#dispatch-api" title="Permanent link">&para;</a></h3>
+<p>See the <a href="../API/">HTTP API reference</a> for authentication, all endpoints, the
+OpenAPI download and a runnable first-call tutorial.</p>
 <p>The UI calls <code>POST /api/v1/targets/TARGET/operations/OPERATION/run</code> with the input
 mapping as its JSON body. The response wraps executor output as <code>{"result": ...}</code>;
 JSONata view expressions receive the inner result. State-changing HTTP requests

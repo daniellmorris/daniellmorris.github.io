@@ -13,6 +13,9 @@
         <loc>https://daniellmorris.com/declarack/docs/CONFIG_SKILL/</loc>
       </url>
       <url>
+        <loc>https://daniellmorris.com/declarack/docs/api/endpoints/</loc>
+      </url>
+      <url>
         <loc>https://daniellmorris.com/declarack/docs/configurations/</loc>
       </url>
       <url>
@@ -20,6 +23,9 @@
       </url>
       <url>
         <loc>https://daniellmorris.com/declarack/docs/configurations/snippets/</loc>
+      </url>
+      <url>
+        <loc>https://daniellmorris.com/declarack/docs/docs/API/</loc>
       </url>
       <url>
         <loc>https://daniellmorris.com/declarack/docs/docs/AUTHORIZATION/</loc>
@@ -137,5 +143,8 @@
       </url>
       <url>
         <loc>https://daniellmorris.com/declarack/docs/tutorials/dashboard/</loc>
+      </url>
+      <url>
+        <loc>https://daniellmorris.com/declarack/docs/tutorials/http-api/</loc>
       </url>
 </urlset>

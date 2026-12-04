@@ -875,6 +875,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorials/http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your first Declarack API call
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorials/api-interface/" class="md-nav__link">
         
   
@@ -1029,6 +1056,60 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/API/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HTTP endpoint catalog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
               
                 
                   
@@ -1649,6 +1730,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API reference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1853,6 +1945,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#api-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        API reference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2034,6 +2137,23 @@ JavaScript or external services. Edit <code>tools/docs_diagrams.py</code> and re
 <code>python3 tools/docs_diagrams.py</code>, then build the docs and inspect the diagrams.
 The complete example is <code>examples/configuration-overview.yaml</code>; keep the guide’s
 copy in sync and validate it with the installed backend before publishing.</p>
+<h2 id="api-reference">API reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h2>
+<p>The HTTP API guide is maintained in <code>docs/API.md</code>. The endpoint catalog and
+OpenAPI 3.1 document are committed under <code>docs/site/api/</code>. Regenerate them using
+the backend development environment:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py<span class="w"> </span>--check
+</code></pre></div>
+<p>The generator reads registered <code>/api/v1</code> Flask routes without starting a controller,
+connecting to targets or opening a database. Human descriptions and top-level
+request fields live in <code>tools/api_reference_data.py</code>. A new or removed endpoint
+without matching metadata fails generation; changed methods or paths make the
+committed output stale. CI checks both. This does not infer arbitrary nested
+request/response schemas from Python code: update the maintained fields and
+response descriptions when handler behavior changes.</p>
+<p>Run the backend API-reference tests, build the docs to validate links, and keep the
+first-call tutorial aligned with the runnable training API. No OpenAPI UI, external
+script, or schema-validation dependency is included in the runtime image.</p>
 
 
 
