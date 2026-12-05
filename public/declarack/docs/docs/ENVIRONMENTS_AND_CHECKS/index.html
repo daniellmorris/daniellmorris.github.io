@@ -1952,9 +1952,14 @@ Persist the database to retain this information; YAML definitions remain separat
 See <a href="../STORAGE/">storage setup and legacy import</a>.</p>
 <p>The scheduler runs in the backend, even when no browser is open. Each check is
 scheduled again from completion time. A missed interval during downtime is not
-replayed; an overdue check runs after restart. Runs are serialized in this first
-version, so long upstream operations can delay other checks. Adapter transport and
-command timeouts still apply; there is no per-check timeout override or cron syntax.
+replayed; an overdue check runs after restart. Up to eight different checks run
+concurrently, sharing the limit with manual runs. A check never overlaps itself.
+When all workers are busy, due checks remain due and are retried on the next
+scheduler scan; the scheduler does not build an unbounded task queue. Slow probes
+occupy only their own worker, though eight slow probes can still delay other checks.
+Adapter transport and command timeouts still apply; there is no per-check timeout
+override or cron syntax. Shutdown stops dispatching new probes and retains the
+scheduler lease until active probes finish.
 JSONata evaluation has a 1-second evaluation guard, stack depth 100, and sequence
 limit 10,000; these are interpreter guards, not process isolation.</p>
 <p>Only one scheduler acquires the filesystem lock in a shared data directory.
@@ -1997,7 +2002,10 @@ coordination service. Use a local persistent filesystem with working file locks.
 <p><strong>Checks</strong> shows current alarm state, latest result, last success, schedule, and
 consecutive result counts. Select a check for its dedicated history page. <strong>Run
 now</strong>, <strong>Pause</strong>, and <strong>Resume</strong> use authenticated action endpoints. The page
-refreshes state every 10 seconds without triggering extra check executions.</p>
+refreshes state every 10 seconds without triggering extra check executions.
+<strong>Run now</strong> returns HTTP 409 if that check is already running or all eight workers
+are busy; retry after a worker becomes available. Busy admission is not a failed
+probe and does not change check history or failure counters.</p>
 <p>A transition into <code>failing</code> is a local alarm; a transition into <code>healthy</code> records
 recovery. This release persists/displays transitions but does <strong>not</strong> send webhook,
 email, or other outbound notifications. Maintenance windows, alert acknowledgments,
