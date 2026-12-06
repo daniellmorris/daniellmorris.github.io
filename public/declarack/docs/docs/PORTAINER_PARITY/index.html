@@ -1782,21 +1782,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registrygit-follow-up-2026-11-21" class="md-nav__link">
+  <a href="#scope-and-implementation-references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Registry/Git follow-up (2026-11-21)
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#inventory-scope-update" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Inventory scope update
+        Scope and implementation references
       </span>
     </span>
   </a>
@@ -2004,21 +1993,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registrygit-follow-up-2026-11-21" class="md-nav__link">
+  <a href="#scope-and-implementation-references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Registry/Git follow-up (2026-11-21)
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#inventory-scope-update" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Inventory scope update
+        Scope and implementation references
       </span>
     </span>
   </a>
@@ -2043,8 +2021,10 @@
 
 
 <h1 id="portainer-parity-review-docker-standalone-and-swarm">Portainer parity review: Docker Standalone and Swarm<a class="headerlink" href="#portainer-parity-review-docker-standalone-and-swarm" title="Permanent link">&para;</a></h1>
-<p>Reviewed 2026-11-20 against Portainer's current online Docker documentation and
-Declarack's adapter definitions, execution code, and UI. This is a capability
+<p>Docker workflow comparison originally reviewed 2026-11-20 against Portainer's
+online Docker documentation and Declarack's adapter definitions, execution code
+and UI. Refreshed 2026-12-06 for current authorization, registry/Git sources,
+notifications and node-inventory scope alongside the homepage comparison. This is a capability
 review, not a claim that every supported operation has a dedicated end-to-end
 integration test. Portainer documentation spans Community and Business views;
 items explicitly documented as Business-only are noted. Kubernetes, Podman, and
@@ -2052,8 +2032,9 @@ Edge fleet management are outside this Docker/Swarm comparison.</p>
 <p><strong>Conclusion: Declarack does not have full Portainer parity.</strong> It covers common
 inventory, inspection, lifecycle operations, Compose/stack management, and remote
 Swarm terminals. Advanced deployment editors, cluster-wide engine-resource
-management, registry workflows, GitOps automation, and multi-user governance are
-substantial gaps. Recent additions include a <strong>read-only volume file browser</strong>, configurable
+mutation, registry browsing/push, GitOps automation, and team/resource-level governance
+remain gaps. Target-scoped operation roles, registry credential profiles and general
+Git sources for Swarm stacks are implemented. Recent additions include a <strong>read-only volume file browser</strong>, configurable
 <strong>multi-target operation pages</strong>, and <strong>reviewed service/node editing</strong> built on
 reusable workflow extensions. Network and container creation now accept structured
 options. These improvements do not make the overall product equivalent to Portainer.</p>
@@ -2173,9 +2154,9 @@ YAML does not count as a finished management view.</p>
 <td>No archive workflow.</td>
 </tr>
 <tr>
-<td>Push images / authenticated registry selection</td>
-<td>Missing</td>
-<td>No first-class registry credentials/push management.</td>
+<td>Registry credentials / push images</td>
+<td>Partial</td>
+<td>Named target-scoped credential profiles support image pulls, Compose up, Swarm stack deploy and service edits. Registry browsing and image push UI remain missing.</td>
 </tr>
 <tr>
 <td>Detect newer image versions</td>
@@ -2189,8 +2170,8 @@ YAML does not count as a finished management view.</p>
 </tr>
 <tr>
 <td>Network inventory, inspect, remove</td>
-<td>Covered</td>
-<td>Engine-scope resources.</td>
+<td>Partial</td>
+<td>Standalone engine inventory and selected/all-node Swarm inventory/inspection are available. Swarm mutations remain manager-routed.</td>
 </tr>
 <tr>
 <td>Network creation</td>
@@ -2276,9 +2257,9 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 <td>Current standalone editor supports inline/folder sources, unlike the Swarm GitHub stack workflow.</td>
 </tr>
 <tr>
-<td>Arbitrary Git providers/branches, multiple Compose overlays</td>
+<td>Standalone Git sources / multiple Compose overlays</td>
 <td>Missing</td>
-<td>No equivalent of Portainer's broader source/ref/multiple-file deployment UI.</td>
+<td>The standalone editor supports inline/folder sources. General Git refs/providers are implemented for Swarm stacks, not standalone Compose projects.</td>
 </tr>
 <tr>
 <td>Dedicated .env editing/import and deployment-variable management</td>
@@ -2392,7 +2373,7 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 <tr>
 <td>Cluster-wide container/image/network lifecycle management</td>
 <td>Partial</td>
-<td>Generic Docker API operations target the manager engine. Task associations and worker terminals do not make every engine resource/action cluster-wide.</td>
+<td>Containers and networks have selected/all-node inventory and node-local inspection. Direct lifecycle/network mutations still use the manager engine; image operations remain engine-scoped. Worker terminals do not broaden mutation scope.</td>
 </tr>
 <tr>
 <td>Swarm overlay network creation/settings</td>
@@ -2438,9 +2419,9 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 </thead>
 <tbody>
 <tr>
-<td>Inline YAML, mounted folder, GitHub source</td>
+<td>Inline YAML, mounted folder, HTTPS/SSH Git source</td>
 <td>Covered</td>
-<td>Stack workflow separates source settings from deployment.</td>
+<td>Stack workflow separates source settings from reviewed deployment; the legacy GitHub tag source remains available.</td>
 </tr>
 <tr>
 <td>Private GitHub username/PAT</td>
@@ -2448,9 +2429,9 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 <td>Source metadata and encrypted token/key are target-scoped records in the shared SQLite/PostgreSQL database; redeploy retrieves the saved source and credential. See storage migration guidance.</td>
 </tr>
 <tr>
-<td>Arbitrary Git ref/branch/provider support</td>
-<td>Partial</td>
-<td>Current checkout resolves tags (<code>refs/tags/&lt;tag&gt;</code>); do not advertise general ref support.</td>
+<td>General Git ref/branch/provider support</td>
+<td>Covered</td>
+<td>HTTPS/SSH repository URLs support branches, tags and full commit IDs, with target-scoped credential references.</td>
 </tr>
 <tr>
 <td>Deploy/update/remove/replace, selected volume cleanup, orphan cleanup</td>
@@ -2464,8 +2445,8 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 </tr>
 <tr>
 <td>Private image registry authentication</td>
-<td>Missing</td>
-<td>GitHub PAT source access does not authenticate container registries.</td>
+<td>Covered</td>
+<td>Separate target-scoped registry profiles support private image pulls and stack deployment with worker auth forwarding. Git credentials do not authenticate registries.</td>
 </tr>
 <tr>
 <td>Automatic GitOps, webhooks, deployment windows</td>
@@ -2488,26 +2469,29 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 <p>References: <a href="https://docs.portainer.io/admin/registries">registries</a>,
 <a href="https://docs.portainer.io/admin/user/roles">Business RBAC</a>,
 <a href="https://docs.portainer.io/admin/settings/authentication">authentication</a>.</p>
-<p>Declarack has database-backed local administrator accounts, cookie sessions with
-CSRF protection, native file/self-signed TLS, Docker-secret/file credential references,
-configuration editing and reload, target/environment separation, custom multi-target
-pages, persisted checks, and now bounded multi-target operation pages. These do not
-provide Portainer's user/team resource ownership, granular RBAC, LDAP/AD/OAuth,
-registry credential lifecycle, Business registry browsing/management, access-policy
-administration, or audit-log governance. All administrators have full installation,
-credential and workload access; environment grouping is not authorization. Settings
-supports create/disable/enable/password reset/session revocation, but no account
-deletion, signup or role selection. Recorded operation plans include
-<code>metadata.actor</code>, including through batch fan-out. Bounded account activity records
-creation, password reset, disable/enable, session revocation and host recovery,
-with actor identity and no secrets (1,000 retained; newest 100 available read-only).
-These account events and plan metadata are not a complete generic resource audit
-log; simple direct calls do not all produce recorded plans. HTTP Basic Auth
-is unsupported. TLS has no ACME, automatic renewal or redirect listener. Demo
-bypasses login and explicitly disallows user management. See
-<a href="../USERS_AND_TLS/">administrators and TLS</a>. No full Portainer Server backup/restore
-wizard, licensing system, Edge Agent/tunnel fleet provisioning, offline snapshots,
-or remote agent lifecycle management is claimed.</p>
+<p>Declarack has local database-backed accounts, target-scoped operation roles,
+revocable cookie sessions with CSRF protection, native file/self-signed TLS,
+credential profiles, reviewed configuration changes, multi-target dashboards and
+operation pages, persisted checks, and Apprise failure/recovery notifications.
+Named roles grant explicit foreground operations on explicit targets; they are
+not resource-label policies or team ownership. Settings, credentials, checks,
+batches, bulk execution and background mutation plans remain Administrator-only.
+Delegated user managers cannot grant authority beyond their own.
+See <a href="../AUTHORIZATION/">the current permission contract</a>.</p>
+<p>Selected read-only dashboards and check status/history can be published without
+login through explicit anonymous configuration. This is opt-in publication, not
+an automatic public view of all resources or checks.</p>
+<p>Portainer's broader team/resource ownership, LDAP/AD/OAuth integration,
+registry browsing/push workflows and comprehensive audit governance remain gaps.
+Declarack's account activity records and actor metadata on operation plans are
+not a complete resource audit log. Environment grouping is not an access boundary.
+HTTP Basic Auth, automatic certificate renewal/ACME and controller HA are not
+implemented. See <a href="../USERS_AND_TLS/">accounts and TLS</a>,
+<a href="../NOTIFICATIONS/">notifications</a>, and <a href="../STORAGE/">storage</a>.</p>
+<p>No Portainer-equivalent server backup/restore wizard, Edge fleet provisioning,
+offline infrastructure snapshots or persistent worker-agent lifecycle management
+is claimed. The browser playground's offline support concerns simulated data;
+it is not an offline snapshot of production infrastructure.</p>
 <h2 id="recommended-next-work">Recommended next work<a class="headerlink" href="#recommended-next-work" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Extend the new reviewed service editor with more guided field types and remaining
@@ -2515,17 +2499,18 @@ or remote agent lifecycle management is claimed.</p>
    dedicated service creation flow. Rollback and basic editing are now shipped.</li>
 <li>Expand guided controls on the shipped standalone edit/replace/duplicate flow;
    retain its explicit data/network handling and recovery checks.</li>
-<li>Introduce registry credential references usable by image and stack deployment;
-   separate registry authentication from Git authentication.</li>
+<li>Extend the shipped target-scoped registry profiles with registry browsing and
+   explicit image-push workflows. Keep registry and Git authentication separate.</li>
 <li>Make container/image/network node scope explicit everywhere; add selected-node
    operations before claiming cluster-wide engine management.</li>
 <li>Add reviewed pruning with resource counts and storage estimates, without
    automatically deleting attached volumes or active build caches.</li>
-<li>Add generic Git refs/providers, standalone Git Compose sources, and deployment
-   webhooks before a full GitOps controller.</li>
+<li>Add standalone Git Compose sources and deployment webhooks before a full
+   GitOps controller; general Git refs/providers for Swarm stacks already ship.</li>
 <li>Expand the file browser to writable operations only with clear permissions,
    overwrite checks, confirmations, and backup expectations.</li>
-<li>Build team authorization and audit history before marketing multi-tenant access.</li>
+<li>Extend operation-based roles with team/resource policies and comprehensive
+   resource audit history before claiming tenant isolation.</li>
 </ol>
 <p>A single percentage would hide material differences. Track individual workflows,
 node scope, source modes, and governance separately.</p>
@@ -2536,30 +2521,20 @@ node scope, source modes, and governance separately.</p>
 <li><code>backend/adapters/swarm/{views,operations,workspace-views,workspace-operations}.yaml</code></li>
 <li><code>backend/adapters/swarm/{adapter,inventory,terminal,terminal_relay}.py</code></li>
 <li><code>backend/adapters/ssh/{adapter.py,views.yaml,operations.yaml}</code></li>
-<li><code>backend/server.py</code> (source persistence, Docker requests, job lifecycle)</li>
+<li><code>backend/adapters/swarm/stacks.py</code>, <code>backend/sources/git.py</code>, and
+  <code>backend/adapters/docker/credentials.py</code> (source/deploy and credential execution)</li>
 <li><code>backend/{terminal_sessions,file_tree,batches,checks}.py and backend/adapters/docker/node_agent.py</code></li>
-<li><code>frontend/src/{configured,workflow,terminal,related-resources,file-browser,batch-page}.jsx</code></li>
+<li><code>frontend/src/views/{resources,workflows,operations,auth,settings}/</code> and
+  <code>backend/auth/{policy,authorization}.py</code></li>
 </ul>
 <p>See <a href="../FRAMEWORK_WORKFLOWS/">framework workflow extensions</a> for the reusable capabilities behind these additions.</p>
 <p>Recent framework additions: <a href="../TABLES_BULK_AND_CHARTS/">reviewed bulk actions, filters, CSV/JSON export, opt-in refresh and multi-source charts</a>. These do not add continuous statistics history, bulk rollback or unrestricted node scope.</p>
-<h2 id="registrygit-follow-up-2026-11-21">Registry/Git follow-up (2026-11-21)<a class="headerlink" href="#registrygit-follow-up-2026-11-21" title="Permanent link">&para;</a></h2>
-<p>Target-scoped registry credential files now support image pulls, standalone
-Compose CLI operations, Swarm stack deployment with worker auth forwarding, and
-service edits. Swarm stacks gain general HTTPS/SSH Git URLs with branches, tags
-and full commit IDs. General Git uses saved metadata plus reusable mounted
-credential references; legacy GitHub tag/PAT storage remains available. This
-supersedes the missing-registry and tag-only rows above for these scopes.
-Registry browsing/push, standalone Git Compose sources, automatic GitOps,
-webhooks and repository bind-mount provisioning remain gaps. See
-<a href="../REGISTRIES_AND_GIT_SOURCES/">setup and persistence</a>.</p>
-<h2 id="inventory-scope-update">Inventory scope update<a class="headerlink" href="#inventory-scope-update" title="Permanent link">&para;</a></h2>
-<p>Containers and networks now use node-local Swarm jobs for selected/all-node
-inventory, with node-qualified identities and partial failure reporting. Worker
-inspection and running task terminals are available directly from container rows.
-Direct worker lifecycle/network mutation is still not covered: those actions use
-the connected manager engine, with service actions governing desired task state.
-This expands inventory coverage without implying that every Docker action is
-cluster-wide. See <a href="../CONFIGURATION/#inventory-scope-and-action-placement">the scope contract</a>.</p>
+<h2 id="scope-and-implementation-references">Scope and implementation references<a class="headerlink" href="#scope-and-implementation-references" title="Permanent link">&para;</a></h2>
+<p>The registry/Git and node-inventory additions are incorporated into the tables
+above. See <a href="../REGISTRIES_AND_GIT_SOURCES/">registry/Git setup and persistence</a>,
+<a href="../AUTHORIZATION/">roles and operation permissions</a>, and
+<a href="../CONFIGURATION/#inventory-scope-and-action-placement">the inventory scope contract</a>
+for current configuration and execution boundaries.</p>
 
 
 
