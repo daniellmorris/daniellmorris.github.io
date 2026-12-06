@@ -1887,7 +1887,8 @@
 
 <h1 id="health-checks-in-declarack">Health checks in Declarack<a class="headerlink" href="#health-checks-in-declarack" title="Permanent link">&para;</a></h1>
 <p>Declarack displays upstream health data and runs configured scheduled checks with
-persisted state/history. Outbound notifications are not implemented.</p>
+persisted state/history. <a href="../NOTIFICATIONS/">Apprise notifications</a> send configured
+failure and recovery alerts through named destinations.</p>
 <h2 id="health-information-available-today">Health information available today<a class="headerlink" href="#health-information-available-today" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Docker inspect data exposes configured health checks and their results when the
@@ -1913,8 +1914,8 @@ interval/retention limits and reset behavior, or follow the
 unknown; it is not counted as healthy or as an invented numeric zero.</p>
 <h2 id="what-remains-outside-the-implementation">What remains outside the implementation<a class="headerlink" href="#what-remains-outside-the-implementation" title="Permanent link">&para;</a></h2>
 <p>The current scheduler is a local single-controller service, not distributed
-coordination across replicas. Local alarm/recovery transitions do not send email,
-webhooks or messages. Notification delivery/retries, maintenance windows, alert
+coordination across replicas. Configure a check's <code>notify</code> list for outbound alerts;
+checks without routes record local transitions only. Maintenance windows, alert
 acknowledgments, uptime percentages and public status pages remain future work.</p>
 <p>Chart refresh does not store history. Use an upstream time-series query for chart
 samples, or the existing check history for check-specific results. No general log

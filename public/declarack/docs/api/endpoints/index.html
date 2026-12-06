@@ -1517,6 +1517,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingsnotifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/notifications</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/review</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsroutingreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/routing/review</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apiv1settingspublish" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1626,6 +1659,45 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         POST <code>/api/v1/targets/{target_id}/operations/{operation}/run</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notifications
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/notifications</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1notificationsdestinationtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/notifications/{destination}/test</code>
       </span>
     </span>
   </a>
@@ -2715,6 +2787,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingsnotifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/notifications</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/review</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsroutingreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/routing/review</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apiv1settingspublish" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2824,6 +2929,45 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         POST <code>/api/v1/targets/{target_id}/operations/{operation}/run</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notifications
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/notifications</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1notificationsdestinationtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/notifications/{destination}/test</code>
       </span>
     </span>
   </a>
@@ -3055,6 +3199,20 @@
 <p><strong>JSON body:</strong> <code>revision:string!, template:string!, values:object!, environment:string, digest:string, path:string</code></p>
 <p><strong>Action values:</strong> <code>preview</code>, <code>test</code>, <code>save</code>.</p>
 <p><strong>Response:</strong> preview returns yaml, path, digest, target_id and revision; test returns ok/message; save requires digest and creates configuration documents without activating them.</p>
+<h3 id="get-apiv1settingsnotifications">GET <code>/api/v1/settings/notifications</code><a class="headerlink" href="#get-apiv1settingsnotifications" title="Permanent link">&para;</a></h3>
+<p>Read notification destination configuration.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> Saved destination profiles, source owners, configuration revision and check routing. Inline URLs may contain secrets; Administrator only.</p>
+<h3 id="post-apiv1settingsnotificationsreview">POST <code>/api/v1/settings/notifications/review</code><a class="headerlink" href="#post-apiv1settingsnotificationsreview" title="Permanent link">&para;</a></h3>
+<p>Prepare a notification destination draft.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>revision:string!, id:string!, create:boolean, remove:boolean, profile:object, path:string</code></p>
+<p><strong>Response:</strong> draft and review objects; save draft fields plus review.digest through changes/save, then activate separately. Referenced destinations cannot be removed.</p>
+<h3 id="post-apiv1settingsnotificationsroutingreview">POST <code>/api/v1/settings/notifications/routing/review</code><a class="headerlink" href="#post-apiv1settingsnotificationsroutingreview" title="Permanent link">&para;</a></h3>
+<p>Prepare check notification routing.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>revision:string!, check:string!, notify:array!</code></p>
+<p><strong>Response:</strong> draft and review objects for one check notification list. Review/save/activation follow the normal configuration workflow.</p>
 <h3 id="post-apiv1settingspublish">POST <code>/api/v1/settings/publish</code><a class="headerlink" href="#post-apiv1settingspublish" title="Permanent link">&para;</a></h3>
 <p>Publish saved configuration to its source.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
@@ -3099,6 +3257,16 @@
 <p><strong>Access:</strong> Configured target capability and caller’s operation grant; some executors require Administrator.</p>
 <p><strong>JSON body:</strong> Operation inputs directly at the JSON root; use configured binding inputs and exposed view/form metadata from <code>/api/v1/targets</code>.</p>
 <p><strong>Response:</strong> result envelope containing the operation-defined JSON value. Long-running plans may return result.run_id and result.status.</p>
+<h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>
+<h3 id="get-apiv1notifications">GET <code>/api/v1/notifications</code><a class="headerlink" href="#get-apiv1notifications" title="Permanent link">&para;</a></h3>
+<p>Read notification delivery status.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> Active destination labels and enabled flags, plus the latest 100 deliveries. Excludes destination URLs and mounted secret paths.</p>
+<h3 id="post-apiv1notificationsdestinationtest">POST <code>/api/v1/notifications/{destination}/test</code><a class="headerlink" href="#post-apiv1notificationsdestinationtest" title="Permanent link">&para;</a></h3>
+<p>Queue a test notification.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>{}</code> (empty object).</p>
+<p><strong>Response:</strong> id and message for a queued test to an enabled active destination; delivery is asynchronous and retried independently of checks.</p>
 <h2 id="runs-and-multi-target-execution">Runs and multi-target execution<a class="headerlink" href="#runs-and-multi-target-execution" title="Permanent link">&para;</a></h2>
 <h3 id="post-apiv1batchesbatch_idrun">POST <code>/api/v1/batches/{batch_id}/run</code><a class="headerlink" href="#post-apiv1batchesbatch_idrun" title="Permanent link">&para;</a></h3>
 <p>Run an operation across selected targets.</p>

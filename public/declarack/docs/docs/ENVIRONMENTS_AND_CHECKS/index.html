@@ -2006,11 +2006,13 @@ refreshes state every 10 seconds without triggering extra check executions.
 <strong>Run now</strong> returns HTTP 409 if that check is already running or all eight workers
 are busy; retry after a worker becomes available. Busy admission is not a failed
 probe and does not change check history or failure counters.</p>
-<p>A transition into <code>failing</code> is a local alarm; a transition into <code>healthy</code> records
-recovery. This release persists/displays transitions but does <strong>not</strong> send webhook,
-email, or other outbound notifications. Maintenance windows, alert acknowledgments,
-notification adapters/delivery retries, uptime percentages, and a public status page
-are future extensions.</p>
+<p>A transition into <code>failing</code> records an alarm; a transition into <code>healthy</code> records
+recovery. Add a check's <code>notify</code> list and configure named destinations in
+<strong>Settings → Notifications</strong> to send threshold alerts and recovery messages through
+Apprise. Delivery runs independently with persistent retries and bounded history.
+See <a href="../NOTIFICATIONS/">notifications</a> for setup, credentials and delivery guarantees.
+Maintenance windows, acknowledgments, uptime percentages and a public status page
+remain future extensions.</p>
 <p>API endpoints:</p>
 <ul>
 <li><code>GET /api/v1/checks</code>: configured checks and persisted status.</li>

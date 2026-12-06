@@ -1386,6 +1386,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#notification-delivery-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notification delivery storage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2056,6 +2067,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#notification-delivery-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notification delivery storage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2393,6 +2415,12 @@ versioned documents in the account database. Hashed, expiring terminal ownership
 leases use <code>framework.auth.leases</code>. These use existing shared storage and transfer
 contracts; there is no additional database or file-based authority. See
 <a href="../AUTHORIZATION/">authorization</a> for revocation, retention and replica limits.</p>
+<h2 id="notification-delivery-storage">Notification delivery storage<a class="headerlink" href="#notification-delivery-storage" title="Permanent link">&para;</a></h2>
+<p>Migration <code>0003</code> adds the notification outbox and bounded delivery history. Alert
+records commit with health transitions. The existing backup/transfer contract
+includes this table. No URLs or secret contents are copied into delivery records;
+inline URLs remain part of configuration. See <a href="../NOTIFICATIONS/">notifications</a> for
+retention, retries and at-least-once delivery guarantees.</p>
 
 
 

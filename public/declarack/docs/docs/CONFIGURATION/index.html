@@ -2918,7 +2918,8 @@ operations run when requested; enabling a view is not a command to deploy an
 application. An HTTP environment is just as valid as a Docker environment.</p>
 <p>Start with the <a href="../../configurations/">included configuration catalog</a> for
 Docker, Swarm, SSH, Prometheus, or Grafana. See <a href="../HEALTH_CHECKS/">health checks</a>
-for current health integrations, persisted checks and notification limits.
+for current health integrations and persisted checks, and <a href="../NOTIFICATIONS/">notifications</a>
+for Apprise destinations, routing and delivery limits.
 Upgraders should read the <a href="../RENAMING/">Declarack rename guide</a>.</p>
 <p>The main file has these recognized top-level sections:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Required: named connections; each target enables pages</span>
@@ -2929,9 +2930,10 @@ Upgraders should read the <a href="../RENAMING/">Declarack rename guide</a>.</p>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">credentials</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">            </span><span class="c1"># Named inline/file-backed credential profiles</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                  </span><span class="c1"># Operation grants, optionally scoped to targets</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">checks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                 </span><span class="c1"># Scheduled connection/read evaluations</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">batches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Multi-target operation workflows</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Trusted setup presets</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># auth: ...               # Local account bootstrap and session settings</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">notifications</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">          </span><span class="c1"># Named Apprise destinations; see NOTIFICATIONS.md</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">batches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Multi-target operation workflows</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Trusted setup presets</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># auth: ...               # Local account bootstrap and session settings</span>
 </code></pre></div>
 <p>Adapters supply built-in operations, reusable views and optional page templates.
 Custom operation/view IDs must be unique; a custom definition cannot replace an

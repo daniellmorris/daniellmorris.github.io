@@ -2089,7 +2089,12 @@ and adapter source repositories use it; adapters receive <code>services["storage
 <code>runtime_settings.py</code> owns the data-directory setting independently of Docker.
 See <a href="../STORAGE/">storage setup and boundaries</a> for SQLite/PostgreSQL behavior.</p>
 <p>Environment grouping and root navigation validation live in <code>backend/environments.py</code>;
-checks retain monitoring definitions and execution, and batches retain bounded fan-out.</p>
+checks retain monitoring definitions and execution, and batches retain bounded fan-out.
+<code>notifications.py</code> owns generic destination configuration, transactional queueing and
+bounded delivery coordination. Discovered notification providers register in
+<code>Registry.notification_providers</code>; <code>adapters/apprise/</code> owns URL validation and isolated
+Apprise execution. <code>configuration/notifications.py</code> projects destination and check
+routing forms into ordinary reviewed drafts.</p>
 <p><code>backend/configuration/environments.py</code> projects structured environment forms into
 source-file drafts for the shared configuration editor. The dedicated frontend
 settings page is <code>views/settings/environment-editor.jsx</code>.</p>
