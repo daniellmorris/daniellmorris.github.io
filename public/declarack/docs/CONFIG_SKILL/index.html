@@ -2221,7 +2221,7 @@ real deployment destinations. Stay within the user's requested setup scope.</p>
 <li><strong>Deployment/bootstrap:</strong> container mounts, Docker socket, environment variables,
   Docker secrets, selected config path and data-volume persistence.</li>
 <li><strong>System YAML:</strong> <code>targets</code>, <code>operations</code>, <code>views</code>, <code>environments</code>, <code>pages</code>,
-  <code>checks</code>, <code>notifications</code>, <code>batches</code>, <code>integration_templates</code>, <code>roles</code> and optional installation <code>auth</code>.
+  <code>checks</code>, <code>notifications</code>, <code>notification_defaults</code>, <code>batches</code>, <code>integration_templates</code>, <code>roles</code> and optional installation <code>auth</code>.
   At least one target is required.</li>
 <li><strong>Application source:</strong> a managed application's Compose YAML and its saved
   stack/project source. This is different from Declarack's own system config.</li>
@@ -2408,7 +2408,7 @@ workers. Downloaded repository files do not provision bind-mount paths on worker
 and optionally an eligible read/check-safe operation, with <code>healthy</code> JSONata,
 interval and failure/recovery thresholds. A connector check omits the operation.
 Loading/reloading checks starts their schedules; results need persistent storage.
-Checks do not perform automatic GitOps deployment. Configure named <code>notifications</code> destinations and each check's <code>notify</code> list for outbound failure/recovery alerts; see <a href="../docs/NOTIFICATIONS/">notification setup</a>.
+Checks do not perform automatic GitOps deployment. Configure named <code>notifications</code> destinations and each check's <code>notify</code> list for outbound failure/recovery alerts. <code>notification_defaults</code> sets title/body placeholders and an optional Declarack <code>base_url</code>; a check's <code>notification_template</code> overrides title/body without resetting health state. Review/save and activate these changes separately; see <a href="../docs/NOTIFICATIONS/">notification setup</a>.
 Batches expose explicit multi-target operations; use the batch schema for inputs,
 results and confirmations rather than inventing a per-target loop in JSX.</p>
 <h2 id="validate-and-apply">Validate and apply<a class="headerlink" href="#validate-and-apply" title="Permanent link">&para;</a></h2>

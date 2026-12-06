@@ -855,6 +855,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#notification-template-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notification template preview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1912,6 +1923,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#notification-template-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notification template preview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2058,6 +2080,15 @@ you want to retain first. The normal production build does not include demo fixt
 <code>exports</code> accepts a boolean, matching production validation for those settings.
 The playground never makes upstream HTTP calls, so the byte limit is only validated
 here; real response collection and enforcement require the Python backend.</p>
+<h2 id="notification-template-preview">Notification template preview<a class="headerlink" href="#notification-template-preview" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Settings → Notifications → Message templates</strong> to edit a temporary title
+or body and preview failure/recovery text. The demo uses the backend-exported
+placeholder/default contract and a disabled synthetic check named <strong>Demo service
+(preview only)</strong>. The example Declarack URL is illustrative. Preview is computed
+inside the browser, does not contact providers and does not alter configuration
+or delivery history. Notification saves, tests and scheduled delivery remain
+disabled; the UI labels these boundaries. The source configuration and preview
+contract are exported by <code>python -m tools.demo_seed</code> and verified in CI.</p>
 
 
 

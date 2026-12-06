@@ -1783,6 +1783,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#message-templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Message templates
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alert-and-delivery-behavior" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1931,12 +1942,100 @@ unique destinations per check can be configured. Each destination contains one
 service URL; configure several destinations for independent routing and retries.
 Inline URLs are parsed when validating configuration; mounted files are read and
 validated at delivery, allowing external secret rotation without configuration edits.</p>
+<h2 id="message-templates">Message templates<a class="headerlink" href="#message-templates" title="Permanent link">&para;</a></h2>
+<p><strong>Settings → Notifications → Message templates</strong> edits installation defaults or
+an individual check's title/body overrides. Blank check fields inherit their
+corresponding installation default. Use <strong>Preview message (no send)</strong> to render
+failure or recovery text with sample values, then <strong>Validate &amp; review template</strong>,
+save and activate separately. Preview never queues a message, changes a check,
+or reads provider credentials. The normal destination test remains a fixed
+connectivity test; it does not send a draft template.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">notification_defaults</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"{check_title}:</span><span class="nv"> </span><span class="s">{event}"</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">body</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="no">Target: {target_label} ({target})</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="no">State: {state}</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="no">Checked: {checked_at}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="no">Probe duration: {duration_ms}ms</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="no">{check_url}</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nt">base_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://declarack.example.com</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nt">checks</span><span class="p">:</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">  </span><span class="nt">docker</span><span class="p">:</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="c1"># Keep the existing target, schedule and routing settings.</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="nt">notification_template</span><span class="p">:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">"Infrastructure:</span><span class="nv"> </span><span class="s">{check_title}</span><span class="nv"> </span><span class="s">{event}"</span>
+</code></pre></div>
+<p>This fragment assumes an existing <code>docker</code> check. Set <code>base_url</code> to your existing
+Declarack address to populate <code>{check_url}</code>, or leave it empty for an empty link.
+HTTP and HTTPS addresses with an optional path prefix are accepted; credentials,
+query strings and fragments are not. This setting does not host another server.
+Absent configuration preserves the built-in messages. <strong>Use built-in text</strong> loads
+the original title/body into a draft; it preserves the URL field.</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{check_id}</code> / <code>{check_title}</code></td>
+<td>Stable check ID / display name</td>
+</tr>
+<tr>
+<td><code>{target}</code> / <code>{target_label}</code></td>
+<td>Target ID / display name</td>
+</tr>
+<tr>
+<td><code>{state}</code></td>
+<td><code>failing</code> or <code>healthy</code></td>
+</tr>
+<tr>
+<td><code>{event}</code></td>
+<td><code>failing</code> or <code>recovered</code></td>
+</tr>
+<tr>
+<td><code>{checked_at}</code></td>
+<td>Result timestamp in UTC, ISO 8601</td>
+</tr>
+<tr>
+<td><code>{duration_ms}</code></td>
+<td>Current probe execution time in milliseconds, <strong>not outage duration</strong></td>
+</tr>
+<tr>
+<td><code>{failure_count}</code> / <code>{success_count}</code></td>
+<td>Consecutive failure / success counters</td>
+</tr>
+<tr>
+<td><code>{check_url}</code></td>
+<td>Declarack check-details link, or empty without a base URL</td>
+</tr>
+</tbody>
+</table>
+<p>Only the listed flat placeholders are supported. Write <code>{{</code> and <code>}}</code> for literal
+braces. Templates are plain text, without code, expressions, attribute access or
+formatting/conversion directives. Unsupported placeholders and malformed braces
+are rejected before activation. Probe errors, raw upstream responses, credentials
+and operation inputs are deliberately unavailable. Preview uses a fixed sample
+UTC timestamp, a 125ms probe and sample counters; it is not a live result.</p>
+<p>Template source and rendered messages are limited to 240 title characters and
+4,000 body characters. Substitutions that exceed output limits are truncated.
+Do not put credentials or private configuration directly into template text:
+configuration history/exports retain the source and delivery history retains the
+rendered message. Delivery history's <strong>Message</strong> disclosure shows the actual
+queued title/body.</p>
+<p>Messages are rendered once when the alert is queued. Retries keep that text even
+if templates are subsequently edited; new alerts use the activated templates.
+Changing templates or the Declarack URL does not reset check state, counters,
+schedules or health revisions. Per-destination templates and automatic failure
+actions are not implemented.</p>
 <h2 id="alert-and-delivery-behavior">Alert and delivery behavior<a class="headerlink" href="#alert-and-delivery-behavior" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Only transitions into <code>failing</code> and from <code>failing</code> to <code>healthy</code> send alerts, after
   the configured failure/recovery thresholds. Initial healthy samples, repeated
   samples, pause/resume actions and disabled checks do not send alerts.</li>
-<li>Alert records commit in the same transaction as their check transition. They
+<li>Alert records commit in the same transaction as their check transition. By default they
   contain the check title, target and alarm state; raw probe errors and upstream
   responses are omitted to reduce accidental secret disclosure.</li>
 <li>Changing only routing preserves health counters, state and check revision.
@@ -1975,6 +2074,10 @@ and action headers.</p>
 <li><code>POST /api/v1/settings/notifications/routing/review</code>: review a check's <code>notify</code> list.</li>
 <li><code>GET /api/v1/notifications</code>: active destination names and latest 100 deliveries;
   destination URLs and secret-file paths are excluded.</li>
+<li><code>POST /api/v1/notifications/preview</code>: render sample title/body with optional draft
+  defaults, check override and failure/recovery state; sends nothing.</li>
+<li><code>POST /api/v1/settings/notifications/templates/review</code>: review installation defaults
+  (omit <code>check</code>) or a named check override, using the current source revision.</li>
 <li><code>POST /api/v1/notifications/&lt;id&gt;/test</code>: queue a test to an enabled active destination.</li>
 </ul>
 <p>Save reviewed drafts through <code>/api/v1/settings/changes/save</code> with their digest,

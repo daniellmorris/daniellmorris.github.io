@@ -2149,6 +2149,12 @@ semantic palette in <code>style.css</code>.</p>
 from <code>views/resources/related-resources.jsx</code>. The page renderer supplies the
 existing page context plus <code>parent</code>; it does not invoke an adapter on expansion.
 <code>dashboard_blocks.py</code> validates this presentation-only child-table contract.</p>
+<p><code>notification_templates.py</code> owns the validated flat-placeholder contract, bounded
+rendering, safe context and sample preview. Template source lives in reviewed
+configuration; rendered text is frozen in the existing outbox transaction.
+<code>notification-template-editor.jsx</code> owns the message editor and no-send preview.
+The offline demo imports an exported contract from its seed and checks matching
+Python/JavaScript examples from the shared template fixture.</p>
 
 
 
