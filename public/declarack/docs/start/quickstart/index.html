@@ -1962,8 +1962,9 @@ The examples use Linux containers, including on Docker Desktop.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/daniellmorris/declarack.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>declarack
 </code></pre></div>
-<p>The repository currently requires access to the private GitHub project. Use your
-normal authorized Git credentials; do not put a token in a copied clone URL.</p>
+<p>The repository is public; cloning it does not require GitHub credentials.
+Tagged builds and container archives are available on the
+<a href="https://github.com/daniellmorris/declarack/releases">releases page</a>.</p>
 <h2 id="run-against-your-docker-engine">Run against your Docker engine<a class="headerlink" href="#run-against-your-docker-engine" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DECLARACK_PASSWORD</span><span class="o">=</span><span class="s1">'choose-a-strong-local-password'</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
