@@ -65,7 +65,8 @@
 
     
     
-  </head>
+  <script defer src="../../../assets/analytics.js" data-measurement-id="G-20EG3NNJH2"></script>
+</head>
   
   
     
@@ -1709,6 +1710,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-website-analytics-ga4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public website analytics (GA4)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#regenerating-the-screenshots" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1924,6 +1936,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-website-analytics-ga4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public website analytics (GA4)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#regenerating-the-screenshots" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1987,7 +2010,9 @@ image build stages are unchanged.</p>
 <p>Open <a href="http://127.0.0.1:9100">http://127.0.0.1:9100</a>. The server binds to loopback.
 Changes to guides/reference sources rebuild the preview. Preview sources, output
 and caches are isolated from clean builds, so a build can run beside the preview. Search is local to the
-built site, fonts use the system stack, and no external analytics are configured.</p>
+built site and fonts use the system stack. External analytics are added only to
+the assembled public bundle when explicitly configured; local docs previews and
+application builds do not include them.</p>
 <h2 id="build-and-check">Build and check<a class="headerlink" href="#build-and-check" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.venv-docs/bin/python<span class="w"> </span>tools/docs.py<span class="w"> </span>build
 </code></pre></div>
@@ -2080,6 +2105,63 @@ its own changes to the generated paths. Pull requests never receive a publish jo
 <a href="../../docs/BROWSER_DEMO/#publish-on-static-hosting">browser playground guide</a>
 for local bundle builds and credential rotation. Neither output needs a running
 backend or database. Normal GitHub Actions usage limits still apply.</p>
+<h2 id="public-website-analytics-ga4">Public website analytics (GA4)<a class="headerlink" href="#public-website-analytics-ga4" title="Permanent link">&para;</a></h2>
+<p>Google Analytics is optional and restricted to the published landing page,
+documentation and browser demo. <code>tools/site.py</code> injects the public analytics
+script during assembly when <code>GA4_MEASUREMENT_ID</code> is set. Neither frontend build,
+the backend demo mode nor self-hosted application images include tracking.
+Without an ID, no tracking script is loaded and no analytics prompt appears.</p>
+<p>To activate it:</p>
+<ol>
+<li>In <a href="https://analytics.google.com/">Google Analytics</a>, create an account if needed,
+   then a GA4 property named Declarack. Choose your reporting time zone.</li>
+<li>Add a <strong>Web</strong> data stream for <code>https://daniellmorris.com</code>, named Declarack public
+   site. Copy its Measurement ID (<code>G-…</code>). No API key or paid plan is required.</li>
+<li><strong>Turn off Enhanced measurement</strong> for this stream. This integration sends its
+   own page views and fixed events. Automatic history, form, search and outbound
+   tracking could duplicate events or collect visitor-authored demo values.
+   Keep Google Signals and advertising features disabled.</li>
+<li>In this application's GitHub repository, open <strong>Settings → Secrets and variables
+   → Actions → Variables</strong> and add <code>GA4_MEASUREMENT_ID</code> with that ID. This is a public
+   identifier, not a secret. Run <strong>Documentation and demo</strong> from <code>main</code> after the
+   integration has been merged to publish the configured site.</li>
+<li>Visit the published site, choose <strong>Allow analytics cookies</strong>, and check GA4 <strong>Realtime</strong>.
+   Open the demo and follow documentation/quickstart links. Under GA4 event
+   management, mark <code>installation_clicked</code> as a key event after it appears.</li>
+</ol>
+<p>The public bundle uses <a href="https://developers.google.com/tag-platform/security/concepts/consent-mode">Google Advanced Consent Mode</a>.
+The Google script loads with <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>,
+and <code>ad_personalization</code> denied before configuration or events. Limited cookieless
+measurements are sent before a choice and after <strong>Reject analytics cookies</strong>.
+<strong>Allow analytics cookies</strong> grants only analytics storage for fuller measurement;
+advertising consent remains denied. Cookieless measurement still sends data to
+Google and is not a blanket exemption from applicable privacy requirements.</p>
+<p><strong>Turn off all analytics</strong> stops this integration's collection, including
+cookieless events. A saved full opt-out prevents the Google script loading on
+subsequent pages. Existing <code>denied</code> preferences from the previous opt-in-only
+implementation retain their original no-collection meaning. The choice is shared
+across public site paths; <strong>Analytics preferences</strong> allows changing it at any time.
+Rejecting cookies or opting out removes this integration's analytics cookies.
+Previously transmitted measurements cannot be recalled by this control.</p>
+<p>Consent mode does not guarantee modeled reports: Google's separate eligibility
+thresholds apply. Blockers and full opt-outs still leave gaps in reports.</p>
+<p>Events are <code>page_view</code>, <code>demo_opened</code>, <code>demo_navigation</code>, <code>demo_clicked</code>,
+<code>documentation_clicked</code>, and <code>installation_clicked</code>. Demo navigation uses fixed
+section categories: raw hashes, resource/target identifiers, custom page names,
+form values and configuration contents are excluded. Page locations omit hashes
+and arbitrary query strings; only bounded <code>utm_source</code>, <code>utm_medium</code>, and
+<code>utm_campaign</code> labels are retained. Referrers are reduced to their origin.
+Use campaign labels such as <code>?utm_source=reddit&amp;utm_medium=community&amp;utm_campaign=launch</code>.
+Installation clicks measure intent, not successful installations. Register
+<code>demo_section</code> as an event-scoped custom dimension to break down demo navigation.</p>
+<p>Local verification (the example ID is deliberately synthetic):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">GA4_MEASUREMENT_ID</span><span class="o">=</span>G-TEST123<span class="w"> </span>python3<span class="w"> </span>tools/site.py
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>node<span class="w"> </span>tools/screenshots/test-analytics.mjs
+</code></pre></div>
+<p>The browser check uses a disposable local server and intercepts Google's script;
+it sends no live analytics. It requires the Playwright dependencies and Chromium
+described below, plus the built docs/demo. To remove analytics from publication,
+clear the repository variable and rebuild/publish the site.</p>
 <h2 id="regenerating-the-screenshots">Regenerating the screenshots<a class="headerlink" href="#regenerating-the-screenshots" title="Permanent link">&para;</a></h2>
 <p>All home-page and documentation screenshots are captured from the actual current
 renderer with synthetic data. They are static illustrations, not live dashboards.
@@ -2087,14 +2169,14 @@ The home page uses <code>landing/assets/workspace.jpg</code>; documentation asse
 <code>docs/site/assets/screenshots/</code>. Captions describe the illustrated state rather
 than promising fixed production totals or timestamps.</p>
 <p>From the repository root, with the normal backend development dependencies installed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>frontend
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span>--prefix<span class="w"> </span>frontend
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>npm<span class="w"> </span>run<span class="w"> </span>build:demo<span class="w"> </span>--prefix<span class="w"> </span>frontend
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>tools/screenshots
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>node<span class="w"> </span>tools/screenshots/node_modules/playwright/cli.js<span class="w"> </span>install<span class="w"> </span>chromium
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--check
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>.venv-docs/bin/python<span class="w"> </span>tools/docs.py<span class="w"> </span>build
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>npm<span class="w"> </span>run<span class="w"> </span>build:demo<span class="w"> </span>--prefix<span class="w"> </span>frontend
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>npm<span class="w"> </span>ci<span class="w"> </span>--prefix<span class="w"> </span>tools/screenshots
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>node<span class="w"> </span>tools/screenshots/node_modules/playwright/cli.js<span class="w"> </span>install<span class="w"> </span>chromium
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--check
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>.venv-docs/bin/python<span class="w"> </span>tools/docs.py<span class="w"> </span>build
 </code></pre></div>
 <p>Browser tooling is development-only and excluded from the runtime image. On Linux
 CI hosts, Playwright may also need <code>install --with-deps chromium</code>. The screenshot
@@ -2111,7 +2193,7 @@ manual check runs, and synthetic resource expansion. It fails if a required cont
 or state is missing; it does not substitute a screenshot of an unrelated page.
 Add a scene and its interaction sequence when introducing a new illustrated flow.</p>
 <p>Capture a subset while keeping its setup steps:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--only<span class="w"> </span>api-table,config-review,home-workspace
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>tools/screenshots.py<span class="w"> </span>--only<span class="w"> </span>api-table,config-review,home-workspace
 </code></pre></div>
 <p><code>--check</code> validates that every screenshot referenced by the home page and docs has
 a capture-plan entry and a nonempty asset. The Documentation and demo workflow runs
@@ -2141,8 +2223,8 @@ copy in sync and validate it with the installed backend before publishing.</p>
 <p>The HTTP API guide is maintained in <code>docs/API.md</code>. The endpoint catalog and
 OpenAPI 3.1 document are committed under <code>docs/site/api/</code>. Regenerate them using
 the backend development environment:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py<span class="w"> </span>--check
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>.venv/bin/python<span class="w"> </span>tools/api_reference.py<span class="w"> </span>--check
 </code></pre></div>
 <p>The generator reads registered <code>/api/v1</code> Flask routes without starting a controller,
 connecting to targets or opening a database. Human descriptions and top-level
