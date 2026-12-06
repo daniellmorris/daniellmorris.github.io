@@ -1936,6 +1936,11 @@ may contain passwords or tokens: they persist in database revisions, source
 history, exports and optional write-back files. Mounted references keep the URL
 contents external. Mount the file into the controller and protect its contents.
 Apprise is BSD 2-Clause licensed; its license is included with the installed package.</p>
+<p>Provider message footers are hidden by default, including Slack's “Apprise” footer.
+For providers supporting the <code>footer</code> URL option, append <code>?footer=yes</code> (or
+<code>&amp;footer=yes</code> after existing query options) to explicitly enable it. An explicit
+<code>footer</code> setting is preserved. This does not change the sender name configured
+in Slack or another destination service.</p>
 <p>A destination accepts <code>label</code>, <code>provider</code> (default <code>apprise</code>), <code>url</code> with exactly one
 <code>file</code> or <code>value</code>, and <code>enabled</code> (default true). At most 128 destinations and 32
 unique destinations per check can be configured. Each destination contains one

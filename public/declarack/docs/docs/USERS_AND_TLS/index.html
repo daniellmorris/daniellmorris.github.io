@@ -2001,7 +2001,10 @@ page. The protected Administrator role has full access to the installation, cred
 and workloads. Configured roles restrict operations to targets; environments and
 navigation groups are not security boundaries. There are no teams, resource-label
 policies, signup, SSO or API keys. See <a href="../AUTHORIZATION/">role permissions</a>.
-Login accounts are separate from target, Git and registry credential profiles.</p>
+Login accounts are separate from target, Git and registry credential profiles.
+Optional <a href="../AUTHORIZATION/#anonymous-dashboards">anonymous dashboards</a> expose only
+explicitly selected read sources and optional public check status/history;
+sign-in is required by default.</p>
 <figure class="docs-screenshot">
 <p><a href="../../assets/screenshots/login.jpg"><img alt="Declarack login page." loading="lazy" src="../../assets/screenshots/login.jpg" /></a></p>
 <figcaption>Sign in with a local administrator account.</figcaption>
@@ -2099,7 +2102,7 @@ does not set <code>Secure</code>. Use HTTPS for remote access.</p>
 <tbody>
 <tr>
 <td><code>GET /api/v1/auth/session</code></td>
-<td>Public session discovery; anonymous response is <code>{"authenticated":false,"demo":false}</code></td>
+<td>Public session discovery; signed-out response is <code>{"authenticated":false,"demo":false}</code> when anonymous access is disabled. Enabled public access additionally returns <code>anonymous: true</code>, its user identity and capabilities</td>
 </tr>
 <tr>
 <td><code>POST /api/v1/auth/login</code></td>
@@ -2132,8 +2135,11 @@ does not set <code>Secure</code>. Use HTTPS for remote access.</p>
 </tbody>
 </table>
 <p>Authenticated snapshots include <code>authenticated</code>, <code>demo</code>, <code>user</code>, <code>csrf_token</code> and
-numeric Unix <code>expires_at</code>. Anonymous protected API reads return JSON HTTP 401,
-not a Basic Auth challenge. Writes must send <code>X-Declarack-Action: 1</code>; authenticated
+numeric Unix <code>expires_at</code>. When anonymous access is disabled, protected API reads
+without a session return JSON HTTP 401, not a Basic Auth challenge. Enabled
+<a href="../AUTHORIZATION/#anonymous-dashboards">anonymous access</a> permits only its selected
+public reads; other APIs are denied. Anonymous snapshots have no session CSRF token
+or expiry. Writes must send <code>X-Declarack-Action: 1</code>; authenticated
 writes, including logout, must also send <code>X-Declarack-CSRF</code> with the snapshot's
 <code>csrf_token</code> and the session cookie. Login needs the action header but has no
 existing-session CSRF token. Cross-site writes are rejected; a supplied <code>Origin</code>

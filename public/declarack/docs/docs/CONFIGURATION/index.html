@@ -2934,7 +2934,7 @@ Upgraders should read the <a href="../RENAMING/">Declarack rename guide</a>.</p>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">notification_defaults</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Shared message title/body templates and optional base_url</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">batches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Multi-target operation workflows</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Trusted setup presets</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># auth: ...               # Local account bootstrap and session settings</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># auth: ...               # Local account bootstrap, sessions and optional anonymous dashboards</span>
 </code></pre></div>
 <p>Adapters supply built-in operations, reusable views and optional page templates.
 Custom operation/view IDs must be unique; a custom definition cannot replace an
@@ -4106,6 +4106,12 @@ to 8 and accepts integers from 1 to 168. Without a bootstrap profile, use
 or <code>DECLARACK_PASSWORD</code> to seed the first account. Later changes to those inputs
 do not rotate existing passwords, and an absent bootstrap password mount does
 not prevent existing users from signing in.</p>
+<p>Optional <code>auth.anonymous: {roles: [public_status], pages: [status]}</code> enables
+explicit public dashboards. An optional <code>checks: [check_id]</code> list publishes
+selected check status/history, and can be used alone without roles/pages.
+Anonymous access is disabled when omitted. See
+<a href="../AUTHORIZATION/#anonymous-dashboards">anonymous dashboard permissions</a> for
+validation, fixed-source restrictions and a complete example.</p>
 <p>Settings → Administrators manages database accounts separately from YAML. The
 protected Administrator role has full access; configured roles grant operations
 on specific targets. Users can have multiple roles. See <a href="../AUTHORIZATION/">role permissions</a>.
