@@ -2009,8 +2009,10 @@ it. Their bootstrap requirements and edit restrictions are in the
 multiple controllers sharing a data volume as a distributed scheduler or queue.
 A backend restart marks abandoned plans interrupted when inspected; it does not
 resume them automatically. Inspect resources and run metadata before retrying.</p>
-<p>Existing health sources and persisted checks are distinct from outbound alerting:
-Declarack currently records local alarm/recovery state but does not send notifications.</p>
+<p>Persisted checks record local failure/recovery state and can send
+<a href="../../docs/NOTIFICATIONS/">Apprise notifications</a> to configured destinations.
+Activate both the destination and the check's notification routing before expecting
+alerts. Notification delivery also supports one active controller.</p>
 <p><a href="../../docs/CONFIGURATION/#runtime-environment-variables">Runtime variable reference</a> ·
 <a href="../../docs/RENAMING/">Upgrade compatibility</a></p>
 
