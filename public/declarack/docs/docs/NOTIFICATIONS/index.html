@@ -1750,6 +1750,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-is-a-destination-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What is a destination URL?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-time-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        First-time setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#destinations-and-check-routing" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1808,6 +1830,65 @@ URL accepted by the installed Apprise version; see the
 access, accounts and optional platform dependencies remain prerequisites. Desktop
 notification transports that require a desktop session are not generally usable
 inside a headless controller container.</p>
+<h2 id="what-is-a-destination-url">What is a destination URL?<a class="headerlink" href="#what-is-a-destination-url" title="Permanent link">&para;</a></h2>
+<p>Apprise is already included inside Declarack's controller. You do not install
+another application, host an Apprise server or create an Apprise account.
+A <strong>destination URL</strong> combines the chosen service, credentials and recipient in
+Apprise's format. It is configuration text, not an Apprise server address or a
+page to open in your browser. Your existing chat or email provider receives the
+messages directly from Declarack.</p>
+<p>For example, choose one of these services:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Details to obtain</th>
+<th>Destination URL template</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telegram</td>
+<td>Create a bot through BotFather, message it, then obtain your chat ID.</td>
+<td><code>tgram://BOT_TOKEN/CHAT_ID</code></td>
+</tr>
+<tr>
+<td>Discord</td>
+<td>Create a channel webhook; its copied link contains the webhook ID and token.</td>
+<td><code>discord://WEBHOOK_ID/WEBHOOK_TOKEN</code></td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Get your existing provider's SMTP host and login/app password, sender and recipient. You do not host a mail server.</td>
+<td><code>mailtos://USERNAME:PASSWORD@smtp.example.com/recipient@example.com?from=sender@example.com</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are templates with placeholders, not working credentials. Replace the
+uppercase fields and example addresses with your details. URL-encode special
+characters in credentials, such as <code>%40</code> for <code>@</code>, and keep the completed URL
+private. See the official setup instructions for
+<a href="https://appriseit.com/services/telegram/">Telegram</a>,
+<a href="https://appriseit.com/services/discord/">Discord</a>, and
+<a href="https://appriseit.com/services/email/">email</a> for obtaining credentials and
+provider-specific settings.</p>
+<h2 id="first-time-setup">First-time setup<a class="headerlink" href="#first-time-setup" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Choose a service and obtain its credentials and recipient details.</li>
+<li>Open <strong>Settings → Notifications</strong>. Choose <strong>Create destination</strong>, enter an ID
+   such as <code>my-phone</code>, give it a name, and enter the destination URL. The mounted
+   file option is optional; use it only if a secret file is already mounted into
+   the controller and contains that URL.</li>
+<li>Select <strong>Validate &amp; review destination</strong>, save the reviewed configuration, then
+   <strong>Activate configuration</strong>. Validation checks URL syntax; it does not send a message.</li>
+<li>Select <strong>Send test to active destination</strong> and check delivery history for
+   <strong>Delivered</strong>. This sends a real message using the activated credentials.</li>
+<li>Under <strong>Check routing</strong>, select a check and the destinations that should receive
+   its alerts. Review and save routing, then <strong>Activate configuration</strong> again.</li>
+</ol>
+<p>Saving and activation are separate. A working test confirms the destination;
+it does not automatically assign it to checks. Alerts begin on future failure
+and recovery transitions after routing is activated.</p>
 <h2 id="destinations-and-check-routing">Destinations and check routing<a class="headerlink" href="#destinations-and-check-routing" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Settings → Notifications</strong> to create a named destination, enter its Apprise
 URL or choose a mounted URL file, and <strong>Validate &amp; review destination</strong>. Save the
