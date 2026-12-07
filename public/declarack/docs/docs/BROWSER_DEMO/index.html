@@ -1972,10 +1972,17 @@ There is no shared server-side state or account system. Use example credentials
 only; entered values are browser-local data, not a secure credential vault.</p>
 <h2 id="try-the-workflows">Try the workflows<a class="headerlink" href="#try-the-workflows" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Open Production → Swarm A → Services. Scale a service, then reload its overview.
-   Swarm B has an independent inventory.</li>
+<li>Open Production → Swarm A → Stacks. Expand a stack into services, then expand
+   a service into its task/container rows. Pending tasks show <strong>Not created</strong> until
+   they have a container. Services also expand directly from the Services page.
+   Scale a service, then reload its overview. Swarm B has an independent inventory.</li>
 <li>Open standalone Docker to start/stop/pause containers, inspect health-check JSON,
-   remove resources, pull a simulated image, or collect volume sizes.</li>
+   remove resources, pull a simulated image, or collect volume sizes.
+   <strong>Compose projects</strong> discovers sample projects from simulated resource labels.
+   Expand <code>inventory</code> to see its containers and their Compose service names,
+   including a stopped container. The <code>backups</code> project illustrates retained
+   storage without containers. Project details also show related volumes.
+   Compose source editing and lifecycle actions require the real backend.</li>
 <li>Open <strong>Fleet dashboard</strong> to query both Swarms and standalone Docker together.
    Its nested <strong>Fleet summary</strong> stacks formatted, colored metric cards beside a
    grouped replica chart. Services below their desired replicas are highlighted.
@@ -1994,6 +2001,11 @@ only; entered values are browser-local data, not a secure credential vault.</p>
 <li>Try the Credentials editor using synthetic values, or copy example snippets.</li>
 <li>Reset the playground when finished.</li>
 </ol>
+<p>Returning visitors retain their saved page configuration and resource samples.
+Use <strong>Reset demo</strong> to load newly added sample pages such as Compose projects;
+this removes that browser's saved demo edits. Real standalone Docker installs
+already enable Compose projects by default. For explicit target configuration,
+include <code>compose</code> in the target's <code>pages</code> list.</p>
 <p>This is a curated simulation, not a Docker emulator. Unsupported actions return
 an explicit demo error. Terminals, real connection tests, stack deployments,
 arbitrary command/HTTP execution, scheduled check execution and source-provider
