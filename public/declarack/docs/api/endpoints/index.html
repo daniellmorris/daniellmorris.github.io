@@ -552,6 +552,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up with AI (MCP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/AI_PLUGINS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex and Claude plugins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/docker-swarm/" class="md-nav__link">
         
   
@@ -1511,6 +1565,39 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         POST <code>/api/v1/settings/integrations/{action}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1settingsmcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/mcp</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsmcptokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/mcp/tokens</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-apiv1settingsmcptokensidentifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DELETE <code>/api/v1/settings/mcp/tokens/{identifier}</code>
       </span>
     </span>
   </a>
@@ -2810,6 +2897,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingsmcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/mcp</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsmcptokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/mcp/tokens</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delete-apiv1settingsmcptokensidentifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        DELETE <code>/api/v1/settings/mcp/tokens/{identifier}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apiv1settingsnotifications" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3244,6 +3364,20 @@
 <p><strong>JSON body:</strong> <code>revision:string!, template:string!, values:object!, environment:string, digest:string, path:string</code></p>
 <p><strong>Action values:</strong> <code>preview</code>, <code>test</code>, <code>save</code>.</p>
 <p><strong>Response:</strong> preview returns yaml, path, digest, target_id and revision; test returns ok/message; save requires digest and creates configuration documents without activating them.</p>
+<h3 id="get-apiv1settingsmcp">GET <code>/api/v1/settings/mcp</code><a class="headerlink" href="#get-apiv1settingsmcp" title="Permanent link">&para;</a></h3>
+<p>Read MCP connection instructions and own token metadata.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> available, endpoint, transport, authentication and own tokens (hash IDs, names, scopes, created/expires; no raw credentials). Demo reports unavailable.</p>
+<h3 id="post-apiv1settingsmcptokens">POST <code>/api/v1/settings/mcp/tokens</code><a class="headerlink" href="#post-apiv1settingsmcptokens" title="Permanent link">&para;</a></h3>
+<p>Create an expiring scoped MCP access token.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>name:string!, days:integer, scopes:array</code></p>
+<p><strong>Response:</strong> Token metadata plus raw token shown once; HTTP 201. Browser-session administrator only. Scopes: read (required), configure, activate; lifetime 1–30 days; max 20 per user.</p>
+<h3 id="delete-apiv1settingsmcptokensidentifier">DELETE <code>/api/v1/settings/mcp/tokens/{identifier}</code><a class="headerlink" href="#delete-apiv1settingsmcptokensidentifier" title="Permanent link">&para;</a></h3>
+<p>Revoke an MCP access token owned by this administrator.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>{}</code> (empty object).</p>
+<p><strong>Response:</strong> ok: true. Subsequent MCP calls using that token fail authentication.</p>
 <h3 id="get-apiv1settingsnotifications">GET <code>/api/v1/settings/notifications</code><a class="headerlink" href="#get-apiv1settingsnotifications" title="Permanent link">&para;</a></h3>
 <p>Read notification destination configuration.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>

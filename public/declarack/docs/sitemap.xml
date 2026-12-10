@@ -25,6 +25,9 @@
         <loc>https://daniellmorris.com/declarack/docs/configurations/snippets/</loc>
       </url>
       <url>
+        <loc>https://daniellmorris.com/declarack/docs/docs/AI_PLUGINS/</loc>
+      </url>
+      <url>
         <loc>https://daniellmorris.com/declarack/docs/docs/API/</loc>
       </url>
       <url>
@@ -65,6 +68,9 @@
       </url>
       <url>
         <loc>https://daniellmorris.com/declarack/docs/docs/HEALTH_CHECKS/</loc>
+      </url>
+      <url>
+        <loc>https://daniellmorris.com/declarack/docs/docs/MCP/</loc>
       </url>
       <url>
         <loc>https://daniellmorris.com/declarack/docs/docs/NOTIFICATIONS/</loc>

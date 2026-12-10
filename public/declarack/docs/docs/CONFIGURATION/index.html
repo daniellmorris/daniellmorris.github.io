@@ -552,6 +552,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up with AI (MCP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AI_PLUGINS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex and Claude plugins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/docker-swarm/" class="md-nav__link">
         
   
@@ -1688,6 +1742,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#empty-installations-and-ai-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty installations and AI setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2815,6 +2880,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Roles and operation permissions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-installations-and-ai-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty installations and AI setup
       </span>
     </span>
   </a>
@@ -4597,6 +4673,13 @@ activation; account assignment edits apply immediately and revoke sessions.
 The protected <code>administrator</code> role cannot be redefined. See the
 <a href="../AUTHORIZATION/">authorization guide</a> for the schema, UI derivation, installation
 permissions, defaults and deferred capabilities.</p>
+<h2 id="empty-installations-and-ai-setup">Empty installations and AI setup<a class="headerlink" href="#empty-installations-and-ai-setup" title="Permanent link">&para;</a></h2>
+<p><code>targets: {}</code> is valid for initial setup. Definitions that reference targets must
+still refer to existing IDs. Without an explicit configuration, a fresh installation
+without a reachable Docker socket starts empty rather than adding an unreachable
+Swarm target. Its home screen offers manual integration setup and authenticated
+<a href="../MCP/">MCP setup</a>. Files drafted by an assistant use the normal reviewed save
+and separate activation workflow.</p>
 
 
 

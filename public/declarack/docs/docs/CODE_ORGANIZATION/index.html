@@ -552,6 +552,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up with AI (MCP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AI_PLUGINS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex and Claude plugins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/docker-swarm/" class="md-nav__link">
         
   
@@ -1628,6 +1682,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ai-client-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI client packages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1891,6 +1956,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ai-client-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI client packages
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1929,6 +2005,10 @@ service locator.</p>
 <tr>
 <td><code>auth/store.py</code>, <code>auth/http.py</code>, <code>auth/__main__.py</code></td>
 <td>Database accounts and assignments, password hashes, bootstrap, sessions/throttling, cookie/CSRF HTTP boundary and host password recovery</td>
+</tr>
+<tr>
+<td><code>mcp/</code>, <code>auth/mcp_tokens.py</code></td>
+<td>Authenticated configuration-focused MCP transport, shared guidance resources and revocable scoped credentials</td>
 </tr>
 <tr>
 <td><code>identity.py</code></td>
@@ -2156,6 +2236,14 @@ configuration; rendered text is frozen in the existing outbox transaction.
 <code>notification-template-editor.jsx</code> owns the message editor and no-send preview.
 The offline demo imports an exported contract from its seed and checks matching
 Python/JavaScript examples from the shared template fixture.</p>
+<h2 id="ai-client-packages">AI client packages<a class="headerlink" href="#ai-client-packages" title="Permanent link">&para;</a></h2>
+<p><code>plugins/declarack/</code> contains the shared connection/configuration skills, Python
+stdlib stdio connector, portable manifest, and native Codex/Claude compatibility
+files. Root <code>.agents/plugins/marketplace.json</code> and <code>.claude-plugin/marketplace.json</code>
+make the same package installable by each client. See <a href="../AI_PLUGINS/">plugin setup</a>.
+Run <code>.venv/bin/ruff check plugins/declarack/scripts</code> and
+<code>.venv/bin/python -m unittest backend.tests.test_ai_plugin</code> when changing the
+connector. Client secrets live outside the package.</p>
 
 
 

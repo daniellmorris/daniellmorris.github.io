@@ -20,7 +20,7 @@
         <link rel="prev" href="../guides/snippets/">
       
       
-        <link rel="next" href="../guides/docker-swarm/">
+        <link rel="next" href="../docs/MCP/">
       
       
         
@@ -745,10 +745,75 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#authenticated-mcp-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authenticated MCP setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up with AI (MCP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/AI_PLUGINS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex and Claude plugins
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2123,6 +2188,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#authenticated-mcp-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Authenticated MCP setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2528,6 +2604,25 @@ Operation <code>read_only: true</code> enables a view-independent page read; opt
 <code>map</code> normalizes raw results before presentation. Do not put writes in read sources.
 See <a href="https://github.com/daniellmorris/declarack/blob/main/docs/PAGES_AND_VIEWS.md">the complete page/view guide</a>
 for route, authorization, migration and data ownership rules.</p>
+<h2 id="authenticated-mcp-setup">Authenticated MCP setup<a class="headerlink" href="#authenticated-mcp-setup" title="Permanent link">&para;</a></h2>
+<p>An empty installation supports <code>targets: {}</code>. Settings → MCP provides expiring,
+revocable administrator tokens and connection instructions for Streamable HTTP
+clients with bearer-header support. The endpoint is <code>/mcp</code>; anonymous dashboard
+grants do not apply. This version has no OAuth sign-in. Read tokens expose saved
+YAML, including any inline secrets; never put the MCP token in configuration.</p>
+<p>Use <code>configuration_guidance</code> and <code>configuration_read</code>, read the relevant guide
+and shared example resources, then draft files. <code>configuration_review</code> validates
+the complete merge and supplies source/effective diffs and a digest. Show those
+changes to the user before <code>configuration_save</code> with the same draft/revision/digest.
+Save and activation are separate; request approval again before
+<code>configuration_activate</code> using the latest saved revision. A token requires
+<code>configure</code> for review/save and <code>activate</code> for activation. No arbitrary operation
+or workload execution is exposed. Human approval is assistant guidance; scopes
+are server-enforced. See <a href="../docs/MCP/">MCP setup</a> for limits and revocation.</p>
+<p>The <a href="../docs/AI_PLUGINS/">Codex/Claude plugin</a> packages two shared skills and a
+client-managed stdio connector to this same endpoint. It adds no workload tools or
+permissions. Connection credentials stay in a private local file outside the plugin,
+not YAML, chat or manifests. Settings → MCP includes installation instructions.</p>
 
 
 
