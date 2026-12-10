@@ -651,10 +651,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-the-shared-package-and-connect" class="md-nav__link">
+  <a href="#install-directly-in-codex" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Get the shared package and connect
+        Install directly in Codex
       </span>
     </span>
   </a>
@@ -662,10 +662,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-in-codex" class="md-nav__link">
+  <a href="#install-directly-in-claude-code" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install in Codex
+        Install directly in Claude Code
       </span>
     </span>
   </a>
@@ -673,10 +673,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-in-claude-code" class="md-nav__link">
+  <a href="#connect-the-installed-plugin" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install in Claude Code
+        Connect the installed plugin
       </span>
     </span>
   </a>
@@ -706,10 +706,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-ownership-and-validation" class="md-nav__link">
+  <a href="#developer-checkout-and-validation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Package ownership and validation
+        Developer checkout and validation
       </span>
     </span>
   </a>
@@ -1946,10 +1946,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-the-shared-package-and-connect" class="md-nav__link">
+  <a href="#install-directly-in-codex" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Get the shared package and connect
+        Install directly in Codex
       </span>
     </span>
   </a>
@@ -1957,10 +1957,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-in-codex" class="md-nav__link">
+  <a href="#install-directly-in-claude-code" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install in Codex
+        Install directly in Claude Code
       </span>
     </span>
   </a>
@@ -1968,10 +1968,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-in-claude-code" class="md-nav__link">
+  <a href="#connect-the-installed-plugin" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install in Claude Code
+        Connect the installed plugin
       </span>
     </span>
   </a>
@@ -2001,10 +2001,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-ownership-and-validation" class="md-nav__link">
+  <a href="#developer-checkout-and-validation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Package ownership and validation
+        Developer checkout and validation
       </span>
     </span>
   </a>
@@ -2044,54 +2044,56 @@ it does not install Declarack or add another hosted server.</p>
 <li>Network access from the client to your server, using a trusted HTTPS
   certificate. Plain HTTP is accepted only on loopback for local testing.</li>
 </ul>
-<h2 id="get-the-shared-package-and-connect">Get the shared package and connect<a class="headerlink" href="#get-the-shared-package-and-connect" title="Permanent link">&para;</a></h2>
+<h2 id="install-directly-in-codex">Install directly in Codex<a class="headerlink" href="#install-directly-in-codex" title="Permanent link">&para;</a></h2>
+<p>Run these commands in your own terminal, from any folder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>daniellmorris/declarack
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>codex<span class="w"> </span>plugin<span class="w"> </span>add<span class="w"> </span>declarack@declarack-plugins
+</code></pre></div>
+<p>Codex downloads the marketplace and installs the plugin into its managed cache.
+You do not need to clone the repository or locate its source directory. Restart
+Codex/start a new session. In Codex desktop you can also install Declarack from the
+added <strong>Declarack</strong> marketplace in Plugins. Use a current client with plugin
+support; if <code>codex plugin add</code> is unavailable, use its plugin browser after adding
+the marketplace.</p>
+<h2 id="install-directly-in-claude-code">Install directly in Claude Code<a class="headerlink" href="#install-directly-in-claude-code" title="Permanent link">&para;</a></h2>
+<p>From any folder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>claude<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>daniellmorris/declarack
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>declarack@declarack-plugins
+</code></pre></div>
+<p>Claude Code downloads and manages the package. Restart the client after installation.
+There is no manual repository clone or source-folder setup step.</p>
+<h2 id="connect-the-installed-plugin">Connect the installed plugin<a class="headerlink" href="#connect-the-installed-plugin" title="Permanent link">&para;</a></h2>
 <p>Sign in to Declarack, open <strong>Settings → MCP</strong>, create a named token, and copy its
 server URL and token. Read/configure access is sufficient for drafting and saving;
 activation is a separate permission.</p>
-<p>In your own terminal:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/daniellmorris/declarack.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>declarack
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python3<span class="w"> </span>plugins/declarack/scripts/mcp.py<span class="w"> </span>configure
+<p>Ask the client:</p>
+<blockquote>
+<p>Use the Declarack connection skill to help me connect to my installation.</p>
+</blockquote>
+<p>The connection skill resolves the helper bundled with its installed copy and gives
+you the exact command to run in your own terminal. You do not need to find a cache
+folder yourself. The command has this shape (the skill supplies the actual path):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span><span class="s2">"/absolute/path/to/installed/plugin/scripts/mcp.py"</span><span class="w"> </span>configure
 </code></pre></div>
-<p>If you already have a checkout containing the plugin, open it instead of cloning
-again. Enter the MCP URL and token when prompted. Token entry is hidden. Do not
+<p>Enter the MCP URL and token at the terminal prompts. Token entry is hidden. Do not
 paste the token into chat, a command argument, a plugin manifest or a repository.
 The helper requires an interactive terminal so credentials cannot fall back to
-visible stdin entry.</p>
-<p>The connection is saved outside the checkout/plugin at
+visible stdin entry. Until connected, the client's MCP status may show a setup
+error; the bundled connection skill is still available.</p>
+<p>The connection is saved outside the managed plugin at
 <code>~/.config/declarack/mcp.json</code> (or <code>$XDG_CONFIG_HOME/declarack/mcp.json</code>). The helper
 creates an owner-only file and replaces it atomically; POSIX permissions are
 <code>0600</code>. Both clients share this connection. Windows uses the current user's
 profile; restrict access to that account using Windows file permissions.</p>
-<p>For a private CA or a trusted Declarack self-signed certificate:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>plugins/declarack/scripts/mcp.py<span class="w"> </span>configure<span class="w"> </span>--ca-file<span class="w"> </span>/path/to/trusted-ca.pem
-</code></pre></div>
-<p>This adds certificate trust; it never disables verification. Cloudflare Access or
-another authentication proxy remains a separate requirement. The connector rejects
+<p>For a private CA or a trusted Declarack self-signed certificate, ask the skill to
+include <code>--ca-file /path/to/trusted-ca.pem</code> in the setup command. This adds
+certificate trust; it never disables verification. Cloudflare Access or another
+authentication proxy remains a separate requirement. The connector rejects
 redirects rather than forwarding your credential to a different destination.</p>
-<h2 id="install-in-codex">Install in Codex<a class="headerlink" href="#install-in-codex" title="Permanent link">&para;</a></h2>
-<p>From the checkout root:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>./
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>codex<span class="w"> </span>plugin<span class="w"> </span>add<span class="w"> </span>declarack@declarack-plugins
-</code></pre></div>
-<p>Restart Codex/start a new session. In Codex desktop you can also install Declarack
-from the added <strong>Declarack</strong> marketplace in Plugins. Use a current client with
-plugin support; if <code>codex plugin add</code> is unavailable, use its plugin browser after
-adding the marketplace.</p>
-<p>The package supplies portable Agent Plugins <code>plugin.json</code> and <code>mcp.json</code>, plus a
-Codex compatibility manifest. It includes an onboarding skill for connecting to
-your installation. Public remote-plugin submission and per-customer hosted URL
-templates are separate distribution features; installing this local stdio package
-does not require either.</p>
-<h2 id="install-in-claude-code">Install in Claude Code<a class="headerlink" href="#install-in-claude-code" title="Permanent link">&para;</a></h2>
-<p>From the same checkout root:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>claude<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>./
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>declarack@declarack-plugins
-</code></pre></div>
-<p>Use <code>./</code>, not a bare <code>.</code>, for the local marketplace source. Restart Claude Code.
-The package supplies Claude's native <code>.claude-plugin/plugin.json</code> and <code>.mcp.json</code>.
-It loads the same <code>skills/</code> directory and Python connector as Codex; no symlinks or
-separate generated copies of the skills are needed.</p>
+<p>The package uses portable Agent Plugins files plus native Codex and Claude
+compatibility manifests. Both load the same <code>skills/</code> directory and Python
+connector. Public plugin-directory submission and hosted URL templates are
+separate distribution features; this repository marketplace does not require them.</p>
 <h2 id="try-it">Try it<a class="headerlink" href="#try-it" title="Permanent link">&para;</a></h2>
 <p>Ask either client:</p>
 <blockquote>
@@ -2114,7 +2116,7 @@ version of Declarack's MCP server.</strong> Plugin instructions cannot grant cap
 that the server/token does not expose. See <a href="../MCP/">MCP permissions and limitations</a>.</p>
 <h2 id="verify-rotate-and-update">Verify, rotate and update<a class="headerlink" href="#verify-rotate-and-update" title="Permanent link">&para;</a></h2>
 <p>Check the connection without changing server configuration:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>plugins/declarack/scripts/mcp.py<span class="w"> </span>check
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span><span class="s2">"/absolute/path/to/installed/plugin/scripts/mcp.py"</span><span class="w"> </span>check
 </code></pre></div>
 <p>A successful check validates an authenticated MCP handshake, not every target's
 network connection. For invalid/expired/revoked tokens, create a new one in Settings
@@ -2125,30 +2127,33 @@ print the connection file in chat. POSIX users should retain its <code>0600</cod
 environment using your client's MCP environment configuration. The package never
 embeds an installation address or token. The shared default file is intended for
 one selected installation per local account.</p>
-<p>To update the plugin, update the checkout and refresh the native marketplace:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>pull
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>upgrade<span class="w"> </span>declarack-plugins
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>claude<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>update<span class="w"> </span>declarack-plugins
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>claude<span class="w"> </span>plugin<span class="w"> </span>update<span class="w"> </span>declarack@declarack-plugins
+<p>To update, refresh the marketplace through your client:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>upgrade<span class="w"> </span>declarack-plugins
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>update<span class="w"> </span>declarack-plugins
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>claude<span class="w"> </span>plugin<span class="w"> </span>update<span class="w"> </span>declarack@declarack-plugins
 </code></pre></div>
 <p>Run only the commands for the clients you use. Then reinstall/refresh the plugin
-through that client's plugin browser if necessary and restart the client. Keep the
-checkout while it is registered as a local marketplace. Credential rotation does
-not require updating the plugin.</p>
+through that client's plugin browser if necessary and restart the client. Clients
+manage source downloads and updates; no <code>git pull</code> is needed. Credential rotation
+does not require updating the plugin.</p>
 <p>Uninstall through the client's native plugin interface. This does not delete the
 shared private connection file or revoke its server token, since another client
 may still use it. Revoke the token in Declarack and remove the private file when
 neither client needs it.</p>
-<h2 id="package-ownership-and-validation">Package ownership and validation<a class="headerlink" href="#package-ownership-and-validation" title="Permanent link">&para;</a></h2>
+<h2 id="developer-checkout-and-validation">Developer checkout and validation<a class="headerlink" href="#developer-checkout-and-validation" title="Permanent link">&para;</a></h2>
 <p><code>plugins/declarack/skills/</code> and <code>plugins/declarack/scripts/mcp.py</code> are shared source.
 Only manifests and marketplace metadata differ between clients. Codex resolves a
 plugin-relative working directory; Claude resolves its native plugin-root
 placeholder. Both launch the same <code>scripts/mcp.py</code> file. License and
 release version metadata travel with the package. Bump all three plugin manifests
 and the Claude marketplace version together for a plugin release.</p>
+<p>A manual checkout is only needed for contributing or testing unpublished changes.
+Developers can register a checkout as a local marketplace with
+<code>codex plugin marketplace add ./</code> or <code>claude plugin marketplace add ./</code>.
+Normal users should use the direct repository installation above.</p>
 <p>From a development checkout, validate the native Claude files and both skills:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>claude<span class="w"> </span>plugin<span class="w"> </span>validate<span class="w"> </span>plugins/declarack<span class="w"> </span>--strict
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>validate<span class="w"> </span>.claude-plugin/marketplace.json<span class="w"> </span>--strict
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>claude<span class="w"> </span>plugin<span class="w"> </span>validate<span class="w"> </span>plugins/declarack<span class="w"> </span>--strict
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>validate<span class="w"> </span>.claude-plugin/marketplace.json<span class="w"> </span>--strict
 </code></pre></div>
 <p>The repository's connector tests exercise authentication forwarding, notification
 framing, private credential storage, failures without secret leakage and redirect
