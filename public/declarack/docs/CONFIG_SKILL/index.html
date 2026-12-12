@@ -754,6 +754,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Authenticated MCP setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guided-check-configuration-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided check configuration forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1050,6 +1067,33 @@
     
   
   Integration setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
 
     
   </span>
@@ -1906,6 +1950,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1913,7 +1984,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2197,6 +2268,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Authenticated MCP setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#guided-check-configuration-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided check configuration forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2320,8 +2408,8 @@ real deployment destinations. Stay within the user's requested setup scope.</p>
 <li><strong>Deployment/bootstrap:</strong> container mounts, Docker socket, environment variables,
   Docker secrets, selected config path and data-volume persistence.</li>
 <li><strong>System YAML:</strong> <code>targets</code>, <code>operations</code>, <code>views</code>, <code>environments</code>, <code>pages</code>,
-  <code>checks</code>, <code>notifications</code>, <code>notification_defaults</code>, <code>batches</code>, <code>integration_templates</code>, <code>roles</code> and optional installation <code>auth</code>.
-  At least one target is required.</li>
+  <code>checks</code>, <code>notifications</code>, <code>notification_defaults</code>, <code>batches</code>, <code>integration_templates</code>, <code>configuration_forms</code>, <code>roles</code> and optional installation <code>auth</code>.
+  Empty <code>targets: {}</code> is supported for first-time setup.</li>
 <li><strong>Application source:</strong> a managed application's Compose YAML and its saved
   stack/project source. This is different from Declarack's own system config.</li>
 <li><strong>Runtime state:</strong> saved application-source metadata, checks, operation history
@@ -2623,6 +2711,21 @@ are server-enforced. See <a href="../docs/MCP/">MCP setup</a> for limits and rev
 client-managed stdio connector to this same endpoint. It adds no workload tools or
 permissions. Connection credentials stay in a private local file outside the plugin,
 not YAML, chat or manifests. Settings → MCP includes installation instructions.</p>
+<h3 id="guided-check-configuration-forms">Guided check configuration forms<a class="headerlink" href="#guided-check-configuration-forms" title="Permanent link">&para;</a></h3>
+<p>Checks offers Create/Edit using installation-configurable workflows. See
+<a href="../docs/ENVIRONMENTS_AND_CHECKS/#guided-check-setup">guided check setup</a>.
+<code>configuration_forms.checks-select</code> and <code>configuration_forms.checks-edit</code> replace
+the complete built-in workflow definitions in <code>backend/configuration/forms.yaml</code>.
+Operation schemas supply typed probe inputs. Preserve review/digest/save and
+separate activation bindings; backend safety rules always apply. Draft probe
+tests do not persist results or send alerts. Use YAML to change an existing
+check's target/operation or consolidate definitions from multiple documents.</p>
+<p>Notification setup also uses <code>configuration_forms</code>: adapters supply service forms
+with <code>purpose: notification</code>, typed <code>fields</code> and a JSONata <code>profile</code> expression.
+The shared <code>notifications-select</code>/<code>notifications-edit</code> workflows handle creation
+and reviewed save/activation. Existing destinations remain URL/file-reference
+profiles; no service-specific fields are persisted separately. See
+<a href="../docs/NOTIFICATIONS/#configurable-service-forms">service form authoring</a>.</p>
 
 
 

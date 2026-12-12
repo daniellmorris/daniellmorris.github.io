@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1621,6 +1648,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#configurable-setup-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configurable setup forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2255,6 +2293,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -2262,7 +2327,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2765,6 +2830,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#configurable-setup-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configurable setup forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2999,7 +3075,7 @@ for current health integrations and persisted checks, and <a href="../NOTIFICATI
 for Apprise destinations, routing and delivery limits.
 Upgraders should read the <a href="../RENAMING/">Declarack rename guide</a>.</p>
 <p>The main file has these recognized top-level sections:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Required: named connections; each target enables pages</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">targets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Named connections; empty enables first-time setup</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">operations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">             </span><span class="c1"># Reusable reads/writes, inputs and optional result mapping</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">views</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                  </span><span class="c1"># Reusable inventory, details, forms and action bindings</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                  </span><span class="c1"># Layouts, sources, view instances and standalone forms</span>
@@ -3010,8 +3086,9 @@ Upgraders should read the <a href="../RENAMING/">Declarack rename guide</a>.</p>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">notifications</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">          </span><span class="c1"># Named Apprise destinations; see NOTIFICATIONS.md</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">notification_defaults</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Shared message title/body templates and optional base_url</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">batches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                </span><span class="c1"># Multi-target operation workflows</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Trusted setup presets</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># auth: ...               # Local account bootstrap, sessions and optional anonymous dashboards</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">integration_templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">  </span><span class="c1"># Trusted connection setup presets</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">configuration_forms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">    </span><span class="c1"># Shared check and notification setup workflows</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># auth: ...               # Local account bootstrap, sessions and optional anonymous dashboards</span>
 </code></pre></div>
 <p>Adapters supply built-in operations, reusable views and optional page templates.
 Custom operation/view IDs must be unique; a custom definition cannot replace an
@@ -3076,10 +3153,10 @@ for exact flag combinations, publication providers and write-back recovery.</p>
 workflow; it does not make files a second active configuration store. Restoring
 history loads a draft that must be reviewed and saved before activation.</p>
 <h2 id="loading-and-validating-configuration">Loading and validating configuration<a class="headerlink" href="#loading-and-validating-configuration" title="Permanent link">&para;</a></h2>
-<p>Without <code>DECLARACK_CONFIG</code>, Declarack generates a single local Docker target. It
-checks the Docker socket to choose Swarm or standalone views. If that check
-fails, the current fallback assumes Swarm; use an explicit file to remove ambiguity.
-The Settings editor is available only when an explicit config file was loaded.</p>
+<p>On the first startup without <code>DECLARACK_CONFIG</code>, Declarack probes the Docker
+socket and seeds a Swarm or standalone target if reachable. If probing fails, it
+starts with <code>targets: {}</code> and offers AI/MCP setup. Settings is available for that
+empty installation too. Later restarts load the active database revision.</p>
 <p>With a file, Declarack loads exactly the targets in that file; it does not add the
 automatic local target. Mount the configuration and all referenced paths into the
 container, then set the environment variable. For the repository's <code>compose.yaml</code>,
@@ -4097,7 +4174,7 @@ Adapt paths and JSONata to your real API. No new adapter is needed for these HTT
 calls. The restart button sends the configured request; the upstream implements
 what “restart” actually does.</p>
 <h2 id="settings-editing-and-storage">Settings editing and storage<a class="headerlink" href="#settings-editing-and-storage" title="Permanent link">&para;</a></h2>
-<p>The Settings page reads the selected authoritative source, validates proposed YAML,
+<p>The Settings page reads saved database documents and validates proposed YAML,
 and can test a target connection. Writes require the revision returned by the last
 read. A conflict requires reloading rather than overwriting another change.</p>
 <h3 id="what-can-be-edited-in-settings-today">What can be edited in Settings today?<a class="headerlink" href="#what-can-be-edited-in-settings-today" title="Permanent link">&para;</a></h3>
@@ -4109,7 +4186,8 @@ in <strong>all three storage modes</strong>. Folder-backed <strong>New file</str
 full merged model and supports new execution/UI definitions; see the
 <a href="../CONFIG_FOLDERS/">folder guide</a>.</p>
 <p>Execution and UI definitions can still be changed in the source file/folder
-through deployment, then applied using local Reload configuration. Authentication
+through deployment, then applied using a reviewed source import (or startup
+force-load). Folder-style documents also allow these changes through reviewed GUI edits. Authentication
 and legacy-workspace changes require restart/redeploy. “Configuration alone” means no Python/JS changes; it does
 not currently mean every definition can be changed through the browser editor.</p>
 <p>The restriction is an implementation guardrail, not a YAML requirement. Custom
@@ -4120,60 +4198,54 @@ explicit lifecycle/restart behavior and broader validation. Target editing is al
 privileged; the present division is not a complete security boundary or per-user
 permission system. The current code does not offer a toggle to lift this restriction.</p>
 <h3 id="file-storage">File storage<a class="headerlink" href="#file-storage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>DECLARACK_CONFIG=/etc/declarack/dashboard.yaml
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>DECLARACK_CONFIG_STORE=file
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>DECLARACK_CONFIG_EDIT=1
-</code></pre></div>
-<p><code>file</code> is the default store. Without <code>DECLARACK_CONFIG_EDIT=1</code>, Settings is read-only.
-With it, supported changes replace the validated file atomically, retain the
-previous content as <code>dashboard.yaml.previous</code>, and update the running target model.
-Mount the <strong>enclosing directory writable</strong>, not a single bind-mounted file, for
-atomic replacement. This enables supported Settings edits, not unrestricted edits
-to execution definitions or auth. External file changes can use Reload configuration; authentication and legacy changes need restart.</p>
+<p><code>DECLARACK_CONFIG_STORE=file</code> (default) selects a local import/publication source.
+<code>DECLARACK_CONFIG</code> can name a file or folder. First startup imports it into the
+shared database. GUI editing defaults to enabled; <code>DECLARACK_CONFIG_EDIT=0</code> makes
+it read-only. A read-only source mount is sufficient for database-only saves.</p>
+<p>After external changes, use <strong>Review import from files → Import &amp; activate</strong>, or
+explicitly enable <code>DECLARACK_CONFIG_FORCE_LOAD=1</code> for startup imports. To publish
+GUI changes to local files during activation, enable
+<code>DECLARACK_CONFIG_WRITE_BACK=1</code>. Only this mode requires a writable directory
+mount, even for a single file, so atomic replacement can work. Both flags default
+to off. See <a href="../STORAGE/#active-system-configuration">publication conflicts and recovery</a>.</p>
 <h3 id="github-storage">GitHub storage<a class="headerlink" href="#github-storage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>DECLARACK_CONFIG=/etc/declarack/dashboard.yaml
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>DECLARACK_CONFIG_STORE=git
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>DECLARACK_CONFIG_GIT_REPO=your-org/your-config-repo
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>DECLARACK_CONFIG_GIT_BRANCH=main
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>DECLARACK_CONFIG_GIT_PATH=declarack/dashboard.yaml
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>DECLARACK_CONFIG_GIT_TOKEN_FILE=/run/secrets/config_git_token
-</code></pre></div>
-<p>Runtime startup still reads the <strong>local mounted file</strong>. Settings reads the configured
-GitHub branch/file. Saving creates a branch, file commit, and pull request; it does
-not merge the PR, pull the file into the container, or replace the running config.
-Your deployment pipeline must deliver the merged file and redeploy. Keep the
-mounted file and Git source aligned. Without a token, storage is read-only and
-only works where GitHub permits unauthenticated reads. This implementation is
-GitHub-specific, not a generic Git remote or repository watcher.</p>
+<p><code>DECLARACK_CONFIG_STORE=git</code> configures a single-file GitHub source with
+<code>DECLARACK_CONFIG_GIT_REPO</code>, <code>DECLARACK_CONFIG_GIT_BRANCH</code>,
+<code>DECLARACK_CONFIG_GIT_PATH</code> and a mounted <code>DECLARACK_CONFIG_GIT_TOKEN_FILE</code>.
+GUI edits still save database revisions. <strong>Publish to source provider</strong> creates a
+branch, commit and pull request; it does not merge the PR or activate the database
+revision. Import the updated source explicitly or deploy it with startup force-load.
+This provider is GitHub-specific; application stack Git sources are a separate feature.</p>
 <h3 id="swarm-config-storage">Swarm config storage<a class="headerlink" href="#swarm-config-storage" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>DECLARACK_CONFIG=/etc/declarack/dashboard.yaml
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>DECLARACK_CONFIG_STORE=swarm
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>DECLARACK_CONFIG_SERVICE=your-stack_declarack
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>DECLARACK_CONFIG_SOCKET=/var/run/docker.sock
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>DECLARACK_CONFIG_MOUNT=/etc/declarack/dashboard.yaml
-</code></pre></div>
-<p>The named service must mount a Swarm config at <code>DECLARACK_CONFIG_MOUNT</code>. Settings
-reads that attachment through the selected manager socket. Saving validates the
-revision, creates a versioned Swarm config, and updates the service's config
-attachment. Swarm then redeploys Declarack. The old config remains available for
-Docker rollback; there is no automatic config-pruning policy. Keep your external
-deployment specification aligned so a later stack deploy does not restore an old
-attachment. The settings socket is separate from targets' connection definitions.</p>
+<p><code>DECLARACK_CONFIG_STORE=swarm</code> uses <code>DECLARACK_CONFIG_SERVICE</code>,
+<code>DECLARACK_CONFIG_SOCKET</code> and <code>DECLARACK_CONFIG_MOUNT</code> for a single-file Swarm
+config source. GUI saves stay in the database. Explicit source publication creates
+a versioned Swarm config and updates the service attachment, which can redeploy
+the controller. Publication does not update the active database pointer. Keep the
+external service specification aligned and retain the database volume. Automatic
+<code>WRITE_BACK</code> is limited to local file/folder sources.</p>
+<h3 id="configurable-setup-forms">Configurable setup forms<a class="headerlink" href="#configurable-setup-forms" title="Permanent link">&para;</a></h3>
+<p><code>configuration_forms</code> defines shared workflow forms. Core forms configure check
+selection/editing and notification selection/editing; adapters contribute service
+forms, and installation YAML can replace them or add notification templates.
+See <a href="../ENVIRONMENTS_AND_CHECKS/#guided-check-setup">check setup</a> and
+<a href="../NOTIFICATIONS/#configurable-service-forms">notification forms</a> for the contracts.
+Forms never bypass backend input validation, administrator access or reviewed saves.</p>
 <h2 id="authentication-and-credential-files">Authentication and credential files<a class="headerlink" href="#authentication-and-credential-files" title="Permanent link">&para;</a></h2>
 <p>Connection credentials and optional first-account bootstrap use
 <a href="../CREDENTIALS/">named credential profiles</a>, including mounted-file references.
 The GUI manages profiles under Settings → Credentials and database login accounts
-under Settings → Administrators.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nt">auth</span><span class="p">:</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span><span class="nt">bootstrap_credential</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">declarack_login</span>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span><span class="nt">session_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="nt">credentials</span><span class="p">:</span>
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="nt">declarack_login</span><span class="p">:</span>
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">basic</span>
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
-<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">    </span><span class="nt">password</span><span class="p">:</span>
-<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">      </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/declarack_admin_password</span>
+under Settings → Users.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nt">auth</span><span class="p">:</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="nt">bootstrap_credential</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">declarack_login</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">  </span><span class="nt">session_hours</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="nt">credentials</span><span class="p">:</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="nt">declarack_login</span><span class="p">:</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">basic</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="nt">password</span><span class="p">:</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">      </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/declarack_admin_password</span>
 </code></pre></div>
 <p>Installation authentication uses database-backed local users and cookie
 sessions. <code>provider</code> defaults to <code>local</code>; <code>bootstrap_credential</code> optionally selects
@@ -4189,7 +4261,7 @@ selected check status/history, and can be used alone without roles/pages.
 Anonymous access is disabled when omitted. See
 <a href="../AUTHORIZATION/#anonymous-dashboards">anonymous dashboard permissions</a> for
 validation, fixed-source restrictions and a complete example.</p>
-<p>Settings → Administrators manages database accounts separately from YAML. The
+<p>Settings → Users manages database accounts separately from YAML. The
 protected Administrator role has full access; configured roles grant operations
 on specific targets. Users can have multiple roles. See <a href="../AUTHORIZATION/">role permissions</a>.
 HTTP Basic Auth is unsupported;
@@ -4200,13 +4272,13 @@ contract, deployment examples and upgrade steps.</p>
 <p>A credential file must contain one nonempty value; a trailing newline is accepted,
 embedded newline/NUL is not. Secret references are filesystem paths, not Docker
 secret names or automatic Docker API lookups. Mount the secret first:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># Deployment Compose/Swarm fragment, not system YAML.</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nt">services</span><span class="p">:</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="nt">declarack</span><span class="p">:</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">declarack_admin_password</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="nt">secrets</span><span class="p">:</span>
-<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">  </span><span class="nt">declarack_admin_password</span><span class="p">:</span>
-<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Deployment Compose/Swarm fragment, not system YAML.</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">declarack</span><span class="p">:</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="nt">secrets</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">declarack_admin_password</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="nt">secrets</span><span class="p">:</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="nt">declarack_admin_password</span><span class="p">:</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="nt">external</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>This fragment assumes the external Swarm secret already exists. Standalone Compose
 has its own file-backed secret mechanism; standalone Docker Engine does not provide
@@ -4330,7 +4402,7 @@ and default to <code>0</code>; see <a href="../STORAGE/#active-system-configurat
 </tr>
 <tr>
 <td><code>DECLARACK_CONFIG_EDIT</code></td>
-<td>File-store writes enabled only by <code>1</code></td>
+<td>GUI document editing defaults to enabled; <code>0</code> disables it</td>
 </tr>
 <tr>
 <td><code>DECLARACK_CONFIG_SOCKET</code></td>
@@ -4430,12 +4502,12 @@ volume. The import preserves historical source records and credential keys.</p>
 default-scope alias for configured targets. Detail/workflow links use page-instance routes; see
 <a href="../PAGES_AND_VIEWS/#breaking-configuration-change">the breaking page/view migration</a>. Renaming target IDs does not automatically move stored records.</p>
 <p>Swarm sources support inline YAML, mounted folders, general HTTPS/SSH Git sources
-with branch/tag/commit refs, and legacy GitHub-tag sources. General Git stores
-credential references; legacy PAT records remain encrypted in database documents.
+with branch/tag/commit refs. General Git stores credential references. The
+GitHub-tag creation/PAT editor is removed; legacy records remain historical data.
 See <a href="../REGISTRIES_AND_GIT_SOURCES/">source retrieval and credentials</a> for exact
 storage, authentication and deployment behavior.</p>
 <p>Standalone Compose currently supports saved inline and mounted-folder sources;
-it does not have the GitHub-backed stack source workflow. Reported Docker Compose
+general Git source setup is currently a Swarm-stack feature. Reported Docker Compose
 file paths are discovery metadata until explicitly viewed through <code>host_root</code> or
 saved as a source. Lifecycle actions require saved sources and fresh preview digests.</p>
 <p>Swarm config-backed <strong>system settings</strong> do not make all Declarack application state
@@ -4446,13 +4518,14 @@ implementation does not reconstruct all saved source metadata from Swarm configs
 <p>Built-in packages are discovered under <code>/app/backend/adapters</code> in the image.
 Configured installations can also load packages from the optional extra root.
 Each package has a manifest, trusted Python entrypoint, and optional YAML files:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inventory</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adapter.py:register</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">http</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="nt">operations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">operations.yaml</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="nt">views</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">views.yaml</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pages.yaml</span><span class="p p-Indicator">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inventory</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nt">api_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nt">entrypoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adapter.py:register</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">http</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="nt">operations</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">operations.yaml</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="nt">views</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">views.yaml</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="nt">pages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">pages.yaml</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="nt">configuration_forms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">forms.yaml</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>The package may register reusable connections/executors; YAML lists define named
 operations, reusable views and optional page templates. Dependencies load first. Duplicate IDs, unknown dependencies,

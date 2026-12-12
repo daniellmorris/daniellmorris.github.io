@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1829,6 +1856,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1836,7 +1890,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2097,10 +2151,9 @@ host directory and mount that directory:</p>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./my-config:/etc/declarack/config:ro</span>
 </code></pre></div>
 <p>This is a deployment override used with the repository's base <code>compose.yaml</code>.
-Keep its password, Docker socket, and data configuration. A read-only container
-mount is sufficient for external file edits and <strong>Reload configuration</strong>; GUI
-editing or creating files additionally requires a writable mount and
-<code>DECLARACK_CONFIG_EDIT=1</code> (see below).</p>
+Keep its password, Docker socket, and data configuration. A read-only container mount is sufficient for source import and DB-only GUI
+editing. Optional write-back requires a writable directory mount. Editing defaults
+to enabled; <code>DECLARACK_CONFIG_EDIT=0</code> disables it.</p>
 <h2 id="exact-merge-rules">Exact merge rules<a class="headerlink" href="#exact-merge-rules" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Find <code>.yaml</code> and <code>.yml</code> files recursively beneath the configured directory.</li>
@@ -2142,74 +2195,37 @@ still must not collide with built-in adapter IDs/definitions.</p>
 resolve within the configured folder; symlink directories are not traversed.
 A dedicated config directory avoids accidentally loading unrelated YAML files.</p>
 <h2 id="reload-workflow">Reload workflow<a class="headerlink" href="#reload-workflow" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Edit, add, or remove source files.</li>
-<li>Open top-level <strong>Settings</strong>.</li>
-<li>Optionally select <strong>Read source files</strong> to inspect the updated file list and
-   merged YAML. The file selector shows each original source without flattening it.</li>
-<li>Select <strong>Reload configuration</strong> to validate and apply the current disk snapshot.</li>
-</ol>
-<p>The reload action reads a fresh snapshot and submits its revision. Revisions cover
-filenames, contents, additions, removals, and renames. A concurrent edit detected
-during validation causes a conflict instead of applying the stale candidate.</p>
-<p>If parsing or validation fails, the running model stays active. Correct the source
-and retry. Parse errors identify the source filename; semantic validation errors
-identify affected configuration IDs/references. A read failure does not erase the
-currently running targets or pages.</p>
-<p>Reload supports changes to targets, operation definitions, view definitions,
-and custom pages using the adapters already loaded at startup. Removed or changed
-SSH targets retire their old forwards. New connections are still opened lazily;
-a successful reload validates configuration, not upstream availability.</p>
-<p>Changes to authentication, credential values used for installation login, or the
-legacy workspace identity/connection require a restart. New/changed adapter Python,
-process environment variables, ports, and mounts also require deployment/restart.
-Reload does not load new application code. Other open browser clients may need a
-page refresh to obtain changed navigation/view definitions.</p>
-<p>There is no filesystem watcher/background auto-apply in this version. Reload is
-explicit and revision-checked. This makes a safe foundation for a future GUI
-edit/validate/preview/apply workflow without adding a second configuration store.</p>
+<p>For GUI changes: edit a logical document, review the full merge, save the reviewed
+configuration, then <strong>Activate configuration</strong>. Source/effective diffs and digest
+checks protect the exact reviewed change. Saving does not apply it.</p>
+<p>For external file changes: edit/add/remove the import files, then use
+<strong>Review import from files → Import &amp; activate</strong>. Review compares source and saved
+documents; the import replaces saved and active configuration after validation.
+A plain activation does not read external file changes. Alternatively,
+<code>DECLARACK_CONFIG_FORCE_LOAD=1</code> imports files on every startup. Invalid imports
+retain the prior database revision; force-load failure stops startup.</p>
+<p>Activation can update targets, operations, views, pages, checks and configured
+forms using adapters already loaded at startup. Connection tests remain separate
+from structural validation. Authentication/legacy workspace changes and adapter
+code, mounts, ports or process environment changes require restart/deployment.
+There is no automatic watcher or reconciliation loop.</p>
 <h2 id="single-file-and-storage-compatibility">Single-file and storage compatibility<a class="headerlink" href="#single-file-and-storage-compatibility" title="Permanent link">&para;</a></h2>
-<p>Existing single-file configurations keep working. Their file-store Settings editor
-retains its current save behavior and protected-definition policy. External edits
-to a local single file can also be applied with <strong>Reload configuration</strong>; unsaved
-browser drafts must first be saved or discarded.</p>
-<p>Folder-backed Settings includes source browsing, merged preview, validation,
-connection testing, reload, and optional <strong>New file</strong> creation. <strong>Test all connections</strong>
-checks every target in the displayed configuration and reports each target’s pass
-or failure independently; testing does not save or apply the configuration. It never saves the
-merged document back over the source tree. Select an individual file in
-<strong>Configuration source</strong> to edit it when <code>DECLARACK_CONFIG_EDIT=1</code> and the folder
-mount is writable. The merged view stays read-only.</p>
-<p>For an existing source, use <strong>Validate file</strong>, then <strong>Save file</strong>, then
-<strong>Reload configuration</strong>. Saving validates the complete resulting merge, checks
-that the source revision has not changed, atomically replaces only that file,
-and retains its prior contents as <code>&lt;filename&gt;.previous</code>. It preserves file
-permissions and does not apply runtime changes until reload. Unsaved drafts must
-be saved or discarded before selecting another file or reloading. Symlink files
-and paths through symlink directories cannot be edited. File deletion is done
-on disk.</p>
-<p>To enable creation, set <code>DECLARACK_CONFIG_EDIT=1</code> and mount the configuration
-folder writable. In Settings, select <strong>New file</strong>, enter a relative <code>.yaml</code> or
-<code>.yml</code> path (nested folders are supported), and enter a root configuration fragment.
-<strong>Validate new file</strong> checks the entire resulting merge without writing anything.
-<strong>Create file</strong> validates again and atomically creates the file without overwriting
-an existing path. Then select <strong>Reload configuration</strong> to apply it.</p>
-<p>Hidden paths, parent references, absolute paths, and symlink directories are
-rejected. The normal file-count and combined-size limits still apply. If the source
-revision changed, <strong>Read source files</strong> refreshes it while preserving the new-file
-draft. Creation requires the same authenticated action protection as other writes.</p>
-<p>The API equivalents are <code>POST /api/v1/settings/files/validate</code> and
-<code>POST /api/v1/settings/files</code>, both with <code>{path, yaml, revision}</code>. Creation returns
-updated source metadata and <code>created_path</code>; it does not change the running model.
-Use <code>PUT /api/v1/settings/files</code> with <code>{path, yaml, revision}</code> to save an existing
-source. For a validation preview of an existing source, include <code>existing: true</code>
-when posting to <code>/api/v1/settings/files/validate</code>.
-Use <code>POST /api/v1/settings/reload</code> with the new revision to apply the merge.</p>
-<p>Folders currently use local <code>file</code> storage. The GitHub and Swarm Settings stores
-continue to require a single file and retain their PR/redeployment behavior.
-A folder can still be delivered by your deployment pipeline from Git; that does
-not make it a GitHub Settings store. Packaging a folder into Swarm configs is a
-future capability, not an implicit behavior of this loader.</p>
+<p>Folder imports retain ordered logical document paths. Select an existing document
+or <strong>New file</strong> to edit it. Relative visible <code>.yaml</code>/<code>.yml</code> paths, including nested
+folders, are supported; traversal and hidden paths are rejected. Combined source
+limits remain 256 documents and 1 MiB. The merged preview is read-only.</p>
+<p>GUI edits default to enabled. Set <code>DECLARACK_CONFIG_EDIT=0</code> to disable them. A
+writable filesystem mount is required only for optional source write-back, not
+for database-only document editing. Write-back uses conflict detection and a
+recovery journal; see <a href="../STORAGE/#active-system-configuration">the storage contract</a>.</p>
+<p>Single-file imports retain one logical document and the protected-definition
+policy for <code>operations</code>, <code>views</code>, <code>integration_templates</code> and <code>auth</code>. Those
+single-document definitions change through source import, while folder documents
+support reviewed definition editing and new fragments. Add integration requires
+folder-style documents. Check/destination forms can edit either layout.</p>
+<p>GitHub and Swarm config providers remain single-file import/publication sources.
+GUI saves use the database; publishing to those providers is a separate explicit
+action and does not activate a database revision.</p>
 <h2 id="try-a-new-grafana-view-in-the-real-lab">Try a new Grafana view in the real lab<a class="headerlink" href="#try-a-new-grafana-view-in-the-real-lab" title="Permanent link">&para;</a></h2>
 <p>The <a href="../../examples/multi-environment/">multi-environment lab</a> now generates
 its five-target configuration under <code>runtime/config/</code> and loads that directory.
@@ -2217,11 +2233,11 @@ After building/updating its Declarack container, copy the supplied optional frag
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cp<span class="w"> </span>examples/multi-environment/optional/grafana-health.yaml<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">   </span>examples/multi-environment/runtime/config/50-grafana-health.yaml
 </code></pre></div>
-<p>Open Settings and select <strong>Reload configuration</strong>. You get a new <strong>Grafana health</strong>
+<p>Open Settings and use <strong>Review import from files → Import &amp; activate</strong>. You get a new <strong>Grafana health</strong>
 view and a <strong>Grafana status</strong> custom page, backed by the real Grafana <code>/api/health</code>
 response. No frontend rebuild is needed to load that definition. This is a complete
 example of one fragment adding an operation, view, target capability, and page.</p>
-<p>Delete that extra file and reload to remove the additions. The example's overridden
+<p>Delete that extra import file and review/import again to remove the additions. The example's overridden
 Grafana view list explicitly retains its existing dashboard inventory view.
 <code>lab.py configure</code> regenerates the five base fragments but preserves extra files
 such as this one; later overrides continue to take precedence.</p>
@@ -2233,27 +2249,29 @@ such as this one; later overrides continue to take precedence.</p>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>     X-Declarack-Action: 1
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>     {"revision": "revision-returned-by-the-read"}
 </code></pre></div>
-<p>Folder reads include ordered <code>files</code> (<code>path</code>, original <code>yaml</code>), merged <code>yaml</code>,
-<code>revision</code>, <code>directory: true</code>, <code>writable: false</code>, and <code>reloadable: true</code>. Reads expose
-administrative configuration and use the same authentication as Settings. Reload
-returns its accepted revision and message; errors leave the current model active.</p>
+<p>Folder reads include ordered logical <code>files</code> (<code>path</code>, original <code>yaml</code>), merged
+<code>yaml</code>, saved <code>revision</code>, <code>active_revision</code>, <code>pending_activation</code>, <code>directory: true</code>,
+<code>editable</code> and <code>reloadable</code>. Reads expose
+administrative configuration and use the same authentication as Settings. The reload endpoint activates the saved revision; it does not read new disk
+contents. Source import uses <code>POST /api/v1/settings/import/review</code> and
+<code>POST /api/v1/settings/import/activate</code> with the reviewed digest. Errors retain the
+current model. See <a href="../../api/endpoints/">the endpoint catalog</a>.</p>
 <h2 id="reviewed-edits-and-recovery">Reviewed edits and recovery<a class="headerlink" href="#reviewed-edits-and-recovery" title="Permanent link">&para;</a></h2>
 <p>Settings now offers <strong>Review &amp; save file</strong> and <strong>Review new file</strong>. Review
 validates the proposed full merge, shows the source-file diff and effective
 merged-config diff, and allows inspecting the proposed merged YAML. Saving
 checks the revision again; concurrent source changes require a fresh review.
-Saving writes the file; <strong>Reload configuration</strong> applies it separately.
+Saving writes a database revision; <strong>Activate configuration</strong> applies it separately.
 Authentication and legacy-workspace changes can require a restart.</p>
 <p><strong>Revision history</strong> keeps up to 20 source snapshots per local configuration
 source in the shared database (<code>/data/state.sqlite</code> by default, or PostgreSQL). Persist
 that database to retain history across container replacement; see <a href="../STORAGE/">storage</a>.
 History begins with the first save through the reviewed editor, including the
-pre-edit content. External edits and integration-wizard writes are not independently
-recorded. Source snapshots include all current YAML files, but restore operates
-on one selected file: <strong>Restore to draft</strong>, review, save, then reload. Restored
+pre-edit content. Imports and managed integration saves use configuration history too. Source snapshots include all current YAML files, but restore operates
+on one selected file: <strong>Restore to draft</strong>, review, save, then activate. Restored
 content is validated against the other files as they exist now. This is not an
 atomic rollback of an entire folder, and it does not remove newly added files.
-Git and Swarm-config providers retain their own publication/history workflows.
+Git and Swarm-config publication remains separate from database revision history.
 Drafts remain in the open page; they are not persisted automatically.</p>
 <h3 id="comparing-historical-revisions">Comparing historical revisions<a class="headerlink" href="#comparing-historical-revisions" title="Permanent link">&para;</a></h3>
 <p>In Settings → History, choose a source file and saved revision to see its changes

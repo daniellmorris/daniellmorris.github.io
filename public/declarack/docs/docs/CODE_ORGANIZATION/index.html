@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1693,6 +1720,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#configuration-defined-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration-defined setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1790,6 +1828,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1797,7 +1862,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1967,6 +2032,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#configuration-defined-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration-defined setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2100,7 +2176,7 @@ adapters still use the same manifest and registration interface.</p>
 <h2 id="frontend">Frontend<a class="headerlink" href="#frontend" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>frontend/src/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  app/                    # Shell, navigation, header and workspace view selection
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  views/
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  features/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    resources/            # Generic inventory, details, actions, related rows,
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                          # terminal/file views and action state
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    dashboards/           # Configured multi-target pages and charts
@@ -2178,14 +2254,14 @@ Apprise execution. <code>configuration/notifications.py</code> projects destinat
 routing forms into ordinary reviewed drafts.</p>
 <p><code>backend/configuration/environments.py</code> projects structured environment forms into
 source-file drafts for the shared configuration editor. The dedicated frontend
-settings page is <code>views/settings/environment-editor.jsx</code>.</p>
+settings page is <code>features/settings/environment-editor.jsx</code>.</p>
 <p><code>configuration/managed.py</code> owns immutable YAML document revisions and saved/active
 database pointers. <code>configuration/writeback.py</code> handles journal recovery and local
 file publication. Storage write transactions reserve the SQLite writer before
 reading state; PostgreSQL uses normal transactional locking.</p>
 <h2 id="account-and-transport-boundaries">Account and transport boundaries<a class="headerlink" href="#account-and-transport-boundaries" title="Permanent link">&para;</a></h2>
 <p><code>configuration/role_templates.py</code> converts adapter role templates into ordinary
-reviewed configuration drafts; <code>views/settings/roles-page.jsx</code> owns its picker.
+reviewed configuration drafts; <code>features/settings/roles-page.jsx</code> owns its picker.
 <code>auth/policy.py</code> validates configured roles and filters presentation metadata.
 <code>auth/authorization.py</code> enforces operation grants and terminal ownership;
 <code>storage/locks.py</code> coordinates policy activation and account writes across processes.
@@ -2203,7 +2279,7 @@ Bounded account activity plus plan metadata is not a complete generic resource
 audit log; direct calls do not all produce recorded plans.</p>
 <p><code>serving.py</code> loads TLS certificates at startup, persists self-signed files under
 <code>&lt;DECLARACK_DATA&gt;/tls</code>, and accepts forwarded proto/client information only from
-explicit immediate-proxy IPs/CIDRs. The frontend <code>views/auth/session-gate.jsx</code>
+explicit immediate-proxy IPs/CIDRs. The frontend <code>features/auth/session-gate.jsx</code>
 unmounts protected children after logout, the session expiry timer or an API 401;
 the header owns the signed-in username and sign-out control. <code>users-page.jsx</code> owns the dedicated
 <code>#/settings/~users</code> list, <code>~new</code> creation and user-ID detail routes,
@@ -2212,12 +2288,12 @@ the shared refresh button; users/activity data subscribe to its revision. See
 <a href="../USERS_AND_TLS/">users and TLS</a> for maintained operator behavior.</p>
 <p>Action output presentation uses <code>backend/view_schema.py</code> for configuration
 validation, <code>frontend/src/lib/action-output.mjs</code> for identity/extraction and result
-state transitions, <code>views/resources/use-resource-actions.js</code> for execution, and
+state transitions, <code>features/resources/use-resource-actions.js</code> for execution, and
 <code>components/ui/action-output.jsx</code> for shared viewers. <code>ResourceTable</code> anchors each
 result beneath its stable row; adapters do not own output JSX.</p>
 <p>Custom dashboard charts separate mapping and scale calculations in
 <code>frontend/src/lib/chart-data.mjs</code> from SVG geometry in
-<code>views/dashboards/chart-plot.jsx</code>. <code>dashboard-chart.jsx</code> owns source/mapping
+<code>features/dashboards/chart-plot.jsx</code>. <code>dashboard-chart.jsx</code> owns source/mapping
 status, legends and the accessible data table. Chart schema belongs to
 <code>backend/custom_pages.py</code> and typed layout/block validation in
 <code>backend/dashboard_blocks.py</code>; no adapter-specific behavior belongs in the renderer.</p>
@@ -2227,7 +2303,7 @@ status, legends and the accessible data table. Chart schema belongs to
 unchanged for sorting, search and exports. Metric/row/badge styling shares the
 semantic palette in <code>style.css</code>.</p>
 <p>Dashboard cached child tables reuse <code>ExpandableResourceRow</code> and <code>RelatedTable</code>
-from <code>views/resources/related-resources.jsx</code>. The page renderer supplies the
+from <code>features/resources/related-resources.jsx</code>. The page renderer supplies the
 existing page context plus <code>parent</code>; it does not invoke an adapter on expansion.
 <code>dashboard_blocks.py</code> validates this presentation-only child-table contract.</p>
 <p><code>notification_templates.py</code> owns the validated flat-placeholder contract, bounded
@@ -2244,6 +2320,18 @@ make the same package installable by each client. See <a href="../AI_PLUGINS/">p
 Run <code>.venv/bin/ruff check plugins/declarack/scripts</code> and
 <code>.venv/bin/python -m unittest backend.tests.test_ai_plugin</code> when changing the
 connector. Client secrets live outside the package.</p>
+<h2 id="configuration-defined-setup">Configuration-defined setup<a class="headerlink" href="#configuration-defined-setup" title="Permanent link">&para;</a></h2>
+<p><code>configuration/forms.py</code> validates core, adapter and installation workflow
+definitions. <code>configuration/forms.yaml</code> owns shared setup fields and action
+bindings. <code>configuration/checks.py</code> projects guided check changes into ordinary
+reviewed drafts; scheduler eligibility and draft testing share <code>checks.py</code> rules.
+<code>input_schema.form_fields</code> converts operation input schemas into reusable controls.
+<code>configuration/notification_setup.py</code> combines service definitions with the shared
+notification editor. Apprise's service fields and URL mappings live in
+<code>adapters/apprise/forms.yaml</code>; delivery remains inside that adapter.
+<code>features/settings/configured-setup.jsx</code> hosts the shared workflow renderer and
+configuration API dispatch; it contains no service-specific inputs or URL builders.
+Demo seed generation exports the same workflows and built-in input controls.</p>
 
 
 

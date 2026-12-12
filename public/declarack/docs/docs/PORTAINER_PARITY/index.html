@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../../project/documentation/">
+        <link rel="prev" href="../COMPARISON/">
       
       
         <link rel="next" href="../RENAMING/">
@@ -31,7 +31,7 @@
     
     
       
-        <title>Current coverage and limitations - Declarack Docs</title>
+        <title>Docker and Swarm coverage - Declarack Docs</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Current coverage and limitations
+              Docker and Swarm coverage
             
           </span>
         </div>
@@ -830,6 +830,33 @@
     
   
   Integration setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
 
     
   </span>
@@ -1685,6 +1712,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1704,7 +1758,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1721,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2077,13 +2131,14 @@
 <h1 id="portainer-parity-review-docker-standalone-and-swarm">Portainer parity review: Docker Standalone and Swarm<a class="headerlink" href="#portainer-parity-review-docker-standalone-and-swarm" title="Permanent link">&para;</a></h1>
 <p>Docker workflow comparison originally reviewed 2026-11-20 against Portainer's
 online Docker documentation and Declarack's adapter definitions, execution code
-and UI. Refreshed 2026-12-06 for current authorization, registry/Git sources,
+and UI. Refreshed 2026-12-10 for current authorization, registry/Git sources,
 notifications and node-inventory scope alongside the homepage comparison. This is a capability
 review, not a claim that every supported operation has a dedicated end-to-end
 integration test. Portainer documentation spans Community and Business views;
 items explicitly documented as Business-only are noted. Kubernetes, Podman, and
 Edge fleet management are outside this Docker/Swarm comparison.</p>
-<p><strong>Conclusion: Declarack does not have full Portainer parity.</strong> It covers common
+<p><strong>Declarack covers the core Docker/Swarm operating loop and extends it with
+configurable API interfaces, checks and alerts.</strong> It covers common
 inventory, inspection, lifecycle operations, Compose/stack management, and remote
 Swarm terminals. Advanced deployment editors, cluster-wide engine-resource
 mutation, registry browsing/push, GitOps automation, and team/resource-level governance
@@ -2475,12 +2530,12 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 <tr>
 <td>Inline YAML, mounted folder, HTTPS/SSH Git source</td>
 <td>Covered</td>
-<td>Stack workflow separates source settings from reviewed deployment; the legacy GitHub tag source remains available.</td>
+<td>Stack workflow separates source settings from reviewed deployment; new Git sources use named credential profiles; GitHub-tag creation is removed.</td>
 </tr>
 <tr>
-<td>Private GitHub username/PAT</td>
+<td>Private Git repository access</td>
 <td>Covered</td>
-<td>Source metadata and encrypted token/key are target-scoped records in the shared SQLite/PostgreSQL database; redeploy retrieves the saved source and credential. See storage migration guidance.</td>
+<td>Named target-allowed credential profiles authenticate HTTPS/SSH retrieval. Profiles may be inline or file-backed; legacy encrypted PAT records are retained historically.</td>
 </tr>
 <tr>
 <td>General Git ref/branch/provider support</td>
@@ -2546,6 +2601,8 @@ implemented. See <a href="../USERS_AND_TLS/">accounts and TLS</a>,
 offline infrastructure snapshots or persistent worker-agent lifecycle management
 is claimed. The browser playground's offline support concerns simulated data;
 it is not an offline snapshot of production infrastructure.</p>
+<p>See <a href="../COMPARISON/">the product comparison</a> for where Declarack, Uptime Kuma and
+Portainer fit together. This page intentionally does not claim complete parity.</p>
 <h2 id="recommended-next-work">Recommended next work<a class="headerlink" href="#recommended-next-work" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Extend the new reviewed service editor with more guided field types and remaining
@@ -2578,7 +2635,7 @@ node scope, source modes, and governance separately.</p>
 <li><code>backend/adapters/swarm/stacks.py</code>, <code>backend/sources/git.py</code>, and
   <code>backend/adapters/docker/credentials.py</code> (source/deploy and credential execution)</li>
 <li><code>backend/{terminal_sessions,file_tree,batches,checks}.py and backend/adapters/docker/node_agent.py</code></li>
-<li><code>frontend/src/views/{resources,workflows,operations,auth,settings}/</code> and
+<li><code>frontend/src/features/{resources,workflows,operations,auth,settings}/</code> and
   <code>backend/auth/{policy,authorization}.py</code></li>
 </ul>
 <p>See <a href="../FRAMEWORK_WORKFLOWS/">framework workflow extensions</a> for the reusable capabilities behind these additions.</p>

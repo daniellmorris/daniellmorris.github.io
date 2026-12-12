@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1418,6 +1445,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingschecks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/checks</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingschecksaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/checks/{action}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apiv1settingscredentials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1598,6 +1647,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         DELETE <code>/api/v1/settings/mcp/tokens/{identifier}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1settingsnotification-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/notification-setup</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotification-setupaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notification-setup/{action}</code>
       </span>
     </span>
   </a>
@@ -2409,6 +2480,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -2416,7 +2514,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2743,6 +2841,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingschecks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/checks</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingschecksaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/checks/{action}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apiv1settingscredentials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2923,6 +3043,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         DELETE <code>/api/v1/settings/mcp/tokens/{identifier}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-apiv1settingsnotification-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/notification-setup</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotification-setupaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notification-setup/{action}</code>
       </span>
     </span>
   </a>
@@ -3271,11 +3413,11 @@
 <h2 id="checks">Checks<a class="headerlink" href="#checks" title="Permanent link">&para;</a></h2>
 <h3 id="get-apiv1checks">GET <code>/api/v1/checks</code><a class="headerlink" href="#get-apiv1checks" title="Permanent link">&para;</a></h3>
 <p>Read scheduled check status.</p>
-<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Access:</strong> Administrator, or explicit anonymous check publication (filtered/redacted status and history only).</p>
 <p><strong>Response:</strong> checks status collection, including persisted observations.</p>
 <h3 id="get-apiv1checkscheck_id">GET <code>/api/v1/checks/{check_id}</code><a class="headerlink" href="#get-apiv1checkscheck_id" title="Permanent link">&para;</a></h3>
 <p>Read a check and its history.</p>
-<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Access:</strong> Administrator, or explicit anonymous check publication (filtered/redacted status and history only).</p>
 <p><strong>Response:</strong> Check status with history; see the checks guide for scheduling and retention.</p>
 <h3 id="post-apiv1checkscheck_idaction">POST <code>/api/v1/checks/{check_id}/{action}</code><a class="headerlink" href="#post-apiv1checkscheck_idaction" title="Permanent link">&para;</a></h3>
 <p>Run, pause or resume a scheduled check.</p>
@@ -3298,6 +3440,16 @@
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
 <p><strong>JSON body:</strong> <code>revision:string!, yaml:string!, digest:string!, path:string, existing:boolean</code></p>
 <p><strong>Response:</strong> Saved configuration snapshot and message. Recomputes the review and rejects a stale digest; does not activate the revision.</p>
+<h3 id="get-apiv1settingschecks">GET <code>/api/v1/settings/checks</code><a class="headerlink" href="#get-apiv1settingschecks" title="Permanent link">&para;</a></h3>
+<p>Read guided check setup.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> Configured workflow, entry values, revision, pending activation and editability; optional id query opens an existing check.</p>
+<h3 id="post-apiv1settingschecksaction">POST <code>/api/v1/settings/checks/{action}</code><a class="headerlink" href="#post-apiv1settingschecksaction" title="Permanent link">&para;</a></h3>
+<p>Select, review or test a check draft.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>revision:string, kind:string, target:string, operation:string, id:string, create:boolean, path:string, profile:object</code></p>
+<p><strong>Action values:</strong> <code>options</code>, <code>form</code>, <code>review</code>, <code>test</code>.</p>
+<p><strong>Response:</strong> options returns eligible targets/operations; form returns typed workflow controls; review returns draft, review and changes; test executes a validated probe without saving, recording history or sending alerts.</p>
 <h3 id="get-apiv1settingscredentials">GET <code>/api/v1/settings/credentials</code><a class="headerlink" href="#get-apiv1settingscredentials" title="Permanent link">&para;</a></h3>
 <p>List credential profile editing metadata.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
@@ -3378,6 +3530,16 @@
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
 <p><strong>JSON body:</strong> <code>{}</code> (empty object).</p>
 <p><strong>Response:</strong> ok: true. Subsequent MCP calls using that token fail authentication.</p>
+<h3 id="get-apiv1settingsnotification-setup">GET <code>/api/v1/settings/notification-setup</code><a class="headerlink" href="#get-apiv1settingsnotification-setup" title="Permanent link">&para;</a></h3>
+<p>Read notification setup forms.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> Configured service-selection workflow with revision, editability and pending activation.</p>
+<h3 id="post-apiv1settingsnotification-setupaction">POST <code>/api/v1/settings/notification-setup/{action}</code><a class="headerlink" href="#post-apiv1settingsnotification-setupaction" title="Permanent link">&para;</a></h3>
+<p>Configure or review a notification destination.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>revision:string!, template:string, id:string, create:boolean, path:string, profile:object</code></p>
+<p><strong>Action values:</strong> <code>form</code>, <code>review</code>.</p>
+<p><strong>Response:</strong> form returns adapter-defined typed controls and instructions; review returns a validated ordinary configuration draft and a credential-masked summary. No delivery, save or activation.</p>
 <h3 id="get-apiv1settingsnotifications">GET <code>/api/v1/settings/notifications</code><a class="headerlink" href="#get-apiv1settingsnotifications" title="Permanent link">&para;</a></h3>
 <p>Read notification destination configuration.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
@@ -3434,11 +3596,11 @@
 <h2 id="discovery-and-operations">Discovery and operations<a class="headerlink" href="#discovery-and-operations" title="Permanent link">&para;</a></h2>
 <h3 id="get-apiv1targets">GET <code>/api/v1/targets</code><a class="headerlink" href="#get-apiv1targets" title="Permanent link">&para;</a></h3>
 <p>Discover permitted targets and UI definitions.</p>
-<p><strong>Access:</strong> Authenticated; discovery is filtered by grants.</p>
+<p><strong>Access:</strong> Authenticated discovery filtered by grants, or explicitly enabled anonymous page/check metadata.</p>
 <p><strong>Response:</strong> Targets, their enabled views/pages and operation input schemas; environments, global pages, batches and installation capabilities. Filtered to the caller.</p>
 <h3 id="post-apiv1targetstarget_idoperationsoperationrun">POST <code>/api/v1/targets/{target_id}/operations/{operation}/run</code><a class="headerlink" href="#post-apiv1targetstarget_idoperationsoperationrun" title="Permanent link">&para;</a></h3>
 <p>Execute a named operation on a target.</p>
-<p><strong>Access:</strong> Configured target capability and caller’s operation grant; some executors require Administrator.</p>
+<p><strong>Access:</strong> Configured target capability and operation grant; explicitly configured anonymous dashboard reads also allowed; some executors require Administrator.</p>
 <p><strong>JSON body:</strong> Operation inputs directly at the JSON root; use configured binding inputs and exposed view/form metadata from <code>/api/v1/targets</code>.</p>
 <p><strong>Response:</strong> result envelope containing the operation-defined JSON value. Long-running plans may return result.run_id and result.status.</p>
 <h2 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h2>

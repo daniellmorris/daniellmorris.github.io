@@ -370,10 +370,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#install-the-released-container" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Prerequisites
+        Install the released container
       </span>
     </span>
   </a>
@@ -381,10 +381,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-against-your-docker-engine" class="md-nav__link">
+  <a href="#connect-your-first-target" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run against your Docker engine
+        Connect your first target
       </span>
     </span>
   </a>
@@ -392,21 +392,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#enable-guided-integration-setup" class="md-nav__link">
+  <a href="#build-from-source" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Enable guided integration setup
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#explore-sample-data-instead" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Explore sample data instead
+        Build from source
       </span>
     </span>
   </a>
@@ -945,6 +934,33 @@
     
   
   Integration setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
 
     
   </span>
@@ -1801,6 +1817,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1808,7 +1851,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1924,10 +1967,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
+  <a href="#install-the-released-container" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Prerequisites
+        Install the released container
       </span>
     </span>
   </a>
@@ -1935,10 +1978,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-against-your-docker-engine" class="md-nav__link">
+  <a href="#connect-your-first-target" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run against your Docker engine
+        Connect your first target
       </span>
     </span>
   </a>
@@ -1946,21 +1989,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#enable-guided-integration-setup" class="md-nav__link">
+  <a href="#build-from-source" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Enable guided integration setup
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#explore-sample-data-instead" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Explore sample data instead
+        Build from source
       </span>
     </span>
   </a>
@@ -2007,42 +2039,72 @@
 
 
 <h1 id="get-started-with-declarack">Get started with Declarack<a class="headerlink" href="#get-started-with-declarack" title="Permanent link">&para;</a></h1>
-<p>Choose a real Docker installation, a sample-data preview, or the API tutorial.
-All commands below run from the repository root.</p>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<p>For Docker management, install Docker with Compose and ensure the engine is running.
-For the source-based API tutorial, use Python 3.12+ and Node 22.12+ instead.
-The examples use Linux containers, including on Docker Desktop.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/daniellmorris/declarack.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>declarack
+<h2 id="install-the-released-container">Install the released container<a class="headerlink" href="#install-the-released-container" title="Permanent link">&para;</a></h2>
+<p>Install Docker and Compose, then create a working directory with this
+<code>compose.yaml</code>. Use the version tag for the release you want to run. The example
+uses v0.5.1. Check the <a href="https://github.com/daniellmorris/declarack/releases/latest">release page</a>
+for newer tags.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">declarack</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/daniellmorris/declarack:v0.5.1</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"127.0.0.1:8080:8080"</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="nt">DECLARACK_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"${DECLARACK_PASSWORD:?Set</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">bootstrap</span><span class="nv"> </span><span class="s">password}"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">declarack-data:/data</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock:/var/run/docker.sock</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="nt">declarack-data</span><span class="p">:</span>
 </code></pre></div>
-<p>The repository is public; cloning it does not require GitHub credentials.
-Tagged builds and container archives are available on the
-<a href="https://github.com/daniellmorris/declarack/releases">releases page</a>.</p>
-<h2 id="run-against-your-docker-engine">Run against your Docker engine<a class="headerlink" href="#run-against-your-docker-engine" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DECLARACK_PASSWORD</span><span class="o">=</span><span class="s1">'choose-a-strong-local-password'</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+<p>Set a strong <code>DECLARACK_PASSWORD</code> in your shell, then run these commands beside
+<code>compose.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>pull
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
-<p>Open <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>, sign in as <strong>admin</strong>, and use the
-password you exported. The default bootstrap detects a standalone engine or a local
-Swarm manager. You should see inventory from that engine, not sample data.</p>
-<p>The base Compose file mounts the Docker socket and persists application data in
-<code>declarack-data</code>. Socket access gives administrative control of the engine.
-Keep this installation on loopback or behind your normal authenticated HTTPS access.</p>
-<h2 id="enable-guided-integration-setup">Enable guided integration setup<a class="headerlink" href="#enable-guided-integration-setup" title="Permanent link">&para;</a></h2>
-<p>The <strong>Add integration</strong> wizard saves new files, so it needs folder-backed settings.
-Follow <a href="../../guides/configuration-workflow/">the configuration workflow</a> to mount a
-writable folder. Then open <strong>Targets → Add integration</strong>, choose a template, review
-the generated YAML, test the connection, save, and activate configuration.</p>
-<p>A target is a connection. An environment is an optional group of targets; adding a
-connection does not require a new environment. <a href="../concepts/">Read the terminology</a>.</p>
-<h2 id="explore-sample-data-instead">Explore sample data instead<a class="headerlink" href="#explore-sample-data-instead" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>declarack<span class="w"> </span>.
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-e<span class="w"> </span><span class="nv">DECLARACK_MODE</span><span class="o">=</span>demo<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:8080:8080<span class="w"> </span>declarack
+<p>If GHCR requires authentication, sign in with <code>docker login ghcr.io</code> using an
+account with package read access. If your release provides a container archive,
+verify it against the accompanying <code>SHA256SUMS</code>, load it with
+<code>docker load -i declarack-linux-amd64.tar.gz</code>, and use the loaded image reference
+in Compose. Start it with <code>docker compose up -d --pull never</code>.</p>
+<p>Open <a href="http://127.0.0.1:8080">Declarack on port 8080</a> and sign in as <strong>admin</strong> with
+the bootstrap password. The password seeds the first account. The named volume
+retains accounts, configuration and history. Mounting the Docker socket grants
+administrative access to that engine.</p>
+<h2 id="connect-your-first-target">Connect your first target<a class="headerlink" href="#connect-your-first-target" title="Permanent link">&para;</a></h2>
+<p>With the socket mounted, Declarack detects the local Docker engine on first
+startup and creates a target. Open <strong>Targets</strong>, select the local engine and open
+an inventory page to verify the connection.</p>
+<p>For a fresh installation where you want to choose the first connection yourself,
+seed a configuration folder before starting:</p>
+<ol>
+<li>Create <code>config/00-system.yaml</code> containing <code>targets: {}</code>.</li>
+<li>Add <code>DECLARACK_CONFIG: /etc/declarack/config</code> to the service environment and
+   <code>./config:/etc/declarack/config:ro</code> to its mounts. Omit the Docker socket mount
+   if none of your targets need it.</li>
+<li>Start Declarack with a fresh data volume. Sign in and go to <strong>Targets → Add
+   integration</strong>. Pick a template and fill in the connection details as seen
+   from the container. For an HTTP API, enter a base URL reachable by Declarack.
+   For SSH, mount the required credentials and configure a profile first.</li>
+<li>Review the YAML, test the connection, save and activate configuration. Open
+   the target to confirm it appears. See the <a href="../../guides/configuration-workflow/">configuration workflow</a>.</li>
+</ol>
+<p>You can also use <strong>Set up with AI</strong> on an empty installation. Open <strong>Settings →
+MCP</strong>, create a scoped token and follow the client setup instructions. Have the
+assistant prepare the first target, review the proposed configuration, then
+activate the saved revision. See <a href="../../docs/MCP/">AI setup</a>.</p>
+<p>Proceed to the <a href="../../tutorials/checks/">guided checks and alerts tutorial</a> when
+the target is reachable.</p>
+<h2 id="build-from-source">Build from source<a class="headerlink" href="#build-from-source" title="Permanent link">&para;</a></h2>
+<p>For development, clone the repo and build from its Compose file. Set the
+bootstrap password in your shell before starting.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/daniellmorris/declarack.git
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>declarack
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
 </code></pre></div>
-<p>Stop the other port-8080 installation first, or publish this preview on a different
-host port. Demo mode uses sample inventory and temporary data; it does not prove
-that real Docker mutations, SSH connections or container cloning work.</p>
+<p>To explore sample data without connecting an engine, open the
+<a href="https://daniellmorris.com/declarack/demo/">browser playground</a>.</p>
 <h2 id="learn-the-framework-without-docker">Learn the framework without Docker<a class="headerlink" href="#learn-the-framework-without-docker" title="Permanent link">&para;</a></h2>
 <p>The <a href="../../tutorials/api-interface/">first API interface tutorial</a> starts a real local
 HTTP server and connects Declarack to it. You will inspect data, perform a harmless

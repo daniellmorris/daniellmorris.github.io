@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1072,13 +1099,30 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-add-the-check-fragment" class="md-nav__link">
+  <a href="#1-create-a-check-and-route-alerts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Add the check fragment
+        1. Create a check and route alerts
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. Create a check and route alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        YAML alternative
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1779,6 +1823,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1786,7 +1857,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1902,13 +1973,30 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-add-the-check-fragment" class="md-nav__link">
+  <a href="#1-create-a-check-and-route-alerts" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Add the check fragment
+        1. Create a check and route alerts
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. Create a check and route alerts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yaml-alternative" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        YAML alternative
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1966,7 +2054,33 @@
 <p><strong>Outcome:</strong> a scheduled read with consecutive failure/recovery thresholds and
 persisted result history. Start with the folder from the
 <a href="../dashboard/">dashboard tutorial</a>. Only the Training API is required for this check.</p>
-<h2 id="1-add-the-check-fragment">1. Add the check fragment<a class="headerlink" href="#1-add-the-check-fragment" title="Permanent link">&para;</a></h2>
+<h2 id="1-create-a-check-and-route-alerts">1. Create a check and route alerts<a class="headerlink" href="#1-create-a-check-and-route-alerts" title="Permanent link">&para;</a></h2>
+<p>This walkthrough uses the guided forms in the current Declarack build. If your
+installed release does not have <strong>Create check</strong>, use the YAML example below.</p>
+<ol>
+<li>In <strong>Checks → Create check</strong>, select the Training API target and the
+   <code>tutorial.health</code> probe. Choose <strong>Configure check</strong>.</li>
+<li>Enter <code>tutorial-readiness</code> as the ID and <strong>Training API readiness</strong> as its
+   display name. Set the interval to 10 seconds, the failure threshold to two
+   and the recovery threshold to one. In <strong>Health condition</strong>, enter
+   <code>status = "ok"</code>.</li>
+<li>Choose <strong>Test probe now</strong> and confirm it passes. This draft test runs once
+   without recording history or sending alerts. Choose <strong>Review check</strong>, <strong>Save
+   configuration</strong>, and <strong>Activate configuration</strong>.</li>
+<li>Open <strong>Settings → Notifications → Set up destination</strong>. Choose your service,
+   enter its details, review, save and activate. Back on <strong>Notifications</strong>,
+   select the destination and choose <strong>Send test to active destination</strong>. This
+   sends a real message. Confirm delivery in the history.</li>
+<li>Back in <strong>Checks</strong>, open the readiness check and choose <strong>Edit check</strong>.
+   Under <strong>Notification destinations</strong>, select the destination you tested.
+   Review, save and activate again. Future failure and recovery transitions
+   will notify that destination.</li>
+</ol>
+<p>To practice the failure and recovery steps below without sending alerts, leave
+the destination unselected. See <a href="../../docs/NOTIFICATIONS/">notification setup</a>
+for provider credentials and delivery troubleshooting.</p>
+<h3 id="yaml-alternative">YAML alternative<a class="headerlink" href="#yaml-alternative" title="Permanent link">&para;</a></h3>
+<p>Use this fragment instead of creating the same check through the form.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>examples/tutorial-api/checks.yaml<span class="w"> </span>/tmp/declarack-tutorial-config/20-checks.yaml
 </code></pre></div>
 <p>In Declarack Settings, choose <strong>Review import from files</strong>, inspect the diff, and

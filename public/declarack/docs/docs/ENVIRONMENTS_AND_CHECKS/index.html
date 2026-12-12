@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1374,6 +1401,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#guided-check-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided check setup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guided check setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-setup-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuring the setup forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1768,6 +1823,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1775,7 +1857,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1923,6 +2005,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#guided-check-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided check setup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guided check setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-setup-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuring the setup forms
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1996,14 +2106,15 @@ environment directory. Other environments place their own pages and fleet tools.
 still use it. Environment groups keep their targets' views; they cannot define
 or override views themselves. Grouped pages reference existing custom pages.</p>
 <h2 id="where-checks-are-stored">Where checks are stored<a class="headerlink" href="#where-checks-are-stored" title="Permanent link">&para;</a></h2>
-<p><strong>Definitions live in system YAML</strong>, including configuration folders. You can
-create/edit check fragments in Settings, save them, then reload configuration.
-They are backed up and deployed using the same workflow as the rest of the config.
-There is no separate database copy of check definitions or check builder UI.</p>
+<p><strong>Definitions use the system YAML schema</strong>, retained as logical documents in saved
+and active database configuration revisions. Create/edit checks through the guided
+Checks forms or Settings YAML editor, review and save, then activate. Export the
+documents or back up the database using the normal configuration workflow.</p>
 <p><strong>Runtime monitoring state lives in the shared database</strong>: <code>/data/state.sqlite</code>
 by default, or configured PostgreSQL. It stores current state, consecutive result
 counters, last collection/success, next due time, operator pauses and recent results.
-Persist the database to retain this information; YAML definitions remain separate.
+Persist the database to retain both configuration revisions and monitoring state;
+they use separate stores with different purposes.
 See <a href="../STORAGE/">storage setup and legacy import</a>.</p>
 <p>The scheduler runs in the backend, even when no browser is open. Each check is
 scheduled again from completion time. A missed interval during downtime is not
@@ -2066,8 +2177,9 @@ recovery. Add a check's <code>notify</code> list and configure named destination
 <strong>Settings → Notifications</strong> to send threshold alerts and recovery messages through
 Apprise. Delivery runs independently with persistent retries and bounded history.
 See <a href="../NOTIFICATIONS/">notifications</a> for setup, credentials and delivery guarantees.
-Maintenance windows, acknowledgments, uptime percentages and a public status page
-remain future extensions.</p>
+Maintenance windows, acknowledgments and uptime percentages remain future
+extensions. Explicit anonymous configuration can publish selected check status and
+history; it is not a dedicated incident/status-page product.</p>
 <p>API endpoints:</p>
 <ul>
 <li><code>GET /api/v1/checks</code>: configured checks and persisted status.</li>
@@ -2080,6 +2192,58 @@ The real lab includes grouped environments and manager/Grafana connection checks
 Copy <code>examples/multi-environment/optional/checks.yaml</code> into its runtime config folder
 for a JSONata Grafana database check using an additional ungrouped target.</p>
 <p>Custom pages can be global, environment-only, or both: see <a href="../CUSTOM_PAGES/#global-and-environment-placement">page placement</a>. Environment <code>pages</code> and <code>batches</code> lists place tools in selected groups; <code>root</code> controls Home and installation-wide navigation.</p>
+<h2 id="guided-check-setup">Guided check setup<a class="headerlink" href="#guided-check-setup" title="Permanent link">&para;</a></h2>
+<p><img alt="Check configuration form with schedule, thresholds, notification routing and review/test actions." src="../../assets/screenshots/check-setup.jpg" /></p>
+<p>The synthetic capture illustrates the shared form renderer. Changing fields creates
+only a draft; the active scheduler changes after review, save and activation.</p>
+<p>Administrators can use <strong>Checks → Create check</strong>, or <strong>Edit check</strong> on an existing
+check. Choose an existing target and either a connection test or an eligible read
+operation. Operation inputs become typed controls using that binding's input
+schema: choices, booleans, integers, text, and JSON objects/lists. The interval,
+failure/recovery thresholds, enable switch and notification destinations share
+the same configurable workflow renderer used for resource forms.</p>
+<p><strong>Test probe now</strong> validates and executes the draft once. It does not save, record
+history, change alarm state or send notifications. <strong>Review check</strong> validates the
+whole merged configuration and shows the check changes. <strong>Save configuration</strong>
+requires that exact reviewed draft. <strong>Activate configuration</strong> separately applies
+all saved configuration changes, including any unrelated pending changes.</p>
+<p>Existing checks are edited in their owning document; custom notification templates
+are retained. Definitions split across multiple documents must first be
+consolidated in the YAML editor. Change a check's target or operation through the
+YAML editor; the guided editor keeps those choices fixed for an existing check.
+Read-only/anonymous status access does not grant configuration access.</p>
+<p>HTTP targets offer <code>checks.http-response</code> (GET with text response) and
+<code>checks.http-json</code> (GET with JSON response). Both request <code>/</code> relative to the
+configured base URL; define a custom <code>check_safe: true</code> operation for other paths
+or queries. HTTP errors fail the probe. The default <code>healthy: 'true'</code> accepts any
+successful operation; use a JSONata condition to evaluate application health.
+Connection reachability alone does not prove application readiness.</p>
+<h3 id="configuring-the-setup-forms">Configuring the setup forms<a class="headerlink" href="#configuring-the-setup-forms" title="Permanent link">&para;</a></h3>
+<p>The built-in workflows live in
+<code>backend/configuration/forms.yaml</code>.
+Installation YAML can replace either workflow under <code>configuration_forms</code>:
+<code>checks-select</code> or <code>checks-edit</code>. Each replacement is a complete workflow definition
+using the shared <code>fields</code>, <code>sections</code>, <code>defaults</code>, <code>actions</code>, conditional controls
+and JSONata <code>map</code> contract. Copy the built-in definition as a starting point, then
+change labels, descriptions, sections, defaults or mappings. Notification setup
+also uses configurable forms; see <a href="../NOTIFICATIONS/#configurable-service-forms">notification forms</a>.
+Defining a form does not itself create an arbitrary settings page.</p>
+<p>The editor appends operation input controls in the <code>probe</code> section, prefixed
+<code>input_</code>. The entry context supplies <code>revision</code>, <code>profile</code> (original definition),
+<code>target</code>, <code>operation</code>, <code>has_operation</code>, <code>input_keys</code>, <code>destinations</code>, <code>id</code> and <code>path</code>.
+Notification selection uses <code>value_key: id</code> so values are stable IDs. Retain the
+built-in review/save/activate bindings when customizing forms. Backend schema,
+operation eligibility, full configuration validation and revision/digest checks
+remain authoritative regardless of the form.</p>
+<p>The selection workflow can call <code>options</code> (inputs: <code>kind: targets</code>, or
+<code>kind: operations</code> plus <code>target</code>) and <code>form</code> (<code>target</code>, <code>operation</code>, <code>revision</code>).
+Use <code>~connection</code> for the connection probe. Editor workflows can call <code>review</code> or
+<code>test</code> (<code>id</code>, <code>create</code>, <code>path</code>, <code>revision</code>, <code>profile</code>), <code>save</code> (<code>draft</code>, <code>digest</code> from
+review), and <code>activate</code> (the saved <code>revision</code>). Probe testing never bypasses
+scheduler eligibility checks. These APIs require administrator access.</p>
+<p>The static browser demo uses the same exported workflow definitions and built-in
+input controls. Saves and activation affect browser storage only; scheduled/live
+probes and outbound notifications are disabled and clearly labeled.</p>
 
 
 

@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../docs/VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1710,6 +1737,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#configuration-defined-installation-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration-defined installation workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1834,6 +1872,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1841,7 +1906,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2049,6 +2114,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Installation identity and transport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-defined-installation-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration-defined installation workflows
       </span>
     </span>
   </a>
@@ -2308,6 +2384,16 @@ startup-only certificate loading, and no ACME, automatic renewal or redirect
 listener. Explicit trusted proxy IPs/CIDRs permit one forwarded proto/client hop,
 never forwarded host/prefix. See <a href="../docs/USERS_AND_TLS/">administrators, recovery and TLS</a>.</p>
 <p>See <a href="../docs/PAGES_AND_VIEWS/">pages and reusable views</a> for composition, target-bound templates, standalone forms and refresh behavior.</p>
+<h2 id="configuration-defined-installation-workflows">Configuration-defined installation workflows<a class="headerlink" href="#configuration-defined-installation-workflows" title="Permanent link">&para;</a></h2>
+<p>Check and notification setup reuse the resource workflow renderer. Core workflows
+provide identity, schedule and reviewed save/activation steps; adapters contribute
+service-specific field definitions and mappings through manifest-listed
+<code>configuration_forms</code>. Installation YAML can customize those definitions. Form
+metadata does not override backend validation, operation eligibility, authorization
+or digest/revision checks. Keep provider execution and URL/service details in the
+adapter, while the core projects accepted form results into ordinary configuration
+drafts. See <a href="../docs/ENVIRONMENTS_AND_CHECKS/#guided-check-setup">setup forms</a> and
+<a href="../docs/NOTIFICATIONS/#configurable-service-forms">notification forms</a>.</p>
 
 
 

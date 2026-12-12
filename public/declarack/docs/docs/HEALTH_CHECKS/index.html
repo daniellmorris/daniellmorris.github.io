@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1768,6 +1795,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1775,7 +1829,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1961,7 +2015,9 @@ failure and recovery alerts through named destinations.</p>
 <h2 id="persisted-checks">Persisted checks<a class="headerlink" href="#persisted-checks" title="Permanent link">&para;</a></h2>
 <p>Definitions live in system YAML. The <a href="../STORAGE/">shared database</a> stores current
 state, recent results and operator pauses (SQLite by default, or PostgreSQL). The Checks page provides
-Run now, Pause, Resume and dedicated history pages. A browser does not need to stay
+Create check, Edit check, Run now, Pause, Resume and dedicated history pages.
+Guided setup uses configurable workflow forms with typed probe inputs, draft
+testing, notification routing and separate review/save/activation. A browser does not need to stay
 open for the controller's scheduler to run.</p>
 <p>Read <a href="../ENVIRONMENTS_AND_CHECKS/">targets, environments and checks</a> for the schema,
 interval/retention limits and reset behavior, or follow the
@@ -1971,7 +2027,8 @@ unknown; it is not counted as healthy or as an invented numeric zero.</p>
 <p>The current scheduler is a local single-controller service, not distributed
 coordination across replicas. Configure a check's <code>notify</code> list for outbound alerts;
 checks without routes record local transitions only. Maintenance windows, alert
-acknowledgments, uptime percentages and public status pages remain future work.</p>
+acknowledgments and uptime percentages remain future work. Public checks can be
+exposed through explicit anonymous permissions; configuration stays administrator-only.</p>
 <p>Chart refresh does not store history. Use an upstream time-series query for chart
 samples, or the existing check history for check-specific results. No general log
 ingestion or DuckDB analytics pipeline is implied.</p>

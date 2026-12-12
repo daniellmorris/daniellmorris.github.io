@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1569,6 +1596,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#settings-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1801,6 +1839,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1808,7 +1873,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1989,6 +2054,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#settings-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2032,7 +2108,8 @@ every Docker option. Standalone container <strong>edit/replace/duplicate</strong
 <a href="../RESOURCE_CLONING_AND_PLANS/">tracked server-owned plans</a>, structured row editors,
 and retained backups. Creating a container does not automatically start it or pull
 a missing image. Swarm engine-level container creation still acts on the manager engine.
-Service creation, private registry credential management and GitOps remain gaps.</p>
+Dedicated service creation and automatic GitOps remain gaps. Named target-scoped
+registry credentials are implemented; see <a href="../REGISTRIES_AND_GIT_SOURCES/">registry profiles</a>.</p>
 <h2 id="typed-operation-inputs-and-defaults">Typed operation inputs and defaults<a class="headerlink" href="#typed-operation-inputs-and-defaults" title="Permanent link">&para;</a></h2>
 <p>Operation schemas support <code>type: object</code> alongside existing types. Objects must be
 JSON-serializable, finite JSON under 700 KiB; the HTTP request body limit also
@@ -2175,6 +2252,13 @@ refer to existing IDs; they do not create secrets or reveal secret contents.
 Rollback requires <code>PreviousSpec</code> and uses Docker's <code>rollback=previous</code> behavior,
 including its previous-spec registry-auth reference. This does not add a registry
 credential UI.</p>
+<h2 id="settings-workflows">Settings workflows<a class="headerlink" href="#settings-workflows" title="Permanent link">&para;</a></h2>
+<p>The same renderer powers <a href="../ENVIRONMENTS_AND_CHECKS/#guided-check-setup">guided check setup</a>.
+Its workflow definitions are YAML and may be replaced under installation
+<code>configuration_forms</code>. Typed controls derive from the selected operation schema;
+resource-specific probe execution remains in adapters. A selection field can use
+<code>value_key</code> to store stable scalar IDs from an object source, instead of storing
+whole source objects. This preserves selected values when sources are reloaded.</p>
 
 
 

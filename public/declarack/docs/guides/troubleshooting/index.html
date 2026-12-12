@@ -823,6 +823,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#guided-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -901,6 +912,33 @@
     
   
   Integration setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docs/NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
 
     
   </span>
@@ -1757,6 +1795,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../docs/COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../docs/PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1764,7 +1829,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -1901,6 +1966,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#guided-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guided setup
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1935,11 +2011,11 @@ logs. A configured view is not proof that an upstream engine/API granted every a
 </tr>
 <tr>
 <td>New integration is saved but not visible</td>
-<td>Reload configuration after saving the fragment.</td>
+<td>Activate the saved configuration. External file edits require a reviewed import.</td>
 </tr>
 <tr>
 <td>Add integration cannot save</td>
-<td>Use a writable folder mount plus <code>DECLARACK_CONFIG_EDIT=1</code>.</td>
+<td>Use folder-style logical documents and enabled editing. Writable source mounts are only needed for optional write-back.</td>
 </tr>
 <tr>
 <td>Save/review says the configuration changed</td>
@@ -2006,6 +2082,24 @@ write may have completed. Re-read inventory first.</p>
 The Inspect JSON and export flows are unmasked; choose what to share deliberately.</p>
 <p>For exact constraints, use <a href="../../docs/CONFIGURATION/#troubleshooting-and-current-limits">configuration limits</a>
 and <a href="../../docs/PORTAINER_PARITY/">current coverage</a>.</p>
+<h2 id="guided-setup">Guided setup<a class="headerlink" href="#guided-setup" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No check probes listed:</strong> choose a compatible target. Only inventory/detail or
+  explicitly check-safe operations using GET/HEAD bindings are eligible. Add a
+  trusted operation definition for another endpoint; configuration alone does not
+  install protocol clients on a remote host.</li>
+<li><strong>Destination validates but sends nothing:</strong> save and activate it, then send a
+  test to the active destination and read delivery history. Syntax validation does
+  not verify a token, channel permissions or network reachability. Route checks
+  separately; a new destination does not subscribe to every check.</li>
+<li><strong>Cannot edit a split definition:</strong> consolidate the check/destination in one YAML
+  document, then reopen its form.</li>
+<li><strong>Form is stale:</strong> another save changed the revision. Reopen setup from the saved
+  configuration and review again. Do not reuse an old digest.</li>
+<li><strong>Volume browsing requests an agent image:</strong> set the Docker target's <code>agent_image</code>
+  to the controller's compatible, pullable image reference. A mounted Docker socket
+  alone does not provide the short-lived file-browser helper.</li>
+</ul>
 
 
 

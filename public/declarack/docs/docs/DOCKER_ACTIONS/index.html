@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1884,6 +1911,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1891,7 +1945,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2180,67 +2234,75 @@ The table distinguishes implemented actions from candidates for broader Docker C
 <tr>
 <th>Resource</th>
 <th>Implemented</th>
-<th>Next useful actions</th>
+<th>Remaining dedicated workflows</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Containers (standalone)</td>
-<td>List/inspect, create stopped from a local image, start, stop, restart, pause/resume, rename, one-shot stats, logs, remove stopped container, interactive terminal</td>
-<td>Command/env/ports/mounts/restart-policy editor, CPU/memory limits, health details, process list, filesystem changes, copy files, recreate from saved definition</td>
+<td>Inventory/inspect, typed create options, lifecycle actions, logs/stats snapshots, exec terminal, reviewed edit/replace/duplicate with retained backups</td>
+<td>Fully guided controls for every Docker setting, process list, filesystem diff/copy, attach-to-primary-process</td>
 </tr>
 <tr>
 <td>Images (standalone)</td>
-<td>List/inspect, local MB/GB sizes, pull by reference, add tag, non-force removal</td>
-<td>Registry credential references, push, build from Dockerfile/Git, import/export, history, explicit untag versus removal</td>
+<td>List/inspect, formatted sizes, pull with target-scoped registry credentials, tag, non-force removal</td>
+<td>Push, build, import/export, version detection, reviewed prune</td>
 </tr>
 <tr>
 <td>Networks</td>
-<td>Per-node Swarm inventory/inspection, manager-routed mutations; list/inspect; standalone create local bridge, connect/disconnect by container ID, non-force removal</td>
-<td>IPAM/subnet/gateway configuration, overlay creation, labels, driver options, endpoint aliases</td>
+<td>Selected/all-node Swarm inventory/inspect; standalone bridge and Swarm overlay creation with expert options; manager-routed mutations</td>
+<td>Selected-worker lifecycle mutations, guided IPAM and every driver option</td>
 </tr>
 <tr>
 <td>Volumes</td>
-<td>Inventory/attachments, create named local volume, remove unused volume; Swarm uses node jobs</td>
-<td>Inspect labels/options, driver configuration, backup/restore using short-lived jobs</td>
+<td>Inventory/attachments/inspect, explicit size collection, local create/remove, read-only directory/file browser; Swarm node jobs</td>
+<td>Writable file manager, backup/restore wizard, general driver-options editor</td>
 </tr>
 <tr>
 <td>Services (Swarm)</td>
-<td>List/inspect, scale, rolling restart, logs, remove</td>
-<td>Versioned edits to image/resources/placement/update policy, rollback, create from structured form</td>
+<td>Inventory/inspect, scale/restart/remove, logs, versioned editing and rollback</td>
+<td>Dedicated create-service form, guided controls for every service-spec field</td>
 </tr>
 <tr>
 <td>Nodes (Swarm)</td>
-<td>List/inspect, scheduling availability</td>
-<td>Labels, manager promotion/demotion, removal with quorum checks</td>
+<td>Inventory/inspect, availability, role and label editing; last-manager demotion protection</td>
+<td>Complete Swarm initialize/join/leave, CA/autolock/token management</td>
 </tr>
 <tr>
 <td>Tasks (Swarm)</td>
-<td>List/inspect</td>
-<td>Correlated logs and troubleshooting links; tasks are scheduler-owned, not directly restarted</td>
+<td>Inventory/inspect, service/container relationships, node-local container terminal</td>
+<td>Full placement visualizer; tasks remain scheduler-owned</td>
 </tr>
 <tr>
 <td>Stacks (Swarm)</td>
-<td>Source editor/preview/validation, deploy/update/prune/replace/remove and selected volume cleanup</td>
-<td>Registry credentials, deployment history and comparison</td>
+<td>Inline/folder/general Git sources, preview/validation, deploy/update/prune/replace/remove, selected volume cleanup, private registry authentication</td>
+<td>Automatic GitOps/webhooks, deployment windows and migration wizard</td>
+</tr>
+<tr>
+<td>Compose projects</td>
+<td>Discovery, source adoption, inline/folder sources, reviewed up/start/stop/restart/down and orphan handling</td>
+<td>General Git source mode, overlays/.env editor and cross-host migration</td>
 </tr>
 <tr>
 <td>Configs/secrets (Swarm)</td>
-<td>Create, inspect metadata/usage, remove; config content viewing</td>
-<td>Rotation workflow updating service references; secrets cannot be read back from Docker</td>
+<td>Create, inspect metadata/usage, remove, config-content viewing</td>
+<td>Guided reference rotation; Docker never returns secret contents</td>
 </tr>
 <tr>
 <td>Engine/storage</td>
-<td>On-demand disk usage</td>
-<td>Version/info/events, filtered prune with a preview and explicit resource/data scope</td>
+<td>On-demand usage snapshots</td>
+<td>Reviewed bulk prune and complete event/history interfaces</td>
 </tr>
 <tr>
 <td>Hosts (SSH)</td>
-<td>On-demand metrics</td>
-<td>Explicit allowlisted host actions; Swarm never SSHs to workers</td>
+<td>On-demand metrics, configured commands and terminal</td>
+<td>General host-device/filesystem administration; Swarm never SSHs to workers</td>
 </tr>
 </tbody>
 </table>
+<p>For workflow-by-workflow scope, see <a href="../PORTAINER_PARITY/">the Docker/Swarm comparison</a>.
+Checks, destinations and application runtime state are separate from Docker's own
+health-check definitions; see <a href="../COMPARISON/#monitoring-with-uptime-kuma">monitoring coverage</a>.</p>
 <h2 id="configured-actions">Configured actions<a class="headerlink" href="#configured-actions" title="Permanent link">&para;</a></h2>
 <h3 id="expand-resources-from-inventory">Expand resources from inventory<a class="headerlink" href="#expand-resources-from-inventory" title="Permanent link">&para;</a></h3>
 <p>The <strong>Stacks</strong> inventory expands on demand into its services. Each service can
@@ -2300,8 +2362,8 @@ connected engine. For worker tasks, use Open node terminal from Tasks or the
 service child rows. The Swarm adapter uses the relay described below; it never
 SSHs into workers.</p>
 <h2 id="scope-and-verification">Scope and verification<a class="headerlink" href="#scope-and-verification" title="Permanent link">&para;</a></h2>
-<p>Container creation currently uses the image's default command, creates the
-container stopped, and requires an image already present. Pull the image first.
+<p>Container creation uses the image's command unless supplied in create options,
+creates the container stopped, and requires an image already present. Pull the image first.
 Image pull uses target-scoped registry credential files and has a 120-second
 timeout. Configure registry profiles through Settings; see
 <a href="../REGISTRIES_AND_GIT_SOURCES/">registry credentials and Git sources</a>. Without

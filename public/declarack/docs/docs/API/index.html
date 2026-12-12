@@ -849,6 +849,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../NOTIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Notification setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../VOLUME_BROWSER_AND_BATCHES/" class="md-nav__link">
         
   
@@ -1834,6 +1861,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../COMPARISON/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compare Declarack and other tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../PORTAINER_PARITY/" class="md-nav__link">
         
   
@@ -1841,7 +1895,7 @@
   <span class="md-ellipsis">
     
   
-  Current coverage and limitations
+  Docker and Swarm coverage
 
     
   </span>
@@ -2136,7 +2190,10 @@ Display mappings in a view or page do not change the API response.</p>
 CSRF requirement. Session discovery can recover the current token for an existing
 cookie. Cross-site writes are rejected; if supplied, <code>Origin</code> must match the
 server origin. Scripts may omit <code>Origin</code>. Use HTTPS outside a trusted local setup.
-There are no API keys, Basic Auth, or bearer-token login endpoints. A credential
+The management REST API uses sessions, with no API-key or HTTP Basic login.
+MCP has its own scoped bearer-token boundary at <code>/mcp</code>; those tokens do not
+authenticate <code>/api/v1</code> management calls. Selected anonymous read routes are an
+explicit exception to session authentication; see <a href="../AUTHORIZATION/">public access</a>. A credential
 profile for an upstream system is <strong>not</strong> an API login credential.</p>
 <p>A 401 requires signing in again. Account/role changes can revoke sessions; do not
 assume a stored cookie remains valid indefinitely. See <a href="../USERS_AND_TLS/">users and TLS</a>
