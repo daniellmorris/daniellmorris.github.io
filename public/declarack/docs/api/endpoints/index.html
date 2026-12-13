@@ -1753,6 +1753,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsdestination-routingaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/destination-routing/{action}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apiv1settingsnotificationsreview" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3215,6 +3226,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#post-apiv1settingsnotificationsdestination-routingaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/notifications/destination-routing/{action}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#post-apiv1settingsnotificationsreview" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3703,6 +3725,12 @@
 <p>Read notification destination configuration.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
 <p><strong>Response:</strong> Saved destination profiles, source owners, configuration revision and check routing. Inline URLs may contain secrets; Administrator only.</p>
+<h3 id="post-apiv1settingsnotificationsdestination-routingaction">POST <code>/api/v1/settings/notifications/destination-routing/{action}</code><a class="headerlink" href="#post-apiv1settingsnotificationsdestination-routingaction" title="Permanent link">&para;</a></h3>
+<p>Review or save routing one destination to multiple checks.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>revision:string!, destination:string!, checks:array!, digest:string</code></p>
+<p><strong>Action values:</strong> <code>review</code>, <code>save</code>.</p>
+<p><strong>Response:</strong> Review returns one digest and per-document diffs for adding a destination while preserving existing routes. Save requires the reviewed digest and writes all documents in one pending revision. Database-managed configuration only.</p>
 <h3 id="post-apiv1settingsnotificationsreview">POST <code>/api/v1/settings/notifications/review</code><a class="headerlink" href="#post-apiv1settingsnotificationsreview" title="Permanent link">&para;</a></h3>
 <p>Prepare a notification destination draft.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>

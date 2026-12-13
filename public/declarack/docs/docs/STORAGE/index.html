@@ -2237,7 +2237,9 @@ draft does not change the running system. <strong>What will go live?</strong> co
 active revision with the selected saved revision before <strong>Activate saved changes</strong>
 applies it. A restart loads the active database revision, including when import files
 are absent.
-Pending saved changes remain available after restart but are not applied silently.</p>
+Pending saved changes remain available after restart but are not applied silently. Routing
+one notification destination to several checks commits all affected documents as
+one saved revision, even when each check is defined in a different YAML file.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">environment</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">DECLARACK_CONFIG</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/etc/declarack/config</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">DECLARACK_CONFIG_FORCE_LOAD</span><span class="p">:</span><span class="w"> </span><span class="s">"0"</span>
