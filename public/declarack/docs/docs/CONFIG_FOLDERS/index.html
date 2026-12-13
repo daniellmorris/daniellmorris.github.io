@@ -2266,10 +2266,12 @@ such as this one; later overrides continue to take precedence.</p>
 <h2 id="reload-api">Reload API<a class="headerlink" href="#reload-api" title="Permanent link">&para;</a></h2>
 <p>For authenticated clients:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>GET  /api/v1/settings
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>POST /api/v1/settings/reload
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>     Content-Type: application/json
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>     X-Declarack-Action: 1
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>     {"revision": "revision-returned-by-the-read"}
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>GET  /api/v1/settings/activation-preview/{saved_revision}
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>GET  /api/v1/settings/activation-preview/{saved_revision}/diff
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>POST /api/v1/settings/reload
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>     Content-Type: application/json
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>     X-Declarack-Action: 1
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>     {"revision": "revision-returned-by-the-read"}
 </code></pre></div>
 <p>Folder reads include ordered logical <code>files</code> (<code>path</code>, original <code>yaml</code>), merged
 <code>yaml</code>, saved <code>revision</code>, <code>active_revision</code>, <code>pending_activation</code>, <code>directory: true</code>,
@@ -2279,17 +2281,30 @@ contents. Source import uses <code>POST /api/v1/settings/import/review</code> an
 <code>POST /api/v1/settings/import/activate</code> with the reviewed digest. Errors retain the
 current model. See <a href="../../api/endpoints/">the endpoint catalog</a>.</p>
 <h2 id="diagnose-a-target-connection">Diagnose a target connection<a class="headerlink" href="#diagnose-a-target-connection" title="Permanent link">&para;</a></h2>
-<p>On a target card with a load error, administrators can use <strong>Test again</strong> to
-probe that target’s active connection. <strong>View connection settings</strong> opens the
-saved configuration documents that define the target. If multiple documents
-contribute to the target, inspect later documents for overrides.</p>
+<p>Use <strong>Edit connection</strong> on a target card, or <strong>View connection settings</strong> when
+the card reports a load error. The form uses installed integration templates for
+the current connection type. It shows the saved value and effective YAML document
+for each supported field. Choose a document to edit its fields; if the fields
+you need come from different documents, review and save each document separately.</p>
+<p>See the <a href="../../assets/screenshots/connection-editor.jpg">connection editor screenshot</a>
+for an example with fields supplied by two documents.</p>
+<p><strong>Test draft connection</strong> probes the proposed target without changing what is
+running. <strong>Test again</strong> on a failed card probes the active target. Use <strong>Review
+connection changes</strong>, save, then activate the saved revision. A guided save
+normalizes YAML formatting in the edited document and leaves the other documents
+alone. Use the YAML editor for fields or connection types without a guided form.</p>
 <h2 id="reviewed-edits-and-recovery">Reviewed edits and recovery<a class="headerlink" href="#reviewed-edits-and-recovery" title="Permanent link">&para;</a></h2>
 <p>Settings now offers <strong>Review &amp; save file</strong> and <strong>Review new file</strong>. Review
 validates the proposed full merge, shows the source-file diff and effective
 merged-config diff, and allows inspecting the proposed merged YAML. Saving
 checks the revision again; concurrent source changes require a fresh review.
-Saving writes a database revision; <strong>Activate saved changes</strong> applies it separately.
-Authentication and legacy-workspace changes can require a restart.</p>
+Saving writes a database revision. Before selecting <strong>Activate saved changes</strong>,
+read <strong>What will go live?</strong>. The preview compares the active and saved revisions
+and shows changed entries across the installation, including changes saved from
+other pages since the last activation. Document-only changes appear separately.
+Choose <strong>View full configuration diff</strong> for the merged YAML comparison. The diff
+can expose inline credentials. Refresh if the saved revision changed while the
+page was open. Authentication and legacy-workspace changes can require a restart.</p>
 <p><strong>Revision history</strong> keeps up to 20 source snapshots per local configuration
 source in the shared database (<code>/data/state.sqlite</code> by default, or PostgreSQL). Persist
 that database to retain history across container replacement; see <a href="../STORAGE/">storage</a>.

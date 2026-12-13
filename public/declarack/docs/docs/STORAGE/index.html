@@ -2233,8 +2233,10 @@
 state. Individual YAML documents retain their original text and folder paths in
 immutable revisions under the <code>framework.configuration</code> document namespace. A
 small state record points to the <strong>saved</strong> and <strong>active</strong> revisions. Saving a GUI
-draft does not change the running system; <strong>Activate saved changes</strong> does. A
-restart loads the active database revision, including when import files are absent.
+draft does not change the running system. <strong>What will go live?</strong> compares the
+active revision with the selected saved revision before <strong>Activate saved changes</strong>
+applies it. A restart loads the active database revision, including when import files
+are absent.
 Pending saved changes remain available after restart but are not applied silently.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">environment</span><span class="p">:</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">DECLARACK_CONFIG</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/etc/declarack/config</span>
