@@ -2130,7 +2130,7 @@ a new data volume for this guide. An existing volume loads its active configurat
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>declarack@declarack-plugins
 </code></pre></div>
 <p>Restart your client. In the empty Declarack workspace, choose <strong>Set up with AI</strong>
-and open <strong>Settings → MCP</strong>. Create an expiring token with <strong>Read</strong> and
+and open <strong>Settings → AI assistant access</strong>. Create an expiring token with <strong>Read</strong> and
 <strong>Configure</strong> access. Ask the client:</p>
 <blockquote>
 <p>Use the Declarack connection skill to help me connect to my local installation.</p>
@@ -2148,8 +2148,8 @@ For an existing HTTP API, try this prompt with your own URL:</p>
 prepare my first HTTP target at https://api.example.com. Show me the proposed
 configuration and validation result before saving.</p>
 </blockquote>
-<p>Review the proposed change and approve the save. In Declarack <strong>Settings</strong>,
-select <strong>Activate configuration</strong>, then open <strong>Targets</strong> and test the new
+<p>Review the proposed change and approve the save. In <strong>Settings → Configuration</strong>,
+select <strong>Activate saved changes</strong>, then open <strong>Targets</strong> and test the new
 connection. This quickstart uses the UI for activation. An assistant needs the
 separate <strong>Activate</strong> permission to do it through MCP.</p>
 <p>For a local Docker target, add <code>/var/run/docker.sock:/var/run/docker.sock</code> to the

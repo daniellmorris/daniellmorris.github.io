@@ -2073,10 +2073,9 @@ targets and displays <strong>Set up with AI</strong>. Administrator bootstrap an
 storage are still required; see <a href="../../project-readme/">installation</a> and
 <a href="../USERS_AND_TLS/">users and TLS</a>. Removing every target from an existing
 configuration is also supported, provided no remaining definition references it.</p>
-<p>The empty home/targets screen links to <strong>Settings → MCP</strong> and to manual integration
-setup. The MCP settings tab remains available after setup.</p>
+<p>The empty home and Targets screens offer <strong>Connect a server or API</strong> and <strong>Set up with AI</strong>. The latter opens <strong>Settings → AI assistant access</strong> for setup. AI assistant access remains available after setup.</p>
 <h2 id="install-the-codex-or-claude-code-plugin">Install the Codex or Claude Code plugin<a class="headerlink" href="#install-the-codex-or-claude-code-plugin" title="Permanent link">&para;</a></h2>
-<p>For either client, use the <a href="../AI_PLUGINS/">shared Declarack plugin</a>. Settings → MCP
+<p>For either client, use the <a href="../AI_PLUGINS/">shared Declarack plugin</a>. Settings → AI assistant access
 shows client-specific installation commands. The package contains shared connection
 and configuration skills plus a client-managed local connector. You enter your
 installation URL and token in a private terminal prompt; neither is embedded in
@@ -2086,7 +2085,7 @@ register a public plugin directory listing or add OAuth. Other clients can conne
 directly using the HTTP instructions below.</p>
 <h2 id="connect-an-assistant">Connect an assistant<a class="headerlink" href="#connect-an-assistant" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Sign in as an administrator and open <strong>Settings → MCP</strong>.</li>
+<li>Sign in as an administrator and open <strong>Settings → AI assistant access</strong>.</li>
 <li>Create a named token with a lifetime of 1–30 days (7 by default). Copy it once;
    Declarack stores only its hash. Do not use your administrator password.</li>
 <li>In an MCP client supporting remote Streamable HTTP and bearer headers, enter
@@ -2152,7 +2151,7 @@ The tokens cannot run arbitrary configured operations, deploy workloads, manage
 accounts or create other tokens. A configuration change can enable new targets,
 operations or schedules when activated, so grant configuration/activation access
 only to trusted clients.</p>
-<p>Revoke a token in <strong>Settings → MCP</strong>. Revocation prevents subsequent calls
+<p>Revoke a token in <strong>Settings → AI assistant access</strong>. Revocation prevents subsequent calls
 immediately; an already running request is not cancelled. Password resets,
 disabling an account, changing its roles, <strong>Revoke sessions</strong>, and host account
 recovery revoke all its MCP tokens too. Browser logout alone does not revoke

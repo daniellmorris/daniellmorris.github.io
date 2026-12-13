@@ -1467,6 +1467,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingsconnectionstarget_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/connections/{target_id}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsconnectionstarget_idtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/connections/{target_id}/test</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apiv1settingscredentials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2863,6 +2885,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#get-apiv1settingsconnectionstarget_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GET <code>/api/v1/settings/connections/{target_id}</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-apiv1settingsconnectionstarget_idtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        POST <code>/api/v1/settings/connections/{target_id}/test</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get-apiv1settingscredentials" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3450,6 +3494,15 @@
 <p><strong>JSON body:</strong> <code>revision:string, kind:string, target:string, operation:string, id:string, create:boolean, path:string, profile:object</code></p>
 <p><strong>Action values:</strong> <code>options</code>, <code>form</code>, <code>review</code>, <code>test</code>.</p>
 <p><strong>Response:</strong> options returns eligible targets/operations; form returns typed workflow controls; review returns draft, review and changes; test executes a validated probe without saving, recording history or sending alerts.</p>
+<h3 id="get-apiv1settingsconnectionstarget_id">GET <code>/api/v1/settings/connections/{target_id}</code><a class="headerlink" href="#get-apiv1settingsconnectionstarget_id" title="Permanent link">&para;</a></h3>
+<p>Read a target’s connection settings metadata.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>Response:</strong> Active target label and connection type, saved document paths and pending activation state. Excludes credential values.</p>
+<h3 id="post-apiv1settingsconnectionstarget_idtest">POST <code>/api/v1/settings/connections/{target_id}/test</code><a class="headerlink" href="#post-apiv1settingsconnectionstarget_idtest" title="Permanent link">&para;</a></h3>
+<p>Probe one active target connection.</p>
+<p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
+<p><strong>JSON body:</strong> <code>{}</code> (empty object).</p>
+<p><strong>Response:</strong> ok: true when the connector probe passes. Does not save, activate or probe other targets.</p>
 <h3 id="get-apiv1settingscredentials">GET <code>/api/v1/settings/credentials</code><a class="headerlink" href="#get-apiv1settingscredentials" title="Permanent link">&para;</a></h3>
 <p>List credential profile editing metadata.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
@@ -3509,7 +3562,7 @@
 <h3 id="get-apiv1settingsintegrations">GET <code>/api/v1/settings/integrations</code><a class="headerlink" href="#get-apiv1settingsintegrations" title="Permanent link">&para;</a></h3>
 <p>List configuration setup presets.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>
-<p><strong>Response:</strong> Integration templates and editable destination metadata.</p>
+<p><strong>Response:</strong> Integration templates and editable destination metadata. Credential selectors include compatible profile types and saved choices.</p>
 <h3 id="post-apiv1settingsintegrationsaction">POST <code>/api/v1/settings/integrations/{action}</code><a class="headerlink" href="#post-apiv1settingsintegrationsaction" title="Permanent link">&para;</a></h3>
 <p>Preview, test or save an integration.</p>
 <p><strong>Access:</strong> Administrator (current HTTP authorization policy).</p>

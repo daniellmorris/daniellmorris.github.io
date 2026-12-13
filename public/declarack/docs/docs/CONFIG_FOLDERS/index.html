@@ -1354,6 +1354,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#diagnose-a-target-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnose a target connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reviewed-edits-and-recovery" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2072,6 +2083,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#diagnose-a-target-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnose a target connection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reviewed-edits-and-recovery" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2119,9 +2141,9 @@
 <h1 id="configuration-folders-and-reload">Configuration folders and reload<a class="headerlink" href="#configuration-folders-and-reload" title="Permanent link">&para;</a></h1>
 <p>System configuration is now database-managed. A folder is imported once into
 logical database documents; its merge rules remain unchanged. To reimport after
-external edits use Settings → <strong>Review import from files</strong>, or set
+external edits use <strong>Settings → Configuration → Review import from files</strong>, or set
 <code>DECLARACK_CONFIG_FORCE_LOAD=1</code> for startup imports. GUI edits save database
-revisions and <strong>Activate configuration</strong> applies them. Enable
+revisions and <strong>Activate saved changes</strong> applies them. Enable
 <code>DECLARACK_CONFIG_WRITE_BACK=1</code> to write files before activation. Source mounts may
 be read-only for DB-only editing. See <a href="../STORAGE/#active-system-configuration">authority, flags and recovery</a>.
 The filesystem mechanics below describe source import/write-back and the original
@@ -2196,7 +2218,7 @@ resolve within the configured folder; symlink directories are not traversed.
 A dedicated config directory avoids accidentally loading unrelated YAML files.</p>
 <h2 id="reload-workflow">Reload workflow<a class="headerlink" href="#reload-workflow" title="Permanent link">&para;</a></h2>
 <p>For GUI changes: edit a logical document, review the full merge, save the reviewed
-configuration, then <strong>Activate configuration</strong>. Source/effective diffs and digest
+configuration, then <strong>Activate saved changes</strong>. Source/effective diffs and digest
 checks protect the exact reviewed change. Saving does not apply it.</p>
 <p>For external file changes: edit/add/remove the import files, then use
 <strong>Review import from files → Import &amp; activate</strong>. Review compares source and saved
@@ -2256,12 +2278,17 @@ administrative configuration and use the same authentication as Settings. The re
 contents. Source import uses <code>POST /api/v1/settings/import/review</code> and
 <code>POST /api/v1/settings/import/activate</code> with the reviewed digest. Errors retain the
 current model. See <a href="../../api/endpoints/">the endpoint catalog</a>.</p>
+<h2 id="diagnose-a-target-connection">Diagnose a target connection<a class="headerlink" href="#diagnose-a-target-connection" title="Permanent link">&para;</a></h2>
+<p>On a target card with a load error, administrators can use <strong>Test again</strong> to
+probe that target’s active connection. <strong>View connection settings</strong> opens the
+saved configuration documents that define the target. If multiple documents
+contribute to the target, inspect later documents for overrides.</p>
 <h2 id="reviewed-edits-and-recovery">Reviewed edits and recovery<a class="headerlink" href="#reviewed-edits-and-recovery" title="Permanent link">&para;</a></h2>
 <p>Settings now offers <strong>Review &amp; save file</strong> and <strong>Review new file</strong>. Review
 validates the proposed full merge, shows the source-file diff and effective
 merged-config diff, and allows inspecting the proposed merged YAML. Saving
 checks the revision again; concurrent source changes require a fresh review.
-Saving writes a database revision; <strong>Activate configuration</strong> applies it separately.
+Saving writes a database revision; <strong>Activate saved changes</strong> applies it separately.
 Authentication and legacy-workspace changes can require a restart.</p>
 <p><strong>Revision history</strong> keeps up to 20 source snapshots per local configuration
 source in the shared database (<code>/data/state.sqlite</code> by default, or PostgreSQL). Persist
@@ -2272,7 +2299,7 @@ on one selected file: <strong>Restore to draft</strong>, review, save, then acti
 content is validated against the other files as they exist now. This is not an
 atomic rollback of an entire folder, and it does not remove newly added files.
 Git and Swarm-config publication remains separate from database revision history.
-Drafts remain in the open page; they are not persisted automatically.</p>
+Drafts remain in the open page. The editor asks before discarding a draft when you navigate away. Activation checks the saved revision shown in the editor and rejects stale requests.</p>
 <h3 id="comparing-historical-revisions">Comparing historical revisions<a class="headerlink" href="#comparing-historical-revisions" title="Permanent link">&para;</a></h3>
 <p>In Settings → History, choose a source file and saved revision to see its changes
 against the <strong>current saved configuration</strong>. Removed lines (<code>−</code>) belong to the

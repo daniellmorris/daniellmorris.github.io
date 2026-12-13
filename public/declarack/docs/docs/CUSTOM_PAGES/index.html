@@ -2602,7 +2602,7 @@ environments, while execution retains target selection and confirmation rules.</
 <p><img alt="On-demand host metrics for a synthetic SSH target" src="../../assets/screenshots/environment-fleet.jpg" /></p>
 <h2 id="database-managed-documents">Database-managed documents<a class="headerlink" href="#database-managed-documents" title="Permanent link">&para;</a></h2>
 <p>The environment editor now edits database-backed logical YAML documents. Save
-creates a pending revision; <strong>Activate configuration</strong> applies it. Source-file
+creates a pending revision; <strong>Activate saved changes</strong> applies it. Source-file
 ownership and split-document checks operate on those logical documents, even if
 the original filesystem source is unavailable. Files are changed only when
 write-back is enabled. See <a href="../STORAGE/#active-system-configuration">storage behavior</a>.</p>
@@ -2621,7 +2621,7 @@ or choose <strong>Create environment</strong> and supply a unique ID and display
 <li>Select <strong>Validate &amp; review changes</strong>. Inspect generated YAML, the source diff,
    and the effective merged diff. Full configuration validation includes target,
    page, batch and navigation references.</li>
-<li><strong>Save configuration</strong>, then <strong>Activate configuration</strong> to apply local changes. Saving
+<li><strong>Save configuration</strong>, then <strong>Activate saved changes</strong> to apply local changes. Saving
    records the same revision history as the YAML editor. Activation checks the exact
    saved revision; an intervening external edit must be read and reviewed again.</li>
 </ol>

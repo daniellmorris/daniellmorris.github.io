@@ -543,6 +543,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-configuration-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Find configuration in Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#start-from-the-supplied-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2039,6 +2050,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-configuration-in-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Find configuration in Settings
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#start-from-the-supplied-example" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2170,13 +2192,19 @@ It is one system configuration assembled from ordered fragments, not a collectio
 of independent plugin installations.</p>
 <h2 id="current-save-and-activation-behavior">Current save and activation behavior<a class="headerlink" href="#current-save-and-activation-behavior" title="Permanent link">&para;</a></h2>
 <p>The database owns configuration. The file/folder below seeds an empty installation;
-GUI edits save logical documents in the database, then <strong>Activate configuration</strong>
+GUI edits save logical documents in the database, then <strong>Activate saved changes</strong>
 applies them. Use <strong>Review import from files</strong> after external edits, or set
 <code>DECLARACK_CONFIG_FORCE_LOAD=1</code> to import at each startup. Enable
 <code>DECLARACK_CONFIG_WRITE_BACK=1</code> for GUI activation to update local files. Both
 flags default off. A writable source mount is only required for write-back, not
 DB-only editing. See <a href="../../docs/STORAGE/#active-system-configuration">storage and recovery</a>.
 The screenshots below use the current database-managed configuration workflow.</p>
+<h2 id="find-configuration-in-settings">Find configuration in Settings<a class="headerlink" href="#find-configuration-in-settings" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Settings</strong> to see connections, accounts, notifications, navigation, and
+configuration. Choose <strong>Configuration</strong> under <strong>Advanced configuration</strong> to work
+with YAML, or <strong>Revision history</strong> to compare and restore saved files.</p>
+<p><a href="../../assets/screenshots/settings-overview-desktop.jpg"><img alt="Settings overview showing links grouped by task" loading="lazy" src="../../assets/screenshots/settings-overview-desktop.jpg" /></a></p>
+<p><a href="../../assets/screenshots/settings-overview-mobile.jpg">See how the Settings sections wrap on a narrow screen.</a></p>
 <h2 id="start-from-the-supplied-example">Start from the supplied example<a class="headerlink" href="#start-from-the-supplied-example" title="Permanent link">&para;</a></h2>
 <p>From the repository root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>-R<span class="w"> </span>configurations/folder-example<span class="w"> </span>my-config
