@@ -2124,7 +2124,15 @@ Compose file's directory. Bind-mounted host paths still need to exist on the
 Docker nodes; downloading a repository does not provision files onto workers.</p>
 <p>Preview reports the resolved commit and Compose digest. Deploy retrieves the
 source again and refuses to proceed if the ref moved or the reviewed content
-changed. Preview again to deploy a new revision. This is explicit deployment,
+changed. Preview again to deploy a new revision.</p>
+<p>An administrator's deployment appears in <strong>Operations</strong>, where it remains visible
+after the browser closes. Declarack checks that the services in the reviewed
+source reach Swarm's desired task counts. A paused or rolled-back update fails
+the run. If Swarm still has not converged after the verification window, the run
+reports which services need inspection. Check their tasks, correct the source,
+and preview it again before redeploying. A user granted only the deployment
+operation receives Docker's submission result in the stack editor.</p>
+<p>This is explicit deployment,
 not an automatic GitOps reconciler or webhook integration.</p>
 <h2 id="persistence-and-redeploy">Persistence and redeploy<a class="headerlink" href="#persistence-and-redeploy" title="Permanent link">&para;</a></h2>
 <p>The saved Swarm source record stores <code>git_url</code>, <code>ref</code>, <code>git_path</code> and the
