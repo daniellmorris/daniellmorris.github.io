@@ -2250,8 +2250,8 @@ The table distinguishes implemented actions from candidates for broader Docker C
 </tr>
 <tr>
 <td>Networks</td>
-<td>Selected/all-node Swarm inventory/inspect; standalone bridge and Swarm overlay creation with expert options; manager-routed mutations</td>
-<td>Selected-worker lifecycle mutations, guided IPAM and every driver option</td>
+<td>Selected/all-node Swarm inventory/inspect; standalone bridge and Swarm overlay creation with expert options; worker-local attachment and removal, manager-routed overlay mutations</td>
+<td>Guided IPAM and every driver option</td>
 </tr>
 <tr>
 <td>Volumes</td>
@@ -2359,8 +2359,9 @@ cross-instance session sharing. Multi-replica deployments require sticky routing
 Demo mode refuses terminal and image-pull execution.</p>
 <p>On a Swarm target, Local containers terminals access containers visible to the
 connected engine. For worker tasks, use Open node terminal from Tasks or the
-service child rows. The Swarm adapter uses the relay described below; it never
-SSHs into workers.</p>
+service child rows. Worker containers also have an <strong>Open terminal</strong> action on
+their inventory row, including containers created directly on the worker.
+These paths use the temporary Swarm relay described below.</p>
 <h2 id="scope-and-verification">Scope and verification<a class="headerlink" href="#scope-and-verification" title="Permanent link">&para;</a></h2>
 <p>Container creation uses the image's command unless supplied in create options,
 creates the container stopped, and requires an image already present. Pull the image first.
@@ -2526,14 +2527,49 @@ independent Docker-in-Docker Swarms with one manager and worker each. It exercis
 manager SSH tunnels, actual worker-scheduled services, host standalone inventory,
 Prometheus/Grafana direct and SSH access, node-local volume jobs on all four nodes,
 and an interactive terminal into a worker task through Swarm relays.</p>
-<p>Container and network inventories now aggregate selected/all Swarm nodes through
-same-image jobs. Node-qualified row identity keeps duplicate names separate.
-Worker rows offer node-pinned inspection and, for running task containers, the
-Swarm terminal relay. Direct worker lifecycle mutations remain unavailable.
-Manager-engine lifecycle actions are confirmed and refreshed in place; use service
-actions for durable Swarm workload changes. Non-confirmation row forms stay beneath
-their resource, while destructive confirmations remain modal. See the
-<a href="../CONFIGURATION/#inventory-scope-and-action-placement">scope and placement contract</a>.</p>
+<p>Container and network inventories can show a selected node or all nodes. Links
+retain the owning node, so opening a worker resource, taking an action from
+its detail page, and refreshing the page all use the same node.</p>
+<table>
+<thead>
+<tr>
+<th>Swarm area</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Containers</td>
+<td>Create a stopped container from an image already on the chosen node. Inspect details or raw JSON, read logs or stats, open a terminal, start, stop, restart, pause, resume, rename, or remove a container on its owning node.</td>
+</tr>
+<tr>
+<td>Networks</td>
+<td>Create a local bridge, macvlan, or ipvlan network on a selected node. Inspect node networks and attach or detach local containers, including endpoint configuration. Remove unused local networks on their owning node. Manage shared overlay networks through the connected manager.</td>
+</tr>
+<tr>
+<td>Volumes</td>
+<td>Inventory and measure volumes across nodes. Create, inspect, browse files, and remove volumes on the selected node.</td>
+</tr>
+<tr>
+<td>Hosts and tasks</td>
+<td>Sample host metrics on the selected node. Task container inspection and terminal run on the node hosting the task.</td>
+</tr>
+<tr>
+<td>Services, tasks, and nodes</td>
+<td>Service settings, scaling, restart, rollback, removal, service logs, task metadata, and node administration go through the manager. Service and node actions can affect workers throughout the cluster.</td>
+</tr>
+<tr>
+<td>Stacks, configs, and secrets</td>
+<td>Deploy, update, and remove stacks through the manager. The manager also handles config and secret objects. Docker schedules stack workloads on eligible managers and workers.</td>
+</tr>
+</tbody>
+</table>
+<p>A direct action on a service task can cause Swarm to replace it. Edit the service
+or stack for persistent changes. Node-local jobs require a Ready, Active node
+that can start the Declarack helper image. Declarack's image management, engine disk usage,
+Compose editor, and container duplicate/replacement editor are standalone Docker
+workflows. Node-local creation in Swarm uses the node's existing images.</p>
+<p>See the <a href="../CONFIGURATION/#inventory-scope-and-action-placement">scope and placement contract</a>.</p>
 <h2 id="task-identity-and-relationships">Task identity and relationships<a class="headerlink" href="#task-identity-and-relationships" title="Permanent link">&para;</a></h2>
 <p>Task lists and details resolve service names and node hostnames through batched
 manager lookups. They show the task attempt, slot, image, container identity and

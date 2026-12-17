@@ -2155,19 +2155,22 @@ separate distribution features; this repository marketplace does not require the
 show the reviewed configuration changes before saving. Ask separately before
 activation.</p>
 </blockquote>
-<p>The plugin has two shared skills:</p>
+<p>The plugin includes shared skills for connection, configuration and workloads:</p>
 <ul>
 <li><strong>declarack-connect:</strong> establish or troubleshoot the connection, token and TLS.</li>
 <li><strong>declarack-configure:</strong> read guidance/examples, draft files, review the full
   merge, save approved changes and activate separately when authorized.</li>
+<li><strong>declarack-workloads:</strong> inspect granted Docker targets and preview, deploy
+  and track saved Swarm stacks or Compose projects.</li>
 </ul>
 <p>The connector starts as a short-lived client-managed stdio process. It forwards
 JSON-RPC to your configured <code>/mcp</code> endpoint with the bearer token. It has no
 listener, background daemon, telemetry or extra server deployment. Installing or
 connecting does not save or activate server configuration.</p>
-<p><strong>Container lifecycle management and workload deployment are not exposed by this
-version of Declarack's MCP server.</strong> Plugin instructions cannot grant capabilities
-that the server/token does not expose. See <a href="../MCP/">MCP permissions and limitations</a>.</p>
+<p>Create a target-scoped workload token in <strong>Settings → AI assistant access</strong>.
+Choose inspection or inspection and deployment. Ask the assistant to show the
+review and confirm in chat if you want to approve each deploy. See <a href="../MCP/">MCP
+permissions and limitations</a>.</p>
 <h2 id="verify-rotate-and-update">Verify, rotate and update<a class="headerlink" href="#verify-rotate-and-update" title="Permanent link">&para;</a></h2>
 <p>Check the connection without changing server configuration:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python3<span class="w"> </span><span class="s2">"/absolute/path/to/installed/plugin/scripts/mcp.py"</span><span class="w"> </span>check
