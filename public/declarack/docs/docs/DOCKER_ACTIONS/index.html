@@ -2275,13 +2275,13 @@ The table distinguishes implemented actions from candidates for broader Docker C
 </tr>
 <tr>
 <td>Stacks (Swarm)</td>
-<td>Inline/folder/general Git sources, preview/validation, deploy/update/prune/replace/remove, selected volume cleanup, private registry authentication</td>
-<td>Automatic GitOps/webhooks, deployment windows and migration wizard</td>
+<td>Inline/folder/general Git sources, preview/validation, deploy/update/prune/replace/remove, selected volume cleanup, private registry authentication, Git branch tracking</td>
+<td>Deployment webhooks, deployment windows and migration wizard</td>
 </tr>
 <tr>
 <td>Compose projects</td>
-<td>Discovery, source adoption, inline/folder sources, reviewed up/start/stop/restart/down and orphan handling</td>
-<td>General Git source mode, overlays/.env editor and cross-host migration</td>
+<td>Discovery, source adoption, inline/folder/Git sources and branch tracking, reviewed up/start/stop/restart/down and orphan handling</td>
+<td>Overlays/.env editor and cross-host migration</td>
 </tr>
 <tr>
 <td>Configs/secrets (Swarm)</td>
@@ -2466,7 +2466,7 @@ independent of either source-storage choice.</p>
 supplies a digest; up/update, start, stop, restart and down refuse a stale digest.
 Up and down optionally remove orphaned project containers. Down retains volumes
 and saved sources. Source files are private files under the target's data directory.
-GitHub-backed Compose sources and a destructive clear-volumes workflow are not
+A destructive clear-volumes workflow is not
 implemented in this version.</p>
 <p>Docker's ConfigFiles label reports paths on the original Docker host. These are
 metadata, not proof the dashboard can read those files. Existing projects can be

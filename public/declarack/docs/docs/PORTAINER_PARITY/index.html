@@ -2143,7 +2143,7 @@ inventory, inspection, lifecycle operations, Compose/stack management, and remot
 Swarm terminals. Advanced deployment editors, cluster-wide engine-resource
 mutation, registry browsing/push, GitOps automation, and team/resource-level governance
 remain gaps. Target-scoped operation roles, registry credential profiles and general
-Git sources for Swarm stacks are implemented. Recent additions include a <strong>read-only volume file browser</strong>, configurable
+Git sources and automatic branch tracking for Swarm stacks and Compose projects are implemented. Recent additions include a <strong>read-only volume file browser</strong>, configurable
 <strong>multi-target operation pages</strong>, and <strong>reviewed service/node editing</strong> built on
 reusable workflow extensions. Network and container creation now accept structured
 options. These improvements do not make the overall product equivalent to Portainer.</p>
@@ -2362,13 +2362,13 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 </tr>
 <tr>
 <td>Git-backed standalone Compose projects</td>
-<td>Missing</td>
-<td>Current standalone editor supports inline/folder sources, unlike the Swarm GitHub stack workflow.</td>
+<td>Covered</td>
+<td>Supports named Git credentials, Git refs and automatic branch tracking.</td>
 </tr>
 <tr>
-<td>Standalone Git sources / multiple Compose overlays</td>
+<td>Multiple Compose overlays</td>
 <td>Missing</td>
-<td>The standalone editor supports inline/folder sources. General Git refs/providers are implemented for Swarm stacks, not standalone Compose projects.</td>
+<td>A project source points to a single Compose file.</td>
 </tr>
 <tr>
 <td>Dedicated .env editing/import and deployment-variable management</td>
@@ -2616,7 +2616,7 @@ Portainer fit together. This page intentionally does not claim complete parity.<
    operations before claiming cluster-wide engine management.</li>
 <li>Add reviewed pruning with resource counts and storage estimates, without
    automatically deleting attached volumes or active build caches.</li>
-<li>Add standalone Git Compose sources and deployment webhooks before a full
+<li>Add deployment webhooks before a full
    GitOps controller; general Git refs/providers for Swarm stacks already ship.</li>
 <li>Expand the file browser to writable operations only with clear permissions,
    overwrite checks, confirmations, and backup expectations.</li>

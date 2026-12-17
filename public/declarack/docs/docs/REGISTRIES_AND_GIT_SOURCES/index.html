@@ -1356,6 +1356,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Persistence and redeploy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#track-a-github-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Track a GitHub branch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1997,6 +2014,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Persistence and redeploy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#track-a-github-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Track a GitHub branch
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2145,9 +2179,31 @@ and secret mounts available after container replacement.</p>
 uses an encrypted per-stack token and target encryption key, both retained in
 the configured database (and copied by legacy import). New Git
 sources use named inline/file-backed profiles instead.</p>
-<p>General Git sources are currently offered for <strong>Swarm stacks</strong>. Standalone
-Compose retains inline and mounted-folder source modes; it gains registry
-credentials but not the new Git source editor in this change.</p>
+<p>Standalone <strong>Compose projects</strong> use the same HTTPS or SSH Git repository, ref,
+Compose file path and named credential fields. Declarack keeps checked-out
+revisions under its Compose data directory so Compose can resolve project files
+against a stable path. Relative host bind sources must be accessible on the
+Docker engine. Keep the checkout data while deployments reference its files.</p>
+<h3 id="track-a-github-branch">Track a GitHub branch<a class="headerlink" href="#track-a-github-branch" title="Permanent link">&para;</a></h3>
+<p>In a stack or Compose project, set <strong>Compose source</strong> to <strong>Git repository</strong>,
+enter the GitHub URL and file path, choose an explicit branch such as <code>main</code>,
+and select <strong>Automatically deploy branch changes</strong> before saving the source.
+Public HTTPS repositories can leave the credential blank. Private repositories
+use the target's named Git credential. Enabling the switch requires an
+administrator. The branch can change application code or deployment settings,
+so grant push access to people you trust to deploy that workload.</p>
+<p>Declarack checks the branch approximately once a minute. It deploys the initial
+tip and each subsequently observed commit, skips an already deployed commit, and
+checks the commit again when fetching the deployment source. The stack uses
+update mode and waits for Swarm convergence. Compose validates the resolved
+project and applies detached <code>up</code> using the project's pull and build policies.
+Automatic deployments retain volumes and do not prune orphaned workloads.
+The source details show tracking state and the latest operation run, which
+records validation and deployment failures. A failed commit is eligible for
+retry after five minutes. A newer commit is eligible on the next poll.</p>
+<p>Turn tracking off and save before taking a workload down. Turning tracking off
+does not cancel a deployment that has already begun. Polling can coalesce
+multiple pushes into the latest branch tip.</p>
 <figure class="docs-screenshot">
 <p><a href="../../assets/screenshots/git-stack-source.jpg"><img alt="Swarm stack Git source editor with a tag ref, nested Compose path, credential selector and separate source and deployment settings." loading="lazy" src="../../assets/screenshots/git-stack-source.jpg" /></a></p>
 <figcaption>The synthetic capture shows the current Git source form. Fetching YAML and deploying require a real backend and reachable repository; this screenshot does not imply a successful deployment.</figcaption>
