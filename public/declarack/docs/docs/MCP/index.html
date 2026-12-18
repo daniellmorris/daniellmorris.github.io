@@ -2190,8 +2190,10 @@ Cookies, Basic auth and query-string tokens cannot authenticate MCP.</p>
 may contain inline secrets. Use a trusted assistant and prefer mounted credential
 references. Documentation resources never read credential files. Configuration
 changes can enable new operations and schedules when activated.</p>
-<p>Workload tokens are separate from configuration tokens. Select one or more
-targets when creating the token in <strong>Settings → AI assistant access</strong>.</p>
+<p>Select one or more targets when creating a workload token in <strong>Settings → AI assistant access</strong>.
+Choose <strong>Add full configuration access</strong> to use the same credential for both.
+Configuration access is installation-wide. Workload grants still apply only
+to the selected targets and operations.</p>
 <table>
 <thead>
 <tr>
