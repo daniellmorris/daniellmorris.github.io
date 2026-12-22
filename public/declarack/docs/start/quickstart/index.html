@@ -381,10 +381,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-install-and-connect-the-plugin" class="md-nav__link">
+  <a href="#2-connect-your-ai-assistant" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Install and connect the plugin
+        2. Connect your AI assistant
       </span>
     </span>
   </a>
@@ -392,10 +392,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-add-your-first-target" class="md-nav__link">
+  <a href="#3-add-your-first-target-through-ai" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Add your first target
+        3. Add your first target through AI
       </span>
     </span>
   </a>
@@ -2000,10 +2000,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-install-and-connect-the-plugin" class="md-nav__link">
+  <a href="#2-connect-your-ai-assistant" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Install and connect the plugin
+        2. Connect your AI assistant
       </span>
     </span>
   </a>
@@ -2011,10 +2011,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-add-your-first-target" class="md-nav__link">
+  <a href="#3-add-your-first-target-through-ai" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Add your first target
+        3. Add your first target through AI
       </span>
     </span>
   </a>
@@ -2083,6 +2083,8 @@
 
 
 <h1 id="set-up-an-empty-declarack-with-codex-or-claude-code">Set up an empty Declarack with Codex or Claude Code<a class="headerlink" href="#set-up-an-empty-declarack-with-codex-or-claude-code" title="Permanent link">&para;</a></h1>
+<p>Start Declarack, connect your AI assistant, and use it to add and test your
+first server or API.</p>
 <h2 id="1-start-an-empty-container">1. Start an empty container<a class="headerlink" href="#1-start-an-empty-container" title="Permanent link">&para;</a></h2>
 <p>Install Docker and Compose and create a new working directory. Inside it,
 create <code>config/00-system.yaml</code> with this content:</p>
@@ -2118,8 +2120,10 @@ in Compose. Start it with <code>docker compose up -d --pull never</code>.</p>
 the bootstrap password. The password seeds the first account. The named volume
 retains accounts, configuration and history. Use a fresh Compose project with
 a new data volume for this guide. An existing volume loads its active configuration.</p>
-<h2 id="2-install-and-connect-the-plugin">2. Install and connect the plugin<a class="headerlink" href="#2-install-and-connect-the-plugin" title="Permanent link">&para;</a></h2>
-<p>From any directory, run the commands for your client.</p>
+<h2 id="2-connect-your-ai-assistant">2. Connect your AI assistant<a class="headerlink" href="#2-connect-your-ai-assistant" title="Permanent link">&para;</a></h2>
+<p>Run Codex or Claude Code on the same computer as Declarack for this loopback
+setup. Make sure <code>python3</code> is Python 3.10 or newer. Install the Declarack plugin
+from your client's terminal.</p>
 <p><strong>Codex</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>codex<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>daniellmorris/declarack
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>codex<span class="w"> </span>plugin<span class="w"> </span>add<span class="w"> </span>declarack@declarack-plugins
@@ -2128,18 +2132,28 @@ a new data volume for this guide. An existing volume loads its active configurat
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>claude<span class="w"> </span>plugin<span class="w"> </span>marketplace<span class="w"> </span>add<span class="w"> </span>daniellmorris/declarack
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>claude<span class="w"> </span>plugin<span class="w"> </span>install<span class="w"> </span>declarack@declarack-plugins
 </code></pre></div>
-<p>Restart your client. In the empty Declarack workspace, choose <strong>Set up with AI</strong>
-and open <strong>Settings → AI assistant access</strong>. Choose <strong>Read, review and save
-configuration</strong> to create an expiring token. Ask the client:</p>
+<ol>
+<li>In Declarack, open <strong>Settings → AI assistant access</strong>. Give the token a name,
+   choose <strong>Read, review and save configuration</strong>, and select <strong>Create token</strong>.
+   Keep the token handy for the private prompt.</li>
+<li>Open a new Codex or Claude Code session and ask:</li>
+</ol>
 <blockquote>
-<p>Use the Declarack connection skill to help me connect to my local installation.</p>
+<p>Use the Declarack connection skill to connect to my local Declarack at
+http://127.0.0.1:8080/mcp. Give me the setup command for the installed plugin.</p>
 </blockquote>
-<p>Run the helper command it provides in your terminal. Enter the MCP URL shown in
-Settings and paste the token into the private terminal prompt. Start a new
-client session after setup. Run the client on the same machine for this
-loopback example. See the <a href="../../docs/AI_PLUGINS/">plugin installation and troubleshooting guide</a>
-for client prerequisites and remote HTTPS setup.</p>
-<h2 id="3-add-your-first-target">3. Add your first target<a class="headerlink" href="#3-add-your-first-target" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Run the setup command in your terminal. Enter the MCP URL shown in Settings
+   and paste the token into the hidden terminal prompt. Keep the token out of chat.</li>
+<li>Restart the client or reconnect its Declarack MCP server. In a new chat, ask:</li>
+</ol>
+<blockquote>
+<p>Use Declarack to read my configuration and list my configured targets.</p>
+</blockquote>
+<p>The assistant should confirm that it reached Declarack and that the fresh
+   installation has no targets yet. For remote servers, private certificates,
+   or connection errors, see the <a href="../../docs/AI_PLUGINS/">plugin setup guide</a>.</p>
+<h2 id="3-add-your-first-target-through-ai">3. Add your first target through AI<a class="headerlink" href="#3-add-your-first-target-through-ai" title="Permanent link">&para;</a></h2>
 <p>Give the assistant a connection address the Declarack container can reach.
 For an existing HTTP API, try this prompt with your own URL:</p>
 <blockquote>
@@ -2148,13 +2162,22 @@ prepare my first HTTP target at https://api.example.com. Show me the proposed
 configuration and validation result before saving.</p>
 </blockquote>
 <p>Review the proposed change and approve the save. In <strong>Settings → Configuration</strong>,
-select <strong>Activate saved changes</strong>, then open <strong>Targets</strong> and test the new
-connection. This quickstart uses the UI for activation. An assistant needs the
-separate <strong>Activate</strong> permission to do it through MCP.</p>
+select <strong>Activate saved changes</strong>, then select <strong>Test all connections</strong> and
+look for <strong>Passed</strong> beside your new target. Open <strong>Targets</strong> to use it.
+This quickstart uses the UI for activation. An assistant needs the separate
+<strong>Activate</strong> permission to do it through MCP.</p>
 <p>For a local Docker target, add <code>/var/run/docker.sock:/var/run/docker.sock</code> to the
-service mounts and recreate the container before asking the assistant to
-configure that socket. This mount gives Declarack administrative access to the
-engine. Keep the data volume when recreating the container.</p>
+service mounts and run <code>docker compose up -d</code> again. This mount gives Declarack
+administrative access to the engine. Keep the data volume, then ask:</p>
+<blockquote>
+<p>Use the Declarack configuration skill to add my local Docker engine through
+/var/run/docker.sock. Show me the reviewed change before saving.</p>
+</blockquote>
+<p>After saving and activating, test the connection from <strong>Settings → Configuration</strong>
+as above. To have the assistant also inspect or deploy workloads, create a
+target-scoped token with the access you need. Choose <strong>Add full configuration
+access</strong> if you want the same token to manage configuration. See
+<a href="../../docs/MCP/#access-and-revocation">MCP permissions</a>.</p>
 <h2 id="other-setup-paths">Other setup paths<a class="headerlink" href="#other-setup-paths" title="Permanent link">&para;</a></h2>
 <p>You can use <strong>Targets → Add integration</strong> in the same empty workspace to
 select a template, test, review, save and activate your first connection.
