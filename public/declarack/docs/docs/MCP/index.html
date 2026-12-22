@@ -2247,11 +2247,13 @@ snippets used by the UI/docs.</p>
    mount files, install software, or discover arbitrary server contents itself.</li>
 <li>Draft a file and call <code>configuration_review</code> with <code>revision</code>, <code>yaml</code>, <code>path</code>,
    and <code>existing</code> (for a folder document).</li>
-<li>Show the source/effective diff and warnings and request approval. Call
+<li>Show the source/effective diff and warnings. Ask for approval unless the user
+   explicitly opted out of save confirmation for the requested change. Call
    <code>configuration_save</code> with that exact draft, revision and returned <code>digest</code>.</li>
-<li>Request separate activation approval, then call <code>configuration_activate</code> with
-   the latest saved <code>revision</code>, if the token grants activation. Otherwise the user
-   activates through <strong>Settings → Configuration</strong>.</li>
+<li>Activate only when requested and the token grants it. Ask for confirmation
+   unless the user opted out for activation too. Call <code>configuration_activate</code>
+   with the latest saved <code>revision</code>. For manual activation, use <strong>Settings →
+   Configuration → Activate saved changes</strong>.</li>
 </ol>
 <p>Validation uses the implemented complete-merge schema. It does not prove network
 reachability, secret mount availability at execution time or live upstream
@@ -2261,10 +2263,9 @@ reload/restart rules. Authentication-provider changes may require a restart.
 Single-document stores edit their existing document; folder stores can add files.
 Saved files live in Declarack's configuration database; optional publication uses
 the existing <a href="../STORAGE/#active-system-configuration">storage workflow</a>.</p>
-<p>Human approval is part of the assistant instructions, not a server-side approval
-queue. A token's scopes authorize the calls themselves. Withhold <code>activate</code> if you
-want final activation to happen only in the UI. No autonomous setup runs just
-because a client connects.</p>
+<p>Chat confirmation is an assistant preference. The MCP client can still prompt
+for permission to run a write tool, and Declarack enforces token scopes. Withhold
+<code>activate</code> to keep final activation in the UI.</p>
 <h2 id="inspect-and-deploy-workloads">Inspect and deploy workloads<a class="headerlink" href="#inspect-and-deploy-workloads" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Call <code>workload_targets</code> to discover granted targets. Use

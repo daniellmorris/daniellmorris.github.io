@@ -2161,11 +2161,20 @@ For an existing HTTP API, try this prompt with your own URL:</p>
 prepare my first HTTP target at https://api.example.com. Show me the proposed
 configuration and validation result before saving.</p>
 </blockquote>
-<p>Review the proposed change and approve the save. In <strong>Settings → Configuration</strong>,
-select <strong>Activate saved changes</strong>, then select <strong>Test all connections</strong> and
-look for <strong>Passed</strong> beside your new target. Open <strong>Targets</strong> to use it.
-This quickstart uses the UI for activation. An assistant needs the separate
-<strong>Activate</strong> permission to do it through MCP.</p>
+<p>Review the proposed change and approve the save. If Codex asks whether to run
+<code>configuration_save</code>, choose <strong>Allow</strong> to authorize that tool call once. This is
+a Codex permission prompt. It can still appear if you opt out of chat confirmation
+by saying, “Review and save this target without waiting for another reply.”</p>
+<p>For manual activation, select <strong>Activate saved changes</strong> in <strong>Settings →
+Configuration</strong>. To have the assistant activate instead, create a new token in
+<strong>Settings → AI assistant access</strong>
+with <strong>Read, review and save configuration</strong> and <strong>Allow this token to activate
+saved changes</strong>. Update the connector with the new token as in step 2 and reconnect.
+Then ask the assistant to activate the saved change. You can also say, “Review,
+save, and activate this target without asking me to confirm in chat.” If Codex
+prompts to run <code>configuration_activate</code>, choose <strong>Allow</strong> to run it once.</p>
+<p>After activation, go to <strong>Settings → Configuration</strong>, select <strong>Test all connections</strong>,
+and look for <strong>Passed</strong> beside your target. Open <strong>Targets</strong> to use it.</p>
 <p>For a local Docker target, add <code>/var/run/docker.sock:/var/run/docker.sock</code> to the
 service mounts and run <code>docker compose up -d</code> again. This mount gives Declarack
 administrative access to the engine. Keep the data volume, then ask:</p>

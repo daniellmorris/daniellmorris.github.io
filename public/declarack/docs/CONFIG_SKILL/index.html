@@ -2704,8 +2704,10 @@ YAML, including any inline secrets; never put the MCP token in configuration.</p
 and shared example resources, then draft files. <code>configuration_review</code> validates
 the complete merge and supplies source/effective diffs and a digest. Show those
 changes to the user before <code>configuration_save</code> with the same draft/revision/digest.
-Save and activation are separate; request approval again before
-<code>configuration_activate</code> using the latest saved revision. A token requires
+Ask for save confirmation unless the user explicitly opts out for the requested
+change. Activate only when requested, with a separate confirmation unless the user
+opts out for activation too. Use the latest saved revision for
+<code>configuration_activate</code>. A token requires
 <code>configure</code> for review/save and <code>activate</code> for activation. Separately granted
 workload scopes support inspection, reviewed deployments, service actions, and
 enabled named operations on selected targets. A token can combine both kinds of
