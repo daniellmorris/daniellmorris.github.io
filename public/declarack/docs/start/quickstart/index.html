@@ -2152,10 +2152,15 @@ http://127.0.0.1:8080/mcp. Give me the setup command for the installed plugin.</
 </blockquote>
 <p>The assistant should confirm that it reached Declarack and that the fresh
    installation has no targets yet. For remote servers, private certificates,
-   or connection errors, see the <a href="../../docs/AI_PLUGINS/">plugin setup guide</a>.</p>
+   or connection errors, see the <a href="../../docs/AI_PLUGINS/">plugin setup guide</a>.
+   The connection helper’s <code>check</code> command lists what the current token can do.
+   Use it if the assistant can connect but a save, activation, or deployment
+   tool is missing.</p>
 <h2 id="3-add-your-first-target-through-ai">3. Add your first target through AI<a class="headerlink" href="#3-add-your-first-target-through-ai" title="Permanent link">&para;</a></h2>
-<p>Give the assistant a connection address the Declarack container can reach.
-For an existing HTTP API, try this prompt with your own URL:</p>
+<p>For an existing HTTP API, replace <code>https://api.example.com</code> in the prompt with a
+URL the Declarack container can reach. For an API on the same Compose network,
+use its service name and container port. If you only have a local Docker
+engine, skip to that setup below.</p>
 <blockquote>
 <p>Use the Declarack configuration skill. Read my current configuration and
 prepare my first HTTP target at https://api.example.com. Show me the proposed
@@ -2166,7 +2171,9 @@ configuration and validation result before saving.</p>
 a Codex permission prompt. It can still appear if you opt out of chat confirmation
 by saying, “Review and save this target without waiting for another reply.”</p>
 <p>For manual activation, select <strong>Activate saved changes</strong> in <strong>Settings →
-Configuration</strong>. To have the assistant activate instead, create a new token in
+Configuration</strong>. The pending changes preview shows the live and saved revisions,
+the changed files, and a diff. Newer builds also show the save time.
+To have the assistant activate instead, create a new token in
 <strong>Settings → AI assistant access</strong>
 with <strong>Read, review and save configuration</strong> and <strong>Allow this token to activate
 saved changes</strong>. Update the connector with the new token as in step 2 and reconnect.
