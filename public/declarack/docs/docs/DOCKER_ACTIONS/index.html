@@ -2239,8 +2239,8 @@ The table distinguishes implemented actions from candidates for broader Docker C
 </thead>
 <tbody>
 <tr>
-<td>Containers (standalone)</td>
-<td>Inventory/inspect, typed create options, lifecycle actions, logs/stats snapshots, exec terminal, reviewed edit/replace/duplicate with retained backups</td>
+<td>Containers</td>
+<td>Inventory and node-qualified details, typed create options, lifecycle actions, logs, stats and terminals on standalone Docker and eligible Swarm nodes. Standalone supports reviewed edit/replace/duplicate with retained backups.</td>
 <td>Fully guided controls for every Docker setting, process list, filesystem diff/copy, attach-to-primary-process</td>
 </tr>
 <tr>
@@ -2350,12 +2350,12 @@ The default user is the container's configured user, with no privileged exec fla
 The shell does not change the container's main command.</p>
 <p>The bundled Docker CLI and Python's POSIX PTY support provide the backend; xterm.js
 renders the shell. Authenticated same-origin operations carry input, resize events,
-and bounded output over short HTTP polls, preserving the existing Waitress server.
+and bounded output over short HTTP polls served by Cheroot.
 Output stays in memory and is not written to application logs. There are at most
 eight terminals per process, with five-minute cleanup after the last input/resize.
 Disconnect and navigation close the local CLI connection; background commands
 started inside the container may continue. There is no session reconnection or
-cross-instance session sharing. Multi-replica deployments require sticky routing.
+cross-instance session sharing. Declarack supports one active controller.
 Demo mode refuses terminal and image-pull execution.</p>
 <p>On a Swarm target, Local containers terminals access containers visible to the
 connected engine. For worker tasks, use Open node terminal from Tasks or the
@@ -2369,7 +2369,9 @@ Image pull uses target-scoped registry credential files and has a 120-second
 timeout. Configure registry profiles through Settings; see
 <a href="../REGISTRIES_AND_GIT_SOURCES/">registry credentials and Git sources</a>. Without
 profiles, the CLI uses <code>/etc/declarack/docker</code>.
-Network creation defaults to a local bridge for standalone Docker and an overlay for Swarm; it is sent to the connected engine or manager.
+Network creation defaults to a local bridge for standalone Docker and an
+overlay for Swarm. In Swarm, direct local network creation to a selected node
+or the manager. Overlay creation uses the manager.
 Removal never forces deletion and container removal never deletes its volumes.</p>
 <p>Unit tests exercise non-force requests, terminal command arguments, limits,
 socket isolation, binary output, input size bounds, and versioned service restart.
@@ -2454,15 +2456,18 @@ and lifecycle controls, using the same YAML-driven renderer as stacks.</p>
 then choose <strong>Manage in Declarack</strong>. Registration saves its source reference or
 inline YAML; it does not deploy, restart containers, or move application data.
 Keep the original project name and volume mappings.</p>
-<p><strong>Source storage</strong> identifies a <strong>Mounted folder</strong> or the <strong>Declarack database</strong>.
+<p><strong>Source storage</strong> identifies a <strong>Mounted folder</strong>, <strong>Git repository</strong>, or the
+<strong>Declarack database</strong>.
 Mounted-folder sources remain external: the detail page shows the mounted Compose
 path, accessibility and dependency. Keep the folder mounted for previews and
 lifecycle actions. An unavailable source mount does not stop running containers.
 Inline YAML is stored in the database; referenced environment/build files and
 host bind mounts remain separate dependencies. Application data volumes are
 independent of either source-storage choice.</p>
-<p>Save an inline Compose file or choose an explicitly mounted folder beneath
-<code>stack_root</code> (or <code>DECLARACK_STACK_ROOT</code>). Preview resolves Compose configuration and
+<p>Save an inline Compose file, choose an explicitly mounted folder beneath
+<code>stack_root</code> (or <code>DECLARACK_STACK_ROOT</code>), or select a Git repository and Compose
+path. Git sources can <a href="../REGISTRIES_AND_GIT_SOURCES/#track-a-github-branch">track a GitHub branch</a>.
+Preview resolves Compose configuration and
 supplies a digest; up/update, start, stop, restart and down refuse a stale digest.
 Up and down optionally remove orphaned project containers. Down retains volumes
 and saved sources. Source files are private files under the target's data directory.
@@ -2497,8 +2502,8 @@ limit), five-minute input/resize idle cleanup, and a fifteen-minute relay lifeti
 Disconnect/error removes both jobs and retries overlay removal after endpoints
 are released. Expiry labels allow the manager job cleanup loop to remove expired
 services/networks after a dashboard restart. Shell processes/background commands
-inside the target container can outlive a dropped exec connection. Multi-replica
-GUI deployments require sticky sessions because sessions are in memory.</p>
+inside the target container can outlive a dropped exec connection. Terminal
+sessions are process-local.</p>
 <p>Live tests validated Compose lifecycle on disposable projects and the two-job
 terminal transport, authentication path, input/output, resize and cleanup on the
 local single-node Swarm. Separate physical worker hosts were not available for a

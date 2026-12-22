@@ -3281,7 +3281,7 @@ on a target with <code>pages: []</code>; that target has no standalone navigatio
 </tr>
 <tr>
 <td><code>containers</code></td>
-<td>Standalone engine or selected/all Swarm node inventories; manager-engine lifecycle actions, worker inspection and task terminals</td>
+<td>Standalone engine or selected/all Swarm node inventories, with node-local container details and supported actions</td>
 </tr>
 <tr>
 <td><code>networks</code></td>
@@ -3990,7 +3990,11 @@ settings and lifecycle actions can be separated using named <code>sections</code
 <p>This is a schema illustration; <code>items.save</code> must be defined before use.
 <code>create_only: true</code> limits the workflow to creation. Without it, details can render
 the workflow. <code>defaults</code> are merged with the current detail entry to initialize the
-form. <code>summary</code> fields use JSONata against the entry. <code>readout</code> can display an entry's
+form. <code>summary</code> fields use JSONata against the detail entry. A <code>summary_panel</code>
+has a <code>title</code> and a <code>fields</code> list of <code>label</code> and JSONata <code>value</code> pairs. A field
+with <code>run_link: true</code> links a valid operation run ID to its details. Omit an
+unavailable field by returning no value. The panel offers <strong>Refresh status</strong>
+when there are no unsaved source changes. <code>readout</code> can display an entry's
 text field or a downloadable base64 field; see config/secret view definitions.</p>
 <p>Workflow field options:</p>
 <table>
@@ -4178,25 +4182,18 @@ what “restart” actually does.</p>
 and can test a target connection. Writes require the revision returned by the last
 read. A conflict requires reloading rather than overwriting another change.</p>
 <h3 id="what-can-be-edited-in-settings-today">What can be edited in Settings today?<a class="headerlink" href="#what-can-be-edited-in-settings-today" title="Permanent link">&para;</a></h3>
-<p>Target definitions can change through Settings, subject to storage permissions and
-normal validation. Changes to top-level <code>operations</code>, <code>views</code>,
-<code>integration_templates</code>, and <code>auth</code> are rejected by <code>FileSettings.validate</code>. This restriction applies
-to the existing single-document editor, validation, connection testing, and saving
-in <strong>all three storage modes</strong>. Folder-backed <strong>New file</strong> instead validates the
-full merged model and supports new execution/UI definitions; see the
-<a href="../CONFIG_FOLDERS/">folder guide</a>.</p>
-<p>Execution and UI definitions can still be changed in the source file/folder
-through deployment, then applied using a reviewed source import (or startup
-force-load). Folder-style documents also allow these changes through reviewed GUI edits. Authentication
-and legacy-workspace changes require restart/redeploy. “Configuration alone” means no Python/JS changes; it does
-not currently mean every definition can be changed through the browser editor.</p>
-<p>The restriction is an implementation guardrail, not a YAML requirement. Custom
-operations may execute privileged commands or requests using the application's
-credentials. Authentication and some legacy-workspace globals are initialized at
-startup rather than safely hot-reloaded. A future full-config editor would need
-explicit lifecycle/restart behavior and broader validation. Target editing is also
-privileged; the present division is not a complete security boundary or per-user
-permission system. The current code does not offer a toggle to lift this restriction.</p>
+<p>Settings can edit target definitions and test their connections. Folder-style
+documents support reviewed changes to operation and view definitions and
+integration templates. The single-document editor protects <code>operations</code>,
+<code>views</code>, <code>integration_templates</code>, and <code>auth</code>. Change those sections through
+source import if the installation uses one logical document. See the
+<a href="../CONFIG_FOLDERS/">folder guide</a> for document editing and limits.</p>
+<p>Save the reviewed draft, then activate the saved revision separately.
+For authentication changes, prepare an updated source and restart with
+<code>DECLARACK_CONFIG_FORCE_LOAD=1</code>. Adapter
+package discovery and deployment environment variables are startup settings.
+Custom execution definitions are privileged because they run with the
+installation's configured connections and credentials.</p>
 <h3 id="file-storage">File storage<a class="headerlink" href="#file-storage" title="Permanent link">&para;</a></h3>
 <p><code>DECLARACK_CONFIG_STORE=file</code> (default) selects a local import/publication source.
 <code>DECLARACK_CONFIG</code> can name a file or folder. First startup imports it into the
@@ -4506,10 +4503,12 @@ with branch/tag/commit refs. General Git stores credential references. The
 GitHub-tag creation/PAT editor is removed; legacy records remain historical data.
 See <a href="../REGISTRIES_AND_GIT_SOURCES/">source retrieval and credentials</a> for exact
 storage, authentication and deployment behavior.</p>
-<p>Standalone Compose currently supports saved inline and mounted-folder sources;
-general Git source setup is currently a Swarm-stack feature. Reported Docker Compose
-file paths are discovery metadata until explicitly viewed through <code>host_root</code> or
-saved as a source. Lifecycle actions require saved sources and fresh preview digests.</p>
+<p>Standalone Compose supports saved inline, mounted-folder and Git sources.
+Both Swarm stacks and Compose projects can track an explicit GitHub branch and
+automatically deploy observed changes. The Deployment status panel shows the
+latest check and run for tracked sources. Reported host Compose paths are
+discovery metadata. Viewing their contents requires an explicitly configured
+<code>host_root</code>. Lifecycle actions use a saved source and a fresh preview digest.</p>
 <p>Swarm config-backed <strong>system settings</strong> do not make all Declarack application state
 stateless. GUI-managed stack sources/PATs and saved Compose sources still need a persisted
 database. External source management can reduce that state, but the current
@@ -4687,8 +4686,8 @@ examples, execution guarantees, and limits.</p>
 pause/resume, rename, terminal, metrics, logs and JSON inspection. Lifecycle
 actions retain their confirmation dialogs. Removal returns to inventory and
 retains volumes; stop the container first. “Restart” restarts the same container;
-it does not reset its files or recreate it. In Swarm, these are manager-engine
-local containers, not cluster-wide task management.</p>
+it keeps the same filesystem and configuration. Swarm resolves the container's
+owning node. Use service actions to manage a service's desired state.</p>
 <p>Detail actions use <code>detail: true</code> with the same operation and row-input mapping
 as inventory actions. Their <code>enabled_when</code> expression receives the inspect
 response (for Docker, <code>State.Status</code>), whereas inventory actions receive the list
@@ -4706,14 +4705,15 @@ limit and fail visibly rather than silently dropping rows.</p>
 <p>Containers and local networks have node-qualified selection identities. Overlay
 networks can appear once per reporting node: those are sightings of the same
 Swarm-scoped network, not separate overlay definitions. Network inspection is
-pinned to the row's node, so endpoint information is local to that node. Network
-creation and mutation still use the connected manager. Removing a Swarm-scoped
-overlay affects the whole Swarm, not just one node. Manager-local detail links
-and lifecycle actions are shown only for manager-engine rows. Worker containers
-have inline inspection; running service task containers also have the existing
-Swarm-relay terminal action. Worker-local standalone containers currently have
-inspection only. Changing a Swarm service's task container directly is transient;
-Swarm may reconcile it. Use service actions for the desired workload state.</p>
+pinned to the row's node, so endpoint information is local to that node. Local
+network creation, attachment and removal can use an explicitly selected node.
+Swarm-scoped overlay mutations use the manager and affect the cluster.</p>
+<p>Manager and worker containers have detail pages, inspection, lifecycle actions,
+logs, stats and terminals. A worker-local container can be selected directly
+from the Containers page. Worker actions use node-pinned helpers, and terminals
+use a temporary relay. Reviewed container replacement and duplication are
+standalone-engine workflows. Use service operations to change the desired state
+of a Swarm-managed task because Swarm can reconcile direct container changes.</p>
 <p>Services, tasks, nodes, configs and secrets use the manager's Swarm API. Volumes
 are inventoried and addressed per node, including the same volume name on
 different nodes; volume size collection remains an explicit additional action.

@@ -2280,7 +2280,7 @@ YAML does not count as a finished management view.</p>
 <tr>
 <td>Network inventory, inspect, remove</td>
 <td>Partial</td>
-<td>Standalone engine inventory and selected/all-node Swarm inventory/inspection are available. Swarm mutations remain manager-routed.</td>
+<td>Standalone engine inventory and selected/all-node Swarm inventory/inspection are available. Worker-local attachment and removal target the owning node. Overlay mutations use the manager.</td>
 </tr>
 <tr>
 <td>Network creation</td>
@@ -2377,8 +2377,8 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 </tr>
 <tr>
 <td>Automatic Git polling and redeploy webhooks</td>
-<td>Missing</td>
-<td>Deployments remain explicit. Scheduled checks do not redeploy applications.</td>
+<td>Partial</td>
+<td>Opt-in branch tracking polls GitHub and deploys the latest observed revision. No redeploy webhook.</td>
 </tr>
 <tr>
 <td>Template catalog, deploy-from-template, save-as-template</td>
@@ -2559,8 +2559,8 @@ jobs in Swarm. Their deployment requirements and writable capabilities differ.</
 </tr>
 <tr>
 <td>Automatic GitOps, webhooks, deployment windows</td>
-<td>Missing</td>
-<td>Explicit deploy only; checks scheduler is not a GitOps controller.</td>
+<td>Partial</td>
+<td>Opt-in GitHub branch polling deploys tracked stacks. Redeploy webhooks and deployment windows remain gaps.</td>
 </tr>
 <tr>
 <td>Relative Git-repository bind mount provisioning</td>

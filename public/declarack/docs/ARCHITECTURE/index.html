@@ -1705,17 +1705,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adoption" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Adoption
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#current-implementation-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2088,17 +2077,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adoption" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Adoption
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#current-implementation-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2151,8 +2129,7 @@
 <h1 id="declarack-adapter-architecture">Declarack adapter architecture<a class="headerlink" href="#declarack-adapter-architecture" title="Permanent link">&para;</a></h1>
 <p>For the implemented configuration schema and operational behavior, see the
 <a href="../docs/CONFIGURATION/">system configuration guide</a>. The main YAML configures the
-system, including its dashboard presentation. This architecture document also
-contains adoption goals; the guide distinguishes those from current behavior.</p>
+system, including its dashboard presentation.</p>
 <p>Declarack is a configurable administration framework with Docker Swarm as its first full application. The same Python backend and React frontend can connect to a standalone Docker engine, an SSH host, or a generic upstream HTTP API. Adapters ship in the same production image. The dashboard can discover additional adapter packages from an operator-mounted directory when it starts.</p>
 <h2 id="repository-layout">Repository layout<a class="headerlink" href="#repository-layout" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2278,33 +2255,27 @@ assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adap
 <a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="w">    </span><span class="nt">password</span><span class="p">:</span>
 <a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="w">      </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/declarack_admin_password</span>
 </code></pre></div>
-<p>An operation can have more than one binding. Here, <code>volumes.list</code> uses a node-local collector on Swarm and an engine request on standalone Docker.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># operations/volumes.yaml</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">operations</span><span class="p">:</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">volumes.list</span><span class="p">:</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">bindings</span><span class="p">:</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">      </span><span class="nt">docker_swarm</span><span class="p">:</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="nt">executor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">swarm.exec</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="nt">inputs</span><span class="p">:</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">          </span><span class="nt">node_id</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="nv">string</span><span class="p p-Indicator">}</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nt">all_nodes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">python</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">-m</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">backend.adapters.docker.node_agent</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">volumes</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="nt">mount_profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker_socket</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">agent_json</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">      </span><span class="nt">docker_standalone</span><span class="p">:</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="nt">executor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.volumes</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="nt">operation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volumes</span>
-</code></pre></div>
+<p>An operation can have more than one binding. See
+the <code>volumes.list</code> definition in <code>backend/adapters/docker/operations.yaml</code>
+for the implemented example. A Swarm binding calls a node-local collector
+through <code>swarm.exec</code>, and the standalone binding requests engine-local volumes.</p>
 <p>A Docker socket target with <code>swarm: true</code> selects the <code>docker_swarm</code> binding and must reach a manager. Other Docker socket targets select <code>docker_standalone</code>. An operation call identifies the target, the operation, and its declared inputs. The core selects the matching binding before dispatch.</p>
 <p>An upstream integration can use the same model with an HTTP target and a <code>request</code> binding. The trusted config supplies the origin, credentials, method, and route. Calls supply typed values for declared fields. Request runners encode path segments and query values. Command runners pass declared arguments to the configured executable. SSH verifies host keys and quotes remote command arguments. The dashboard does not forward credentials across HTTP redirects to a different origin.</p>
 <p>Multiple bindings for an operation should expose a documented shared result shape. The volume collectors return name, driver, and local container attachments on both targets. Swarm adds node identity. All-node results wrap the individual responses so the view can report partial failures.</p>
 <h2 id="swarm-behavior">Swarm behavior<a class="headerlink" href="#swarm-behavior" title="Permanent link">&para;</a></h2>
-<p>Swarm uses the <strong>manager's Docker socket</strong> for all cluster access. An inspect operation is a direct request. An <code>exec</code> operation scoped to a Swarm node uses the same connection to start a short-lived job pinned to that node. The job runs from the dashboard image, emits structured output to stdout, and exits. The manager reads the task logs and removes the job. Worker operations have no SSH fallback or network callback.</p>
+<p>Swarm uses the <strong>manager's Docker socket</strong> for cluster resources. Service,
+node and task inspection query the manager directly. For node-local inventory,
+inspection and writes, the manager starts a short-lived job pinned to the selected
+node. The job runs from the controller image, emits structured output, and exits.
+The manager reads the task logs and removes the job. Interactive worker terminals
+use temporary Swarm relay and bridge jobs. Worker execution requires no worker SSH.</p>
 <p>An explicit <strong>All nodes</strong> request takes a snapshot of the selected nodes and fans out with bounded concurrency. The runner returns one result or error per node, including unavailable nodes. The view can flatten successful results into a table or calculate a summary while showing how many nodes reported. Volume writes stay scoped to one node. If a write times out and its outcome is uncertain, refresh the affected node's state before retrying.</p>
 <p>Keep coordination in reusable code. Swarm owns job placement and cleanup, version-aware service and node updates, and stack deployment through the manager. Simple inventory requests belong in operation config. Stack workflows can call code for Git checkout, preview validation, and deployment.</p>
 <h2 id="views-state-and-settings">Views, state, and settings<a class="headerlink" href="#views-state-and-settings" title="Permanent link">&para;</a></h2>
 <p>Views bind operations to reusable management UI; pages own routes, layout and target-bound view instances. For example, Volumes declares an inventory table, a node selector on Swarm, and create and remove actions. JSONata can transform rows or compute totals. Resource IDs, action inputs, and authorization remain independently validated by the backend. Details and creation forms retain their own URLs.</p>
-<p>Metrics are <strong>on demand</strong> for every target. Opening a view launches no collector. An explicit request can sample counters briefly and return one snapshot. Keep snapshots in memory with their timestamps. Swarm and SSH can expose the same host metrics page by returning the same fields.</p>
+<p>Metrics are <strong>on demand</strong> for every target. Opening a view launches no collector. An explicit request can sample counters briefly and return one snapshot. Manual collections return timestamped snapshots. Configured schedules can
+collect and retain history for eligible checks. Swarm and SSH can expose the same
+host metrics page by returning the same fields.</p>
 <p>The database owns the saved and active system configuration revisions. Files, folders, Git and Swarm configs supply import/publication sources. Sources seed an empty database; subsequent startup loads its active revision unless <code>DECLARACK_CONFIG_FORCE_LOAD=1</code>. Local <code>DECLARACK_CONFIG_WRITE_BACK=1</code> publishes documents with recovery journaling before activation. See <a href="../docs/STORAGE/#active-system-configuration">configuration storage</a>. Source providers retain these publication mechanisms:</p>
 <table>
 <thead>
@@ -2315,27 +2286,20 @@ assign users or change existing grants. See <a href="../docs/AUTHORIZATION/#adap
 </thead>
 <tbody>
 <tr>
-<td>Mounted file</td>
-<td>Atomically replace a validated file and retain the previous revision</td>
+<td>Local file or folder</td>
+<td>With write-back enabled, journal publication and atomically replace changed files before activating the database revision</td>
 </tr>
 <tr>
 <td>Git</td>
-<td>Open a pull request and apply the merged revision through deployment</td>
+<td>Explicit publication opens a pull request. Apply a merged source through import or force-load.</td>
 </tr>
 <tr>
 <td>Swarm config</td>
-<td>Create a versioned config and update the dashboard service to mount it at the same path</td>
+<td>Explicit publication creates a versioned config and updates the service attachment. Apply the updated source through import or force-load.</td>
 </tr>
 </tbody>
 </table>
 <p>Validate the expected revision before saving. Prefer mounted secrets for credential values; inline profile values also persist in configuration history and exports. A Swarm config can reference an already mounted secret for first-administrator bootstrap. Swarm config storage manages the system configuration, not all application state. GUI-managed sources, legacy encrypted PATs/keys, checks and history use the shared SQLAlchemy persistence service: SQLite by default or PostgreSQL. Adapters use namespaced documents; Compose inline files are reconstructed locally. Persist the selected database. See <a href="../docs/STORAGE/">storage</a> for explicit upgrade/import and execution boundaries. A fully stateless source-management mode remains an architectural goal.</p>
-<h2 id="adoption">Adoption<a class="headerlink" href="#adoption" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Introduce the adapter registry and extract Networks as the first configured view. Prove the same network view works on a Swarm manager and a standalone Docker engine.</li>
-<li>Extract Volumes and Host Metrics. Verify direct engine calls, node-pinned jobs, explicit fan-out, and SSH collection with a shared metrics response. Confirm that opening a metrics page launches no work.</li>
-<li>Migrate the remaining Swarm views and prove a generic upstream HTTP integration by adding its adapter and config without changing core code. Preserve the existing single-manager setup and bookmarks during the migration.</li>
-<li>Add the Settings storage adapters and test config conflicts, reload, rollback, and mounted-secret authentication. Run live smoke tests with a Swarm manager and worker, a standalone engine, and a Linux SSH host. Measure the production image against the 50 MB compressed target.</li>
-</ol>
 <h2 id="current-implementation-boundaries">Current implementation boundaries<a class="headerlink" href="#current-implementation-boundaries" title="Permanent link">&para;</a></h2>
 <p>The application composition in <code>backend/server.py</code> installs settings, operation
 and check endpoints, static assets and the <code>backend/auth/http.py</code> cookie/CSRF

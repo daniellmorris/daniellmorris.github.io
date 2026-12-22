@@ -2435,15 +2435,17 @@ example catalog: it contains alternative configurations and incomplete fragments
    available on that provider. Docker standalone has no native Swarm configs/secrets.</li>
 <li>Reuse built-in views before defining custom ones. A custom view names an
    inventory operation, JSONata rows/columns and optional details/forms/actions;
-   the target enables it in its <code>views</code> list. Custom IDs must not collide with
-   built-ins. New execution mechanisms require adapter work, not invented YAML.</li>
+   a page binds that view to a target, and the target enables the page in
+   <code>pages</code>. Use an unused ID when defining a separate custom view. Add new
+   execution mechanisms in adapters.</li>
 <li>An operation selects a registered executor in a provider binding, with declared
    inputs and execution definitions. View/action bindings pass inputs to named
    operations. Use the installed schema for allowed request fields and validation.</li>
 <li>Environments group target IDs; they do not own the targets' view definitions.
    Explicit grouping can leave check-only targets outside environment navigation.
    Settings and auth remain top-level. Navigation visibility is not authorization.</li>
-<li>A custom page defines an ordered <code>blocks</code> list (metric/table/chart/group), unique block
+<li>A custom page defines an ordered <code>blocks</code> list (metric, table, chart, group,
+   view or form), unique block
    IDs and shared <code>layout</code> settings. Groups nest blocks, default to one inner column,
    and accept inner <code>columns</code>/<code>gap</code> alongside outer <code>span</code>/<code>min_height</code>. Named sources
    refer to enabled read operations on specific targets. Page expressions receive <code>data.&lt;source-name&gt;</code> results;
@@ -2585,9 +2587,9 @@ proxy trust for HTTPS termination. There is no ACME or automatic renewal.
 Supported Docker targets have separate <code>registry_credentials</code> and
 <code>git_credentials</code> mappings. Git access and image-registry access are distinct.
 Registry profiles match image hostnames; Git profiles match host and transport.
-Select a configured Git profile in the Swarm stack editor. Read the source guide
-for persistence and current Git/Compose limitations rather than assuming parity
-between source modes.</p>
+Select a configured Git profile in either the Swarm stack or Compose project
+editor. Read the source guide for each mode's checkout, bind-mount, and branch
+tracking behavior.</p>
 <p>For SSH, mount the identity and known-hosts files. Swarm uses a manager socket or
 manager tunnel and short-lived jobs for worker-local work; it never SSHs into
 workers. Downloaded repository files do not provision bind-mount paths on workers.</p>
@@ -2704,13 +2706,16 @@ the complete merge and supplies source/effective diffs and a digest. Show those
 changes to the user before <code>configuration_save</code> with the same draft/revision/digest.
 Save and activation are separate; request approval again before
 <code>configuration_activate</code> using the latest saved revision. A token requires
-<code>configure</code> for review/save and <code>activate</code> for activation. No arbitrary operation
-or workload execution is exposed. Human approval is assistant guidance; scopes
-are server-enforced. See <a href="../docs/MCP/">MCP setup</a> for limits and revocation.</p>
-<p>The <a href="../docs/AI_PLUGINS/">Codex/Claude plugin</a> packages two shared skills and a
-client-managed stdio connector to this same endpoint. It adds no workload tools or
-permissions. Connection credentials stay in a private local file outside the plugin,
-not YAML, chat or manifests. Settings → AI assistant access includes installation instructions.</p>
+<code>configure</code> for review/save and <code>activate</code> for activation. Separately granted
+workload scopes support inspection, reviewed deployments, service actions, and
+enabled named operations on selected targets. A token can combine both kinds of
+access. Declarack enforces the grants and reviewed inputs. Chat approval for
+workload actions follows the user's preference. See <a href="../docs/MCP/">MCP setup</a>
+for limits and revocation.</p>
+<p>The <a href="../docs/AI_PLUGINS/">Codex/Claude plugin</a> packages connection, configuration,
+and workload skills plus a client-managed stdio connector to this endpoint.
+Connection credentials stay in a private local file outside the plugin.
+Settings → AI assistant access includes installation instructions.</p>
 <h3 id="guided-check-configuration-forms">Guided check configuration forms<a class="headerlink" href="#guided-check-configuration-forms" title="Permanent link">&para;</a></h3>
 <p>Checks offers Create/Edit using installation-configurable workflows. See
 <a href="../docs/ENVIRONMENTS_AND_CHECKS/#guided-check-setup">guided check setup</a>.
