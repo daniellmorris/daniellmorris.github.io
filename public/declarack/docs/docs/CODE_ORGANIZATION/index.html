@@ -1666,6 +1666,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#disclosure-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disclosure checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backend" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1978,6 +1989,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#disclosure-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disclosure checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backend" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2065,6 +2087,14 @@
 code by the view a contributor is changing. Prefer cohesive modules with
 explicit dependencies over file-size targets, forwarding wrappers, or a generic
 service locator.</p>
+<h2 id="disclosure-checks">Disclosure checks<a class="headerlink" href="#disclosure-checks" title="Permanent link">&para;</a></h2>
+<p>The GitHub Actions disclosure check scans PR titles and descriptions, new commit
+messages, and added lines and paths in each proposed commit. It also checks
+pushes to the default branch. Gitleaks checks for credentials. Repository
+maintainers configure one literal, case-insensitive entry per line in the
+<code>DECLARACK_PRIVATE_BLOCKLIST</code> Actions secret. The workflow reports categories
+only. Keep blocklist values out of source, PR text, and logs. On pull requests
+the workflow executes the base branch's scanner and reads PR commits as data.</p>
 <h2 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
