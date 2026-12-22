@@ -2092,9 +2092,7 @@ access, accounts and optional platform dependencies remain prerequisites. Deskto
 notification transports that require a desktop session are not generally usable
 inside a headless controller container.</p>
 <h2 id="what-is-a-destination-url">What is a destination URL?<a class="headerlink" href="#what-is-a-destination-url" title="Permanent link">&para;</a></h2>
-<p>Apprise is already included inside Declarack's controller. You do not install
-another application, host an Apprise server or create an Apprise account.
-A <strong>destination URL</strong> combines the chosen service, credentials and recipient in
+<p>A <strong>destination URL</strong> combines the chosen service, credentials and recipient in
 Apprise's format. It is configuration text, not an Apprise server address or a
 page to open in your browser. Your existing chat or email provider receives the
 messages directly from Declarack.</p>
@@ -2141,7 +2139,7 @@ provider-specific settings.</p>
    <strong>Other service / Apprise URL</strong> for advanced transports/options. The mounted
    file option is optional; use it only if a secret file is already mounted into
    the controller and contains that URL.</li>
-<li>Select <strong>Review destination</strong>, save the reviewed configuration, then
+<li>Select <strong>Validate &amp; review destination</strong>, save the reviewed configuration, then
    <strong>Activate saved changes</strong>. Validation checks URL syntax; it does not send a message.</li>
 <li>Select <strong>Send test to active destination</strong> and check delivery history for
    <strong>sent</strong>. This sends a real message using the activated credentials.</li>
@@ -2154,12 +2152,8 @@ provider-specific settings.</p>
 it does not automatically assign it to checks. Alerts begin on future failure
 and recovery transitions after routing is activated.</p>
 <h2 id="destinations-and-check-routing">Destinations and check routing<a class="headerlink" href="#destinations-and-check-routing" title="Permanent link">&para;</a></h2>
-<p>Open <strong>Settings → Notifications</strong> to create a named destination, enter its Apprise
-URL or choose a mounted URL file, and <strong>Validate &amp; review destination</strong>. Save the
-reviewed configuration, then <strong>Activate saved changes</strong> separately. Tests always
-send to the active destination, rather than an unsaved or unactivated draft.
-<strong>Send test to active destination</strong> queues a real message and shows its result in
-delivery history. Tests do not change health-check counters or alarm state.
+<p>Test messages use the active destination. They appear in delivery history and
+leave the check's counters and alarm state unchanged.
 Delivery history shows the active destination's display name when available.
 The <strong>Recovered</strong> event records a check returning to healthy after a failure.</p>
 <p>Under <strong>Check routing → By destination</strong>, choose one destination and select one

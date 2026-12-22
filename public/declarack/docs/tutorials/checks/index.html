@@ -2066,7 +2066,7 @@ installed release does not have <strong>Create check</strong>, use the YAML exam
    <code>status = "ok"</code>.</li>
 <li>Choose <strong>Test probe now</strong> and confirm it passes. This draft test runs once
    without recording history or sending alerts. Choose <strong>Review check</strong>, <strong>Save
-   configuration</strong>, and <strong>Activate configuration</strong>.</li>
+   configuration</strong>, and <strong>Activate saved changes</strong>.</li>
 <li>Open <strong>Settings → Notifications → Set up destination</strong>. Choose your service,
    enter its details, review, save and activate. Back on <strong>Notifications</strong>,
    select the destination and choose <strong>Send test to active destination</strong>. This
@@ -2084,7 +2084,8 @@ for provider credentials and delivery troubleshooting.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>examples/tutorial-api/checks.yaml<span class="w"> </span>/tmp/declarack-tutorial-config/20-checks.yaml
 </code></pre></div>
 <p>In Declarack Settings, choose <strong>Review import from files</strong>, inspect the diff, and
-select <strong>Import &amp; activate</strong>. Alternatively restart the tutorial with FORCE_LOAD=1. The fragment is:</p>
+select <strong>Import &amp; activate</strong>. To import at startup instead, restart with
+<code>DECLARACK_CONFIG_FORCE_LOAD=1</code>. The fragment is:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">checks</span><span class="p">:</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">tutorial-readiness</span><span class="p">:</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Training API readiness</span>

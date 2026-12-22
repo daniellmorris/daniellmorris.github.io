@@ -2094,7 +2094,10 @@ pushes to the default branch. Gitleaks checks for credentials. Repository
 maintainers configure one literal, case-insensitive entry per line in the
 <code>DECLARACK_PRIVATE_BLOCKLIST</code> Actions secret. The workflow reports categories
 only. Keep blocklist values out of source, PR text, and logs. On pull requests
-the workflow executes the base branch's scanner and reads PR commits as data.</p>
+the workflow executes the base branch's scanner and reads PR commits as data.
+For public repositories subject to GitHub's default event policy, allow
+<code>pull_request_target</code> only for <code>.github/workflows/disclosure.yml</code>. The same
+workflow also uses <code>push</code> on the default branch.</p>
 <h2 id="backend">Backend<a class="headerlink" href="#backend" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
