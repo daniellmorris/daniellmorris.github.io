@@ -710,6 +710,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#diagnose-a-rollout-by-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnose a rollout by node
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reclaim-standalone-docker-disk-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reclaim standalone Docker disk space
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1999,6 +2021,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#diagnose-a-rollout-by-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Diagnose a rollout by node
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reclaim-standalone-docker-disk-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reclaim standalone Docker disk space
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2112,6 +2156,32 @@ helper requirements and limits.</p>
 <p>Swarm stack sources now also support general HTTPS/SSH Git URLs with branches,
 tags or commit IDs and target-scoped credential references. Registry credentials
 can be forwarded to workers for private images. See <a href="../../docs/REGISTRIES_AND_GIT_SOURCES/">registry credentials and Git sources</a> for configuration and limits.</p>
+<h2 id="diagnose-a-rollout-by-node">Diagnose a rollout by node<a class="headerlink" href="#diagnose-a-rollout-by-node" title="Permanent link">&para;</a></h2>
+<p>Open a service to see the deployed image, replica counts, and the manager's rollout
+state and message. Expand <strong>Rollout tasks</strong> to see the most recent attempts first,
+with their node, image, and failure reason. Open an attempt for container details
+and task logs when Docker created a container. Use <strong>Roll back service</strong> when the
+service has a previous Docker specification. For a tracked stack, update its
+source as well so the next Git deployment applies the intended image.</p>
+<p>Add <code>swarm_images</code> to an existing Swarm target's <code>pages</code> to open <strong>Swarm →
+Node images</strong>. Select a node or <strong>All nodes</strong> to compare tags, image IDs, and
+digests. An unavailable node appears in collection status alongside results
+from healthy nodes. <strong>Pull to node</strong> asks you to confirm the selected node
+and image reference. It uses an anonymous pull on that node. For private
+images, use the stack or service deployment workflows with registry credentials.</p>
+<p><strong>Load logs</strong> on containers and services and <strong>Load task logs</strong> on a task open
+the latest 100 lines when supported by the Docker logging driver. Select
+<strong>Follow logs</strong> to refresh that bounded window, <strong>Pause</strong> to stop, or filter the
+displayed lines and toggle timestamps. A task rejected before container creation
+has no container logs. Its error is shown in the rollout instead.</p>
+<h2 id="reclaim-standalone-docker-disk-space">Reclaim standalone Docker disk space<a class="headerlink" href="#reclaim-standalone-docker-disk-space" title="Permanent link">&para;</a></h2>
+<p>Add <code>docker_cleanup</code> to an existing standalone target's <code>pages</code> to open
+<strong>Engine → Disk cleanup</strong>. Select dangling images or stopped standalone
+containers and review the exact resources before confirming. Estimated space
+excludes shared image layers. The list excludes images used by containers and
+containers managed by Compose or Swarm. Declarack rechecks eligibility before
+each unforced removal. Container writable data is deleted and volumes are
+retained.</p>
 
 
 

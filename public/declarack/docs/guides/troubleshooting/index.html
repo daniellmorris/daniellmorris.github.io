@@ -834,6 +834,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ssh-connection-and-host-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SSH connection and host diagnostics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1977,6 +1988,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ssh-connection-and-host-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SSH connection and host diagnostics
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2100,6 +2122,16 @@ and <a href="../../docs/PORTAINER_PARITY/">current coverage</a>.</p>
   to the controller's compatible, pullable image reference. A mounted Docker socket
   alone does not provide the short-lived file-browser helper.</li>
 </ul>
+<h2 id="ssh-connection-and-host-diagnostics">SSH connection and host diagnostics<a class="headerlink" href="#ssh-connection-and-host-diagnostics" title="Permanent link">&para;</a></h2>
+<p>Run <strong>Test connection</strong> on the target or <strong>Test all connections</strong> in Settings.
+For SSH targets, the result distinguishes name resolution, transport, host-key,
+and authentication failures. Verify a host's fingerprint before updating the
+known-hosts credential. A successful connection can report missing optional tools
+such as Python, systemctl, or journalctl.</p>
+<p>Add <code>ssh_systemd</code> to an existing SSH target's <code>pages</code> to show <strong>Host → Failed
+services</strong> on a Linux host running systemd. Open <strong>Inspect unit status</strong> for the
+last exit and result, or <strong>Load unit journal</strong> for up to 100 recent lines. Journal visibility depends on the configured
+SSH user's permissions. The view uses read-only host commands.</p>
 
 
 
